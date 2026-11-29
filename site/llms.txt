@@ -1,0 +1,24 @@
+# Satyam Kumar Singh
+
+> Satyam Kumar Singh: Python and quant-finance projects, terminal apps, trading practice, and competition results, with a heatmap of deadlines and events.
+
+Site: https://portfolio-sxtym.netlify.app/
+
+## Projects
+
+- QuantStorm Trading Trainer (Aug–Sep 2026): A browser-based educational trainer for market-making and quant decisions: interactive lessons, scenarios and timed drills.
+- Portfolio Risk & Return Dashboard (Jul 2026): An interactive app that analyses the risk and return of a stock portfolio from historical daily prices pulled via yfinance.
+- Python Arcade (May–Jun 2026): A terminal collection of utilities and mini-games behind one numbered menu.
+
+## Competitions
+
+- Kaggle Playground Series S6E11 — Predicting Credit Card Fraud (1–30 Nov 2026) — RANK 817 OF 2,074
+- ISTC Trading Simulation 02 (28 Nov 2026) — RANK 356 OF 456
+- SIG Predictions Cup 2026 (Oct–Nov 2026) — RANK 138 OF 1,969 (DISPLAYED)
+- Engineers’ Ring of Honour (EROH) 2026 (Round 1: 25 Oct 2026 · Round 2: 22 Nov 2026) — RANK PENDING · ROUND 2 QUALIFIED
+- QuantStorm 2026 (Round 1: Aug 2026 · Round 2: Sep 2026) — RANK 44 OF 2,118 · ROUND 2: 3RD OF 40
+
+## Pages
+
+- [Portfolio](https://portfolio-sxtym.netlify.app/): projects, achievements, competitions, skills and contact
+- [Competition heatmap](https://portfolio-sxtym.netlify.app/heatmap.html): deadlines, events and results by day

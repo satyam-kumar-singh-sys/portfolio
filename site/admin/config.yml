@@ -38,6 +38,10 @@ collections:
       name: github
       widget: string
       required: false
+    - label: LinkedIn URL
+      name: linkedin
+      widget: string
+      required: false
     - label: Email
       name: email
       widget: string
