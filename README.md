@@ -53,6 +53,7 @@ Then open <http://localhost:8000/> in your browser.
 | `docs/SETUP_GUIDE.md` | Full setup, editing and publishing guide. |
 | `docs/REMAINING_STEPS.md` | What is left to do, with diagrams of where to work. |
 | `docs/screenshots/` | Images used in this README and the guides. |
+| `docs/activity-map/activity_heatmap.html` | The Activity Map: study, competition, bot and GitHub work over a rolling 12 months. Standalone page with its own data array. Not published on the site, because it includes private competition details. |
 | `docs/design-history/` | The design analysis (Word) and resume review notes. Not used by the site. |
 
 ## Requirements
