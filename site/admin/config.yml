@@ -13,108 +13,120 @@ publish_mode: simple
 collections:
 - name: about
   label: About (profile)
-  file: content/site/profile.json
-  fields:
-  - label: Name
-    name: name
-    widget: string
-    required: true
-  - label: GitHub handle
-    name: handle
-    widget: string
-    required: true
-  - label: Location
-    name: location
-    widget: string
-    required: false
-  - label: Role line (under the name)
-    name: role
-    widget: string
-    required: false
-  - label: GitHub URL
-    name: github
-    widget: string
-    required: false
-  - label: Email
-    name: email
-    widget: string
-    required: false
-  - label: Bio
-    name: bio
-    widget: text
-    required: false
-  - label: Photo
-    name: photo
-    widget: image
-    required: true
-  - label: Skills
-    name: skills
-    widget: list
-    required: false
-    field:
-      label: Skill
-      name: item
+  files:
+  - name: about
+    label: About (profile)
+    file: content/site/profile.json
+    fields:
+    - label: Name
+      name: name
       widget: string
+      required: true
+    - label: GitHub handle
+      name: handle
+      widget: string
+      required: true
+    - label: Location
+      name: location
+      widget: string
+      required: false
+    - label: Role line (under the name)
+      name: role
+      widget: string
+      required: false
+    - label: GitHub URL
+      name: github
+      widget: string
+      required: false
+    - label: Email
+      name: email
+      widget: string
+      required: false
+    - label: Bio
+      name: bio
+      widget: text
+      required: false
+    - label: Photo
+      name: photo
+      widget: image
+      required: true
+    - label: Skills
+      name: skills
+      widget: list
+      required: false
+      field:
+        label: Skill
+        name: item
+        widget: string
 - name: achievements
   label: Achievements (headline numbers)
-  file: content/site/achievements.json
-  fields:
-  - label: Headline numbers
-    name: items
-    widget: list
+  files:
+  - name: achievements
+    label: Achievements (headline numbers)
+    file: content/site/achievements.json
     fields:
-    - label: Big number
-      name: big
-      widget: string
-      required: false
-    - label: Of (e.g. /2118)
-      name: of
-      widget: string
-      required: false
-    - label: Label
-      name: label
-      widget: string
-      required: false
-    - label: Note
-      name: note
-      widget: string
-      required: false
+    - label: Headline numbers
+      name: items
+      widget: list
+      fields:
+      - label: Big number
+        name: big
+        widget: string
+        required: false
+      - label: Of (e.g. /2118)
+        name: of
+        widget: string
+        required: false
+      - label: Label
+        name: label
+        widget: string
+        required: false
+      - label: Note
+        name: note
+        widget: string
+        required: false
 - name: categories
   label: Project categories
-  file: content/site/categories.json
-  fields:
-  - label: Categories
-    name: items
-    widget: list
+  files:
+  - name: categories
+    label: Project categories
+    file: content/site/categories.json
     fields:
-    - label: ID (short, no spaces)
-      name: id
-      widget: string
-      required: true
-    - label: Label
-      name: label
-      widget: string
-      required: true
+    - label: Categories
+      name: items
+      widget: list
+      fields:
+      - label: ID (short, no spaces)
+        name: id
+        widget: string
+        required: true
+      - label: Label
+        name: label
+        widget: string
+        required: true
 - name: pending
   label: Pending (not shown on site)
-  file: content/site/pending.json
-  fields:
-  - label: Pending projects
-    name: pendingProjects
-    widget: list
-    required: false
-    field:
-      label: Entry
-      name: item
-      widget: string
-  - label: Pending competitions
-    name: pendingCompetitions
-    widget: list
-    required: false
-    field:
-      label: Entry
-      name: item
-      widget: string
+  files:
+  - name: pending
+    label: Pending (not shown on site)
+    file: content/site/pending.json
+    fields:
+    - label: Pending projects
+      name: pendingProjects
+      widget: list
+      required: false
+      field:
+        label: Entry
+        name: item
+        widget: string
+    - label: Pending competitions
+      name: pendingCompetitions
+      widget: list
+      required: false
+      field:
+        label: Entry
+        name: item
+        widget: string
 - name: achievement_sets
   label: Competition results (ticker and reels)
   label_singular: Result set

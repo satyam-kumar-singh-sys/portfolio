@@ -28,7 +28,9 @@ def load_entries(folder):
 
 DATA = load_entries(ROOT / "content" / "heatmap")
 KEEP = ["id","name","org","cat","date","kind","status","played","hidden","url","urlLabel",
-        "events","eventLabels","regs","regLabels","submits","submitLabels","waiting","waitingLabels","results","resultLabels"]
+        "events","eventLabels","regs","regLabels","submits","submitLabels","waiting","waitingLabels","results","resultLabels","note","result"]
+# Hidden entries never reach the page: their names, notes and links would otherwise sit in the page source.
+DATA = [c for c in DATA if not c.get("hidden")]
 DATA = [{k: c[k] for k in KEEP if k in c} for c in DATA]
 data_js = json.dumps(DATA, ensure_ascii=False).replace("</", "<\\/")
 
@@ -103,6 +105,8 @@ h1{margin:0;font:700 clamp(28px,5vw,44px)/1.05 var(--display);text-transform:var
 .day li i{width:12px;height:12px;border-radius:var(--cell-r);margin-top:5px}
 .day li strong{display:block;font-weight:700}
 .day li small{color:var(--mute);font-size:13px}
+.day li p{margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--ink);opacity:.88}
+.day li p.res{font-weight:700;color:var(--c-result);opacity:1}
 .day li a{color:var(--h2);font-size:13px;text-decoration:none;white-space:nowrap;padding-top:2px}
 .day li a:hover{text-decoration:underline}
 @media (max-width:700px){.day{grid-template-columns:1fr}}
@@ -315,6 +319,8 @@ function renderDay(){
       const sw = el('i'); sw.style.background = COL[it.cls];
       const txt = el('div');
       txt.append(el('strong', null, it.c.name), el('small', null, (it.c.org ? it.c.org + ' · ' : '') + it.text));
+      if (it.c.note) txt.appendChild(el('p', 'desc', it.c.note));
+      if (it.c.status === 'out' && it.c.result) txt.appendChild(el('p', 'res', it.c.result));
       li.append(sw, txt);
       if (it.c.url){
         const a = el('a', null, (it.c.urlLabel || 'Open').replace(/\s*↗\s*$/, '') + ' ↗');
