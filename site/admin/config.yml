@@ -2,7 +2,7 @@
 # REPLACE the two values marked REPLACE before publishing.
 backend:
   name: github
-  repo: satyam-kumar-singh-sys/portfolio-site       
+  repo: satyam-kumar-singh-sys/portfolio 
   branch: main
   base_url: https://portfolio-sxtym.netlify.app   
   auth_endpoint: auth                       # OAuth helper path, see docs/SETUP_GUIDE.md section 7
