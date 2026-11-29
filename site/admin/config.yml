@@ -2,9 +2,9 @@
 # REPLACE the two values marked REPLACE before publishing.
 backend:
   name: github
-  repo: YOUR-USERNAME/portfolio-site        # REPLACE: owner/repository on GitHub
+  repo: satyam-kumar-singh-sys/portfolio-site       
   branch: main
-  base_url: https://YOUR-SITE.netlify.app   # REPLACE: your Netlify address
+  base_url: https://portfolio-sxtym.netlify.app   
   auth_endpoint: auth                       # OAuth helper path, see docs/SETUP_GUIDE.md section 7
 # local_backend: true                       # uncomment to test locally with `npx decap-server`
 
