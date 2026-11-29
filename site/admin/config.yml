@@ -4,7 +4,7 @@ backend:
   name: github
   repo: satyam-kumar-singh-sys/portfolio
   branch: main
-  base_url: https://YOUR-SITE.netlify.app   # REPLACE: your Netlify address
+  base_url: https://portfolio-sxtym.netlify.app   # REPLACE: your Netlify address
   auth_endpoint: auth                       # login helper: netlify/functions/auth.js (see docs/SETUP_GUIDE.md section 8)
 # local_backend: true                       # uncomment to test locally with `npx decap-server`
 
