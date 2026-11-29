@@ -1,0 +1,16 @@
+{
+  "id": "numerai-signals",
+  "name": "Numerai Signals",
+  "org": "Numerai",
+  "cat": "quant",
+  "date": null,
+  "group": "rolling",
+  "status": "open",
+  "solo": "Solo",
+  "ai": "AI allowed",
+  "prizes": "NMR rewards (staked)",
+  "rounds": "Weekly, continuous",
+  "url": "https://signals.numer.ai/",
+  "urlLabel": "Register ↗",
+  "note": "Your own signals on ~5,000 global stocks. The highest-effort option here, because you source the data."
+}

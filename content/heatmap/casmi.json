@@ -1,0 +1,18 @@
+{
+  "id": "casmi",
+  "name": "Enveda CASMI 2026 — Molecule ID from Mass Spectra",
+  "org": "Enveda · Kaggle",
+  "cat": "ml",
+  "hidden": true,
+  "redReason": "Chemistry models trained in 9-hour GPU notebooks with internet off. Intractable on this laptop.",
+  "date": "2026-12-07",
+  "kind": "Entry deadline",
+  "status": "open",
+  "solo": "Solo",
+  "ai": "AI allowed · offline inference",
+  "prizes": "US$50,000",
+  "rounds": "Single leaderboard · MRR@25",
+  "url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra",
+  "urlLabel": "Register ↗",
+  "note": "Predict 2D structures (SMILES) from LC-MS/MS spectra. Accept the rules by 7 Dec, final submission 14 Dec 2026. Nine-hour GPU notebooks with internet off."
+}

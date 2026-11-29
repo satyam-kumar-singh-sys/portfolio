@@ -1,0 +1,197 @@
+# Setup and Editing Guide
+
+This guide covers:
+
+1. What is in the package, and what you need installed
+2. Previewing and rebuilding on your computer
+3. Putting the project on GitHub
+4. Publishing on Netlify
+5. Editing heatmap entries
+6. Editing portfolio text
+7. The Decap CMS editor (`/admin`): what is done and what you need to finish
+8. Known issues
+
+---
+
+## 1. What is in the package
+
+| Path | What it is |
+| --- | --- |
+| `site/index.html` | The portfolio website. |
+| `site/heatmap.html` | The competition heatmap. |
+| `site/admin/` | The editor page for Decap CMS (`/admin`). |
+| `content/heatmap/` | One JSON file per competition entry (79 files). |
+| `src/content.js` | Portfolio text and facts. |
+| `src/portfolio-template.html` | Layout and styling of the portfolio page. |
+| `src/build.py` | Builds `site/index.html`. |
+| `src/build_heatmap.py` | Builds `site/heatmap.html` from `content/heatmap/`. |
+| `netlify.toml` | Netlify build settings. |
+| `qa/check.py` | Optional browser check. |
+| `LICENSE` | MIT licence. |
+
+**Dependencies:** none for the website itself. The build scripts need **Python 3.10+** and use only the standard library. The browser check needs Playwright, and only if you choose to run it.
+
+## 2. Install what you need
+
+| Tool | Why | Check |
+| --- | --- | --- |
+| Python 3.10+ | Builds the pages | `python3 --version` |
+| Git | Sends the project to GitHub | `git --version` |
+| GitHub account | Hosts the code and the editor login | github.com |
+| Netlify account (free) | Publishes the site | netlify.com |
+
+**Windows:** install Python from python.org and tick "Add Python to PATH". Use `python` instead of `python3`.
+**macOS:** `python3` is usually installed already.
+
+## 3. Preview and rebuild on your computer
+
+**3.1.** Unzip the package into a folder, for example `Documents/portfolio-site`.
+
+**3.2.** Open a terminal in that folder. On Windows, open the folder in File Explorer, click the address bar, type `cmd` and press Enter.
+
+**3.3.** Build both pages:
+
+```bash
+python3 src/build.py
+python3 src/build_heatmap.py
+```
+
+You should see `built site/index.html` and `wrote site/heatmap.html entries: 79`.
+
+**3.4.** Preview:
+
+```bash
+cd site
+python3 -m http.server 8000
+```
+
+Open <http://localhost:8000/> in your browser. Press `Ctrl+C` in the terminal to stop.
+
+**3.5.** Open the Competitions page (press `4`, or click *Competitions*). Click **View as heatmap ↗** (Figure 1). It opens the heatmap. Click **← Back to Portfolio** (Figure 2, item 1) to return.
+
+![Competitions heading with the View as heatmap link](screenshots/01-portfolio-view-as-heatmap.png)
+
+*Figure 1. (1) The Competitions heading row. (2) The **View as heatmap** link.*
+
+![Heatmap page with callouts](screenshots/02-heatmap-page.png)
+
+*Figure 2. (1) **Back to Portfolio**. (2) Year/Month, Heatmap/Calendar and the navigation arrows. (3) The heatmap grid. (4) The legend.*
+
+**3.6.** Click any coloured square. The day detail box lists everything on that day, with a link to each competition page. Click the same square again to clear the selection.
+
+![Day detail box](screenshots/03-heatmap-day-detail.png)
+
+*Figure 3. (1) The selected day. (2) The day detail box.*
+
+## 4. Put the project on GitHub
+
+**4.1.** On github.com, click **+ → New repository**. Name it `portfolio-site`. Choose **Private** for now. Do not tick "Add a README", because the package already has one.
+
+**4.2.** From the project folder, run:
+
+```bash
+git init
+git add .
+git commit -m "Initial portfolio and heatmap"
+git branch -M main
+git remote add origin https://github.com/YOUR-USERNAME/portfolio-site.git
+git push -u origin main
+```
+
+Replace `YOUR-USERNAME` with your GitHub username. Git will ask you to sign in.
+
+**4.3.** Refresh the repository page. You should see `site/`, `src/`, `content/`, `docs/`, `netlify.toml`, `README.md` and `LICENSE`.
+
+## 5. Publish on Netlify
+
+Netlify's screens change from time to time, so match the labels on your screen to these steps.
+
+1. Log in to Netlify and choose **Add new site → Import an existing project**.
+2. Connect GitHub and pick the `portfolio-site` repository.
+3. Leave the build settings as they are. Netlify reads them from `netlify.toml`: the build command runs both build scripts, and the publish folder is `site`.
+4. Click **Deploy**.
+
+Netlify gives you an address, such as `https://something.netlify.app`. The portfolio is at `/`, and the heatmap is at `/heatmap.html`.
+
+**Every push to GitHub redeploys the site.**
+
+**Check that the build works:** open the deploy log. You should see `built site/index.html` and `wrote site/heatmap.html`. If the log says `python3: command not found`, tell me and I will change the build.
+
+## 6. Edit heatmap entries
+
+Each competition is one file in `content/heatmap/`, named after its `id` (for example `buildathon.json`).
+
+**To change an entry:** open its file, edit the values, save, rebuild with `python3 src/build_heatmap.py`.
+
+**To add an entry:** copy an existing file, rename it to a new `id` (lowercase, dashes, no spaces), change the values, rebuild.
+
+**To delete an entry:** delete its file, rebuild.
+
+**Fields:**
+
+| Field | Meaning |
+| --- | --- |
+| `id` | Unique short name. Also the file name. |
+| `name`, `org` | Competition name and organiser. |
+| `cat` | Category: aptitude, bots, coding, manual, ml, probability or quant. |
+| `date` | Registration or entry date, `YYYY-MM-DD`. |
+| `status` | `registered`, `open`, `pending` (awaiting result) or `out` (result out). |
+| `played` | `true` if you took part. |
+| `events`, `results`, `waiting`, `submits` | Lists of `{ "date": "YYYY-MM-DD", "label": "..." }`. |
+| `url`, `urlLabel` | Link shown in the day box. Write the label without the arrow. |
+| `hidden` | `true` hides the entry from the heatmap. |
+| `redReason` | Why it is hidden. Not published. |
+
+**Privacy:** the heatmap page embeds the entries it shows. Hidden entries are filtered out of the page, but their names and links are still in the repository files. Keep the repository private unless you are happy for those to be public.
+
+## 7. Edit portfolio text
+
+Portfolio text is in `src/content.js`. Open it in a plain-text editor such as VS Code, Notepad or TextEdit (plain-text mode).
+
+| Field | What it controls |
+| --- | --- |
+| `achievements` | The headline numbers on About. |
+| `achievementSets` | One entry per competition result. Drives the ticker and the reels. |
+| `projects` | Projects: links, bullets, stack. |
+| `competitions` | One menu entry per competition, in list order. |
+| `pendingCompetitions` | Events without final details. **Not shown on the site.** |
+| `skills` | The Skills list. |
+
+Keep the commas and quotation marks as they are. A missing comma stops the whole page from loading. After editing, run `python3 src/build.py` and check the page.
+
+**Note:** the portfolio text is not yet managed by the editor. Section 8 explains the plan.
+
+## 8. The Decap CMS editor (`/admin`)
+
+**What it is:** Decap CMS is a free editor for websites stored in Git. You open `/admin`, log in with GitHub, fill in a form, and press **Publish**. Decap saves the change as a commit, and Netlify rebuilds the site.
+
+**What is already done in this package:**
+
+- The editor page: `site/admin/index.html`. It loads Decap from a public CDN.
+- The editor settings: `site/admin/config.yml`. It has one collection, **Competition heatmap**, with one form field per entry field, and dropdowns for category and status.
+- Heatmap entries stored as one file each (`content/heatmap/`), in the format the editor writes.
+- A build step that reads those files, so the heatmap updates after an edit and a rebuild.
+- The Netlify build settings (`netlify.toml`).
+
+**What you still need to do (I cannot do these without your accounts):**
+
+1. **Set the two placeholder values** in `site/admin/config.yml`:
+   - `repo:` your GitHub username and repository, for example `yourname/portfolio-site`.
+   - `base_url:` your Netlify address, for example `https://something.netlify.app`.
+2. **Create a GitHub OAuth App.** On GitHub, go to **Settings → Developer settings → OAuth Apps → New OAuth App**. Use your Netlify address as the homepage URL. Copy the client ID and client secret.
+3. **Deploy an OAuth helper.** Decap needs a small server function to finish GitHub login. This is the one step that needs a server, and I have not set it up. Options are the open-source Decap OAuth proxies, or Netlify's own GitHub login helpers. Check the current Decap docs before choosing, because these change. Then set `auth_endpoint:` in `config.yml` to the helper's path.
+4. **Test the editor.** Open `https://your-site/admin/`, log in, and open **Competition heatmap**. Edit a small field, press **Publish**, and check that Netlify builds and the heatmap changes.
+5. **Optional local test** (not tested by me): uncomment `local_backend: true` in `config.yml`, then run `npx decap-server` in the project folder and open `http://localhost:8000/admin/`. Remove the line again before publishing.
+
+**Not yet in the editor:** portfolio text in `src/content.js`. Moving that into one file per entry (projects, competitions, achievements, skills) is the next step, once the heatmap editor works.
+
+## 9. Known issues
+
+- The portfolio page is `index.html`, so its address is `/`. The heatmap is `/heatmap.html`.
+- The build scripts run on Netlify only if Netlify's image has `python3`. Check the first deploy log (section 5).
+- The browser check (`qa/check.py`) needs Playwright and Chromium. The site does not.
+- `.gitignore` covers caches and generated QA screenshots only. Keep private notes out of the repository.
+
+## 10. Licence
+
+MIT (see `LICENSE`). Anyone may reuse the code if the copyright notice is kept. Photos and written text are not covered by the MIT licence unless you say so.

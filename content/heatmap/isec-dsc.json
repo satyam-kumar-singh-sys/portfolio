@@ -1,0 +1,16 @@
+{
+  "id": "isec-dsc",
+  "name": "ISEC 2027 Student Data Science Challenge",
+  "org": "ISEC 2027 · Mumbai",
+  "cat": "ml",
+  "date": "2026-12-15",
+  "kind": "Submission deadline",
+  "status": "open",
+  "solo": "Solo or teams up to 4",
+  "ai": "Not established — ask before using a coding assistant",
+  "prizes": "Recognition — no verified cash",
+  "rounds": "Kaggle prelim → top 10 present in Mumbai, 18–20 Feb",
+  "url": "https://conf.researchr.org/track/isec-2027/isec-2027-student-posters-and-data-science-challenge",
+  "urlLabel": "Competition page ↗",
+  "note": "Classify human-written versus AI-generated Python and Java, scored on macro-F1. Round 1 is fully online and only the top 10 travel to Mumbai. CPU-workable with TF-IDF and classical models. Deadline 15 Dec 2026, leaderboard frozen and finalists notified 15 Jan 2027. The organisers do not say whether a coding assistant is allowed — ask first."
+}

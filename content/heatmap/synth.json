@@ -1,0 +1,16 @@
+{
+  "id": "synth",
+  "name": "Synth — Synthetic Price Data",
+  "org": "CrunchDAO · Synth",
+  "cat": "quant",
+  "date": null,
+  "group": "rolling",
+  "status": "open",
+  "solo": "Solo",
+  "ai": "AI allowed",
+  "prizes": "Rewards paused since Oct 2026",
+  "rounds": "Rolling",
+  "url": "https://hub.crunchdao.com/competitions/synth",
+  "urlLabel": "Register ↗",
+  "note": "Forecast full price distributions over 1h and 24h. Listed for the problem fit only — rewards have been paused since Oct 2026."
+}

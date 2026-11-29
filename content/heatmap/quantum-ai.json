@@ -1,0 +1,18 @@
+{
+  "id": "quantum-ai",
+  "name": "Verifiable Quantum Circuit Compilation",
+  "org": "Google Quantum AI · Kaggle",
+  "cat": "ml",
+  "hidden": true,
+  "redReason": "Agentic search over quantum-circuit compilations — long, GPU-based runs. The most compute-hungry thing on the map.",
+  "date": "2027-01-20",
+  "kind": "Final submission",
+  "status": "open",
+  "solo": "Solo",
+  "ai": "AI allowed — agentic by design",
+  "prizes": "US$150,000",
+  "rounds": "Single leaderboard",
+  "url": "https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation",
+  "urlLabel": "Register ↗",
+  "note": "Compress fault-tolerant quantum circuits with agentic search. Genuinely hard — only worth it with a spare month."
+}

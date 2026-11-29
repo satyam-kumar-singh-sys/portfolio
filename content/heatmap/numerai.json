@@ -1,0 +1,16 @@
+{
+  "id": "numerai",
+  "name": "Numerai Tournament",
+  "org": "Numerai",
+  "cat": "quant",
+  "date": null,
+  "group": "rolling",
+  "status": "open",
+  "solo": "Solo",
+  "ai": "AI allowed",
+  "prizes": "NMR payouts (staked)",
+  "rounds": "Weekly, continuous",
+  "url": "https://numer.ai/",
+  "urlLabel": "Register ↗",
+  "note": "Stock predictions on obfuscated data, scored out-of-sample. A résumé line rather than an event with a winner."
+}

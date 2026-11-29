@@ -1,0 +1,24 @@
+{
+  "id": "yale-utc",
+  "name": "Yale Undergraduate Trading Competition",
+  "org": "YUTC · Yale University",
+  "cat": "manual",
+  "date": "2026-11-20",
+  "hidden": true,
+  "redReason": "No free prelim — the first round is the two-day event in New Haven, so you would have to fund travel to the US before competing. AI is not permitted live and solo entry is unconfirmed.",
+  "kind": "Registration deadline",
+  "status": "open",
+  "solo": "Team size unconfirmed — ask",
+  "ai": "Not allowed live",
+  "prizes": "Cash + sponsor access",
+  "rounds": "2-day event, 3–4 Apr 2027",
+  "url": "https://yutc.org/",
+  "urlLabel": "Register ↗",
+  "events": [
+    {
+      "date": "2027-04-03",
+      "label": "YUTC trading days (3–4 Apr)"
+    }
+  ],
+  "note": "Market-making and estimation games in New Haven over two days. Open to students worldwide, but the first round is in person and AI is not permitted live."
+}

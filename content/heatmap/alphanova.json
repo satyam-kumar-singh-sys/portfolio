@@ -1,0 +1,16 @@
+{
+  "id": "alphanova",
+  "name": "AlphaNova Biweekly Season",
+  "org": "AlphaNova Capital",
+  "cat": "quant",
+  "date": null,
+  "group": "rolling",
+  "status": "open",
+  "solo": "Solo",
+  "ai": "AI allowed",
+  "prizes": "Up to $2,500 / cycle · ~$50K / yr",
+  "rounds": "5 cycles, walk-forward",
+  "url": "https://www.alphanova.tech/competition/biweekly",
+  "urlLabel": "Register ↗",
+  "note": "A new factor-hedged alpha every two weeks, scored live for a month. Resubmitting an old signal blocks itself."
+}

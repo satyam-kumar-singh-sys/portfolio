@@ -1,0 +1,24 @@
+{
+  "id": "codevita",
+  "name": "TCS CodeVita Season 14",
+  "org": "Tata Consultancy Services",
+  "cat": "coding",
+  "date": "2026-11-13",
+  "hidden": true,
+  "redReason": "Free to enter, but every round is proctored and AI is barred outright — it fails your AI rule, so there is no way to compete without coding unaided.",
+  "kind": "Registration deadline",
+  "status": "open",
+  "solo": "Solo",
+  "ai": "Not allowed (proctored)",
+  "prizes": "US$20,000 top 3",
+  "rounds": "3 rounds × 3 hrs",
+  "url": "https://codevita.tcsapps.com/",
+  "urlLabel": "Register ↗",
+  "events": [
+    {
+      "date": "2026-12-11",
+      "label": "Pre-qualifier round (11–12 Dec)"
+    }
+  ],
+  "note": "Global programming contest, three 3-hour rounds, batches 2027–2030. Every round is proctored and AI is barred, so it fails the AI rule. Date is from third-party listings — the official portal shows none, so register now and treat it as real."
+}

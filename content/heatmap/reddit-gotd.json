@@ -1,0 +1,16 @@
+{
+  "id": "reddit-gotd",
+  "name": "Reddit's Game of the Day Hackathon",
+  "org": "Reddit · Devpost",
+  "cat": "coding",
+  "date": "2026-12-09",
+  "kind": "Submission deadline",
+  "status": "open",
+  "solo": "Solo or team",
+  "ai": "AI explicitly welcomed",
+  "prizes": "US$35,000 cash",
+  "rounds": "Devvit daily game → app link, README, live test post",
+  "url": "https://redditgameofday2026.devpost.com/",
+  "urlLabel": "Competition page ↗",
+  "note": "A bite-sized, replayable daily game on Reddit's Devvit Web platform. AI use is explicitly welcomed, but they expect a polished, distinctive game rather than an unreviewed generated app, so the review pass is the work. The video is optional under the rules."
+}

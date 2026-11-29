@@ -1,0 +1,16 @@
+{
+  "id": "ptcg",
+  "name": "The Pokémon Company — PTCG AI Battle Challenge Playground",
+  "org": "The Pokémon Company · Kaggle",
+  "cat": "bots",
+  "date": "2027-01-01",
+  "kind": "Entry deadline",
+  "status": "open",
+  "solo": "Solo",
+  "ai": "AI allowed",
+  "prizes": "Kaggle swag, top 5",
+  "rounds": "Continuous matchmaking ladder",
+  "url": "https://www.kaggle.com/competitions/the-pokemon-company-ptcg-ai-battle-challenge-playground",
+  "urlLabel": "Register ↗",
+  "note": "Agent-versus-agent Pokémon TCG on an Elo ladder. Accept the rules by 1 Jan, final submission 8 Jan 2027, standings settle 22 Jan."
+}

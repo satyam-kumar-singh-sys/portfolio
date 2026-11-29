@@ -1,0 +1,18 @@
+{
+  "id": "integral-cup",
+  "name": "The Integral Cup — next season",
+  "org": "STEMvibe · powered by Jane Street",
+  "cat": "aptitude",
+  "date": null,
+  "group": "tba",
+  "hidden": true,
+  "redReason": "Round 1 is an offline preliminary exam at one of 50+ physical centres — proctored, no AI, and you have to be there. Fails your AI rule even though the maths itself needs none.",
+  "status": "open",
+  "solo": "Solo",
+  "ai": "Not allowed — invigilated paper",
+  "prizes": "Prize pool + research internships, Vedanta camp, quant interviews",
+  "rounds": "Offline prelim → online olympiad (top 500) → two-day finale (top 40)",
+  "url": "https://theintegralcup.in/",
+  "urlLabel": "Details ↗",
+  "note": "India's biggest undergraduate maths grand prix — 94,000+ participants, eight tracks, Jane Street title sponsor with Optiver, HRT, IMC, QRT, DE Shaw and Da Vinci behind it. Season 2 ran June–Oct 2026; Season 3 dates not announced, expect registration around June 2027."
+}

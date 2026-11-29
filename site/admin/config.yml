@@ -1,0 +1,51 @@
+# Decap CMS configuration. Edit with care: it controls the /admin editor.
+# REPLACE the two values marked REPLACE before publishing.
+backend:
+  name: github
+  repo: YOUR-USERNAME/portfolio-site        # REPLACE: owner/repository on GitHub
+  branch: main
+  base_url: https://YOUR-SITE.netlify.app   # REPLACE: your Netlify address
+  auth_endpoint: auth                       # OAuth helper path, see docs/SETUP_GUIDE.md section 7
+# local_backend: true                       # uncomment to test locally with `npx decap-server`
+
+media_folder: ""
+public_folder: ""
+publish_mode: simple
+
+collections:
+  - name: heatmap
+    label: "Competition heatmap"
+    label_singular: "Competition entry"
+    folder: content/heatmap
+    create: true
+    delete: true
+    extension: json
+    format: json
+    slug: "{{fields.id}}"
+    summary: "{{fields.name}} · {{fields.date}}"
+    sortable_fields: [date, name]
+    fields:
+      - {label: "ID (lowercase, dashes, unique)", name: id, widget: string, required: true}
+      - {label: "Name", name: name, widget: string, required: true}
+      - {label: "Organiser", name: org, widget: string, required: false}
+      - {label: Category, name: cat, widget: select, options: ["aptitude", "bots", "coding", "manual", "ml", "probability", "quant"]}
+      - {label: "Date (deadline or entry date)", name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, required: false}
+      - {label: "Kind (e.g. Registration deadline, Played)", name: kind, widget: string, required: false}
+      - {label: "Already took part", name: played, widget: boolean, default: false, required: false}
+      - {label: Status, name: status, widget: select, options: ["open", "out", "pending", "registered"]}
+      - {label: "Result", name: result, widget: string, required: false}
+      - {label: "Solo or team", name: solo, widget: string, required: false}
+      - {label: "AI rule", name: ai, widget: string, required: false}
+      - {label: "Prizes", name: prizes, widget: string, required: false}
+      - {label: "Rounds", name: rounds, widget: string, required: false}
+      - {label: "Link (full URL)", name: url, widget: string, required: false}
+      - {label: "Link text (no arrow, the page adds it)", name: urlLabel, widget: string, required: false}
+      - {label: Note, name: note, widget: text, required: false}
+      - {label: "Group", name: group, widget: string, required: false}
+      - {label: "Estimated date", name: estimated, widget: boolean, default: false, required: false}
+      - {label: "Hide from heatmap", name: hidden, widget: boolean, default: false, required: false}
+      - {label: "Reason hidden (private, not shown)", name: redReason, widget: text, required: false}
+      - {label: "Competition days", name: events, widget: list, required: false, fields: [{label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false}, {label: Label, name: label, widget: string, required: false}]}
+      - {label: "Result dates", name: results, widget: list, required: false, fields: [{label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false}, {label: Label, name: label, widget: string, required: false}]}
+      - {label: "Waiting-for-result dates", name: waiting, widget: list, required: false, fields: [{label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false}, {label: Label, name: label, widget: string, required: false}]}
+      - {label: "Submission dates", name: submits, widget: list, required: false, fields: [{label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false}, {label: Label, name: label, widget: string, required: false}]}

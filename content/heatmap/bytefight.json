@@ -1,0 +1,16 @@
+{
+  "id": "bytefight",
+  "name": "ByteFight 2027 — Georgia Tech game AI competition",
+  "org": "ByteFight · Georgia Institute of Technology",
+  "cat": "bots",
+  "date": "2027-03-05",
+  "kind": "Season start — register before kickoff",
+  "status": "open",
+  "solo": "Solo or one partner",
+  "ai": "AI allowed — PyTorch and NumPy supported, GPU resources provided",
+  "prizes": "US$5,000 · $1,500 / $1,000 / $700 down to $200 · $300 midseason",
+  "rounds": "Month of hourly rated matches on an Elo ladder → midseason tournament → top-16 bracket",
+  "url": "https://bytefight.org/signup",
+  "urlLabel": "Register ↗",
+  "note": "Write a Python bot for a strategy game revealed each year, then it is paired against other bots every few hours for a month on a chess.com-style Elo. Open to everyone, not just Georgia Tech — only the finals bracket is undergraduate-only, and travel to Atlanta is reimbursed if funding permits. Starters, a desktop client and tutorials are provided."
+}

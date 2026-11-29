@@ -1,0 +1,16 @@
+{
+  "id": "camb-battlecode",
+  "name": "Cambridge Battlecode — next season",
+  "org": "Cambridge Battlecode (CAMBC)",
+  "cat": "bots",
+  "date": null,
+  "group": "tba",
+  "status": "open",
+  "solo": "Solo — team of 1 is legal",
+  "ai": "AI allowed — bots are the task",
+  "prizes": "£18,000 pool · HRT, Citadel, Jane Street, QRT, G-Research",
+  "rounds": "4 weeks → 3 weekly sprints → international qualifier → in-person final at the Cambridge Union",
+  "url": "https://battlecode.cam/",
+  "urlLabel": "Details ↗",
+  "note": "Cambridge's Battlecode ladder — the ladder and three weekly sprints are online, and only the top teams travel to the Cambridge Union, with international finalists getting flights. Free, teams of 1–4 from any university, solo legal. Autumn '26 ran 12 Oct – 18 Nov with 831–900 teams; Spring '26 opened 16 March, so the next season is expected around then."
+}

@@ -1,0 +1,16 @@
+{
+  "id": "santa-elf",
+  "name": "Kaggle Santa 2026 — The Elf Calculator",
+  "org": "Kaggle",
+  "cat": "coding",
+  "date": "2027-01-21",
+  "kind": "Entry deadline",
+  "status": "open",
+  "solo": "Solo — teams up to 5",
+  "ai": "AI allowed — external models and AutoML permitted",
+  "prizes": "US$50,000 pool + longest-leader award",
+  "rounds": "Single leaderboard · program synthesis",
+  "url": "https://www.kaggle.com/competitions/santa-2026",
+  "urlLabel": "Register ↗",
+  "note": "Write short valid arithmetic programs for 1,000 puzzles under a 48-register cap, minimising total instruction count. Program synthesis and search rather than model training, so a CPU-only machine can genuinely compete here. Accept the rules by 21 Jan 2027, final submission 28 Jan 2027."
+}

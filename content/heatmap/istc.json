@@ -1,0 +1,34 @@
+{
+  "id": "istc",
+  "name": "ISTC 2027 — Indian Strategy & Trading Conclave",
+  "org": "ISTC · Jane Street, Optiver, Jump Trading",
+  "cat": "manual",
+  "date": null,
+  "group": "rolling",
+  "status": "registered",
+  "solo": "Solo via Trading League",
+  "ai": "Partial · Pokerbots yes, live rounds no",
+  "prizes": "Top 60: funded Mumbai finale",
+  "rounds": "3 — prelims Jan 2027 → test 13 Feb → finale 12–14 Mar",
+  "url": "https://istc.co/signin",
+  "urlLabel": "ISTC site ↗",
+  "events": [
+    {
+      "date": "2027-01-18",
+      "label": "ISTC Pokerbots prelims begin (18–24 Jan)"
+    },
+    {
+      "date": "2027-01-26",
+      "label": "ISTC Trading League prelim"
+    },
+    {
+      "date": "2027-02-13",
+      "label": "ISTC Qualifiers — Strategy & Trading Test"
+    },
+    {
+      "date": "2027-03-12",
+      "label": "ISTC Grand Finale, Mumbai (12–14 Mar)"
+    }
+  ],
+  "note": "Registered. BITSH is named in the eligibility rules. Pokerbots prelims 18–24 Jan 2027, Trading League 26 Jan, Qualifiers 13 Feb, Grand Finale in Mumbai 12–14 Mar with the top 60 funded."
+}

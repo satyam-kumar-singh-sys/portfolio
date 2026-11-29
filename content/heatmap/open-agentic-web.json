@@ -1,0 +1,16 @@
+{
+  "id": "open-agentic-web",
+  "name": "Open Agentic Web Challenge",
+  "org": "Cognizant",
+  "cat": "coding",
+  "date": "2027-01-11",
+  "kind": "Submission deadline",
+  "status": "open",
+  "solo": "Solo or team",
+  "ai": "Agents are the task — assistant use not confirmed",
+  "prizes": "US$13,000 fund · US$10,000 cash listed",
+  "rounds": "Agentic site + agent-network JSON + demo video",
+  "url": "https://cognizant-agenticweb.devpost.com/",
+  "urlLabel": "Competition page ↗",
+  "note": "Build a publicly accessible agentic website to a spec, with an agent-network JSON file and a browser runtime, plus a human-explained demo video that must not be AI-generated. A blanket permission for coding assistants is not stated — ask before relying on one."
+}

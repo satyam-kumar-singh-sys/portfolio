@@ -1,0 +1,17 @@
+{
+  "id": "bridgewater",
+  "name": "Bridgewater × Metaculus Forecasting Challenge 2027",
+  "org": "Bridgewater Associates · Metaculus",
+  "cat": "probability",
+  "date": "2027-01-12",
+  "estimated": true,
+  "kind": "Expected season start",
+  "status": "open",
+  "solo": "Solo",
+  "ai": "Not allowed",
+  "prizes": "US$30,000",
+  "rounds": "~2-month season",
+  "url": "https://www.bridgewater.com/working-at-bridgewater/students",
+  "urlLabel": "Details ↗",
+  "note": "Two-month forecasting season on Metaculus, US$30,000 pool. Date inferred from the 2026 season (12 Jan – 13 Mar) — not officially posted, so confirm before planning around it."
+}

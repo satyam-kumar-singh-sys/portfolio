@@ -1,0 +1,22 @@
+{
+  "id": "topquant",
+  "name": "Top Quant Arena — Lab milestone",
+  "org": "AthenAI Institute · Darwinex Zero",
+  "cat": "quant",
+  "date": "2026-12-15",
+  "kind": "Lab access milestone",
+  "status": "open",
+  "solo": "Solo",
+  "ai": "AI allowed — AI is a competitor class",
+  "prizes": "€3.15M capital allocation",
+  "rounds": "5 phases from 15 Jan 2027",
+  "url": "https://topquant.athenai.institute/en/",
+  "urlLabel": "Register ↗",
+  "events": [
+    {
+      "date": "2027-01-15",
+      "label": "Phase 1 opens"
+    }
+  ],
+  "note": "Humans versus AI versus random strategies on a backtesting lab that unlocks on 15 Dec; Phase 1 starts 15 Jan 2027. Prizes are capital, not cash."
+}

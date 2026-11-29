@@ -1,0 +1,22 @@
+{
+  "id": "quantile",
+  "name": "Quantile 2027 — IQCS Quant Championship",
+  "org": "IQCS · PClub IIT Kanpur · Jane Street",
+  "cat": "quant",
+  "date": null,
+  "group": "tba",
+  "status": "open",
+  "solo": "Solo",
+  "ai": "Not stated — check the rules page",
+  "prizes": "₹1,50,000 pool · two days at IIT Kanpur · firms see your score",
+  "rounds": "Spark online (17 Jan) → Orbit at IIT centres (Feb) → Nova at IIT Kanpur (Mar)",
+  "url": "https://quantile.iqcs.in/",
+  "urlLabel": "Notify me ↗",
+  "events": [
+    {
+      "date": "2027-01-17",
+      "label": "Spark — stage 1, online"
+    }
+  ],
+  "note": "India's first quant championship with no answer key — hidden systems, decisions under uncertainty, and no paper to practise on. Free, individual, any Indian college and any discipline, no finance knowledge needed. Registration has not opened yet; Jane Street is founding title sponsor and Stage 1 is online."
+}

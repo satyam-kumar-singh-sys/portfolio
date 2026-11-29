@@ -1,0 +1,16 @@
+{
+  "id": "ai4finance",
+  "name": "AI4Finance Open Trading Challenge",
+  "org": "AI4Finance Foundation",
+  "cat": "quant",
+  "date": null,
+  "group": "rolling",
+  "status": "pending",
+  "solo": "Solo",
+  "ai": "AI allowed — RL/ML agents",
+  "prizes": "US$3,500 / $1,000 / $500",
+  "rounds": "Continuous paper-trading",
+  "url": "https://github.com/AI4Finance-Foundation",
+  "urlLabel": "Competition page ↗",
+  "note": "FinRL-based paper trading, no close date — rank accrues as the season continues. finrl repo went up 13 Nov 2026."
+}

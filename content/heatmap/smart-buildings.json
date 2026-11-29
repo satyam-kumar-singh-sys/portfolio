@@ -1,0 +1,18 @@
+{
+  "id": "smart-buildings",
+  "name": "Smart Buildings Competition",
+  "org": "NeurIPS 2026 · Kaggle",
+  "cat": "ml",
+  "hidden": true,
+  "redReason": "Kaggle ML leaderboard; the gains come from GPU-tuned gradient-boosted ensembles. Same wall as S6E11.",
+  "date": "2027-01-03",
+  "kind": "Entry deadline",
+  "status": "open",
+  "solo": "Solo",
+  "ai": "AI allowed · offline inference",
+  "prizes": "Workshop recognition",
+  "rounds": "Leaderboard + workshop",
+  "url": "https://www.kaggle.com/competitions/neurips-2026-smart-buildings",
+  "urlLabel": "Register ↗",
+  "note": "Building energy prediction. Final submission 15 Jan 2027."
+}

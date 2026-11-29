@@ -1,0 +1,23 @@
+{
+  "id": "superr-r1",
+  "name": "SupeRR Selector S2 — Round 1",
+  "org": "Rajasthan Royals · Unstop",
+  "cat": "ml",
+  "date": null,
+  "kind": "Played",
+  "played": true,
+  "status": "pending",
+  "solo": "Solo — individual only, no teams",
+  "ai": "AI welcome for analysis; picks must be yours",
+  "prizes": "Goa IPL auction trip · Mumbai trip + merch for top 16 · certificates",
+  "rounds": "Round 1 of 3 — analysis PDF/PPT over RR's pressure data",
+  "url": "https://unstop.com/hackathons/crp-superr-selector-season-2-help-shape-rajasthan-royals-ipl-2027-auction-strategy-rajasthan-royals-1792758",
+  "urlLabel": "Competition page ↗",
+  "waiting": [
+    {
+      "date": "2026-11-18",
+      "label": "Round 1 submitted — awaiting the shortlist"
+    }
+  ],
+  "note": "Round 1 of 3: analysis submitted over Rajasthan Royals' own pressure data, awaiting the shortlist. Round 2 is an in-person Mumbai hackathon for the top 16, and Round 3 is the IPL 2027 auction in Goa — both tracked as their own entries."
+}

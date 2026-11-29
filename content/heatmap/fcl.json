@@ -1,0 +1,16 @@
+{
+  "id": "fcl",
+  "name": "Florent Code League (FCL 2027)",
+  "org": "Florent · Stockholm",
+  "cat": "bots",
+  "date": null,
+  "group": "tba",
+  "status": "open",
+  "solo": "Solo or teams up to 4",
+  "ai": "Not stated — ask before using a coding assistant",
+  "prizes": "€20,000 pool in FCL 2026 · 2027 prizes to be announced",
+  "rounds": "Open ladder, best-of-five → off-season test sprints → 2027 season",
+  "url": "https://code.florent.vc/",
+  "urlLabel": "Join the ladder ↗",
+  "note": "Write a Python bot that runs a Core, the builders it spawns and their turrets, and the ladder plays rated best-of-five matches all day. Free, 16+, open to any country, solo fine. The 2026 season ended with live finals in Stockholm but the ladder never closed, so you can submit now."
+}

@@ -1,0 +1,18 @@
+{
+  "id": "gemma4",
+  "name": "Google — The Gemma 4 Developer Agent Competition",
+  "org": "Google DeepMind · Kaggle",
+  "cat": "ml",
+  "hidden": true,
+  "redReason": "Post-training a 12B/31B Gemma 4 into a coding agent is a GPU job — LoRA plus RL on a CPU-only Core Ultra 5 will not finish.",
+  "date": "2026-11-25",
+  "kind": "Entry deadline",
+  "status": "open",
+  "solo": "Solo or team",
+  "ai": "AI allowed — agents are the task",
+  "prizes": "US$110,000 in total",
+  "rounds": "Leaderboard + paper track",
+  "url": "https://www.kaggle.com/competitions/gemma-4-developer-agent",
+  "urlLabel": "Register ↗",
+  "note": "Post-train a 12B/31B Gemma 4 into a coding agent that edits real repos. Accept the rules by 25 Nov, final submission 2 Dec 2026. GPU work — it will not finish on a CPU-only machine."
+}

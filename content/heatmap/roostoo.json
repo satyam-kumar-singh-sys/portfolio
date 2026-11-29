@@ -1,0 +1,16 @@
+{
+  "id": "roostoo",
+  "name": "Roostoo Quant Trading Hackathon — Hong Kong × Australia × India",
+  "org": "Roostoo Labs · Susquehanna (SIG) · AWS",
+  "cat": "quant",
+  "date": null,
+  "group": "tba",
+  "status": "open",
+  "solo": "Solo, or teams of up to 4",
+  "ai": "AI allowed — bots are the task",
+  "prizes": "SIG fast-track, AWS credits, cash for regional winners",
+  "rounds": "Apply → 2-week live trading → regional finals → HK finale",
+  "url": "https://www.roostoo.com/",
+  "urlLabel": "Details ↗",
+  "note": "Deploy a live strategy on Roostoo's exchange for two weeks, scored on Sortino, Sharpe and Calmar rather than raw return. About 190 university teams across three regions, and you enter the India bracket. Free, remote and CPU-friendly; the 2026 edition closed 29 Sep and the next is unannounced."
+}

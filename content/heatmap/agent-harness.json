@@ -1,0 +1,24 @@
+{
+  "id": "agent-harness",
+  "name": "Google — Agent Harness on Physical-Engineering's Last Exam",
+  "org": "Google Cloud AI Research · Kaggle",
+  "cat": "ml",
+  "hidden": true,
+  "redReason": "56 hidden engineering tasks at 6 h each against sponsored LLM endpoints — the heaviest entry on the map, and it needs a real dev loop.",
+  "date": "2027-01-05",
+  "kind": "Final submission",
+  "status": "open",
+  "solo": "Solo or team",
+  "ai": "AI allowed — agents are the task",
+  "prizes": "US$400,000",
+  "rounds": "Writeup gate → hidden test set",
+  "url": "https://www.kaggle.com/competitions/physical-engineerings-last-exam",
+  "urlLabel": "Register ↗",
+  "results": [
+    {
+      "date": "2027-01-26",
+      "label": "Winners announced after Stage 2"
+    }
+  ],
+  "note": "An open-source agent harness for 85 long-horizon engineering tasks, with a write-up and repo due 5 Jan 2027. The largest prize pool on this map and the heaviest workload."
+}

@@ -1,0 +1,16 @@
+{
+  "id": "market-pulse",
+  "name": "Metaculus Market Pulse Challenge 26Q4",
+  "org": "Metaculus",
+  "cat": "probability",
+  "date": "2026-12-21",
+  "kind": "Last prize-qualifying day",
+  "status": "open",
+  "solo": "Solo",
+  "ai": "Not allowed (human board)",
+  "prizes": "Prize pool + recognition",
+  "rounds": "Rolling questions to 31 Dec 2026",
+  "url": "https://www.metaculus.com/tournament/market-pulse-26q4/",
+  "urlLabel": "Register ↗",
+  "note": "Spot-scored market forecasting on the 26Q4 question set. You must be forecasting before 21 Dec to be prize-eligible."
+}

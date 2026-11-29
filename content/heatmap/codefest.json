@@ -1,0 +1,24 @@
+{
+  "id": "codefest",
+  "name": "IICPC Global Codefest 2027",
+  "org": "IICPC",
+  "cat": "coding",
+  "date": "2027-01-15",
+  "hidden": true,
+  "redReason": "Prelims are sat offline at centres across India — invigilated, no AI, and you have to travel to one. The same blocker as QuantFest.",
+  "kind": "Application deadline",
+  "status": "open",
+  "solo": "Solo, or teams",
+  "ai": "Not allowed at prelims (offline paper)",
+  "prizes": "International seats · Jane Street / HRT / IMC pipeline",
+  "rounds": "Applications 15 Dec–15 Jan → prelims 31 Jan → regionals March → finals April",
+  "url": "https://iicpc.com/",
+  "urlLabel": "Details ↗",
+  "events": [
+    {
+      "date": "2027-01-31",
+      "label": "Prelims, offline at centres"
+    }
+  ],
+  "note": "Competitive programming and CS fundamentals. Applications run 15 Dec 2026 – 15 Jan 2027 (tentative), prelims the last Sunday of January, regionals the first two Sundays of March, finals over 4–5 days in early April. More international and female seats in 2027."
+}

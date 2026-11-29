@@ -1,0 +1,18 @@
+{
+  "id": "rtg",
+  "name": "Optiver Ready Trader Go — next edition",
+  "org": "Optiver",
+  "cat": "quant",
+  "date": null,
+  "group": "tba",
+  "hidden": true,
+  "redReason": "Entry is restricted by territory — the published terms limit it to students at universities in the EU/UK, and earlier editions to Australia and New Zealand. India is not a listed territory.",
+  "status": "open",
+  "solo": "Solo, or teams of up to 3",
+  "ai": "AI allowed — code is the task",
+  "prizes": "€30,000 first prize",
+  "rounds": "Register (~March) → build an algo → live rounds on Optibook",
+  "url": "https://readytradergo.optiver.com/",
+  "urlLabel": "Check eligibility ↗",
+  "note": "Optiver's student coding competition on its own simulated exchange. Registration has historically closed in early March, and it is only worth a look if the territory list widens to India."
+}

@@ -1,0 +1,16 @@
+{
+  "id": "brain",
+  "name": "WorldQuant BRAIN Challenges",
+  "org": "WorldQuant",
+  "cat": "quant",
+  "date": null,
+  "group": "rolling",
+  "status": "open",
+  "solo": "Solo",
+  "ai": "AI allowed",
+  "prizes": "Path to paid Research Consultant",
+  "rounds": "Continuous + periodic contests",
+  "url": "https://www.worldquant.com/brain/",
+  "urlLabel": "Register ↗",
+  "note": "Build and backtest alphas in the browser. Nothing pushes you, so set your own deadline; the registered event is the IQC above."
+}

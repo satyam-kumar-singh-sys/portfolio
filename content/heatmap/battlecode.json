@@ -1,0 +1,17 @@
+{
+  "id": "battlecode",
+  "name": "MIT Battlecode 2027",
+  "org": "MIT Battlecode",
+  "cat": "bots",
+  "date": "2027-01-08",
+  "estimated": true,
+  "kind": "Registration deadline",
+  "status": "open",
+  "solo": "Solo — team of 1 is legal",
+  "ai": "Partial · compute-limited",
+  "prizes": "US$20,000–$50,000+",
+  "rounds": "Sprints → ladder → MIT final",
+  "url": "https://battlecode.org/",
+  "urlLabel": "Register ↗",
+  "note": "Autonomous bot armies in Java or Scala. International students are explicitly welcome and finalists have been flown to MIT. Date follows the historical 8 Jan deadline."
+}

@@ -1,0 +1,18 @@
+{
+  "id": "qnh",
+  "name": "Quantumard National Hackathon 2027",
+  "org": "Quantumard · India",
+  "cat": "coding",
+  "date": "2026-12-15",
+  "hidden": true,
+  "redReason": "Minimum team of 2 — solo entries are not accepted, so it fails your no-teams rule regardless of the AI and fee position.",
+  "kind": "Pre-registration deadline",
+  "status": "open",
+  "solo": "Team of 2 or more — no solo entry",
+  "ai": "AI allowed",
+  "prizes": "₹5,00,000+ in prizes & perks",
+  "rounds": "Screening → build → finale",
+  "url": "https://qnh.quantumard.com/",
+  "urlLabel": "Register ↗",
+  "note": "AI/ML, fintech and security tracks; shortlisted teams skip screening. Minimum team of two, so it is out unless you find a teammate."
+}

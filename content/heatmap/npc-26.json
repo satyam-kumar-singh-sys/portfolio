@@ -1,0 +1,18 @@
+{
+  "id": "npc-26",
+  "name": "National Probability Challenge — prelims",
+  "org": "Techfest, IIT Bombay",
+  "cat": "probability",
+  "date": "2026-10-31",
+  "kind": "Played",
+  "played": true,
+  "status": "out",
+  "result": "Result out · did not qualify",
+  "solo": "Solo prelims",
+  "ai": "Not allowed",
+  "prizes": "Cash + Techfest recognition",
+  "rounds": "2 — online prelims → on-site final",
+  "url": "https://techfest.org/competitions/npc",
+  "urlLabel": "Competition page ↗",
+  "note": "60-minute individual online probability test. Did not qualify for the finale at IIT Bombay."
+}

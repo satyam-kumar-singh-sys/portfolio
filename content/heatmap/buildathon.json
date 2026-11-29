@@ -1,0 +1,24 @@
+{
+  "id": "buildathon",
+  "name": "Builders Buildathon 2026 — Mech Royale",
+  "org": "Builders · Ohio State University",
+  "cat": "coding",
+  "date": null,
+  "kind": "Played",
+  "played": true,
+  "status": "out",
+  "result": "Rank 387 / 410 · took part, did not qualify (result 22 Nov)",
+  "solo": "Solo or one partner — team GFC",
+  "ai": "AI allowed in every track",
+  "prizes": "$5,000 for the Mech Royale winner",
+  "rounds": "Practice on 96 seeds → top 32 final",
+  "url": "https://www.joinbuilders.org/buildathon",
+  "urlLabel": "Track pages ↗",
+  "events": [
+    {
+      "date": "2026-11-22",
+      "label": "Mech Royale final day — bot submitted for the 11 AM ET cutoff"
+    }
+  ],
+  "note": "A bot for a 16-mech battle royale: ten times a second it gets what the mech sees and hears and replies with where to move, aim and fire, and placement counts rather than kills. Entered the Mech Royale track as team GFC with a Python bot, \"Oval Sentinel\", ranked 387 of 410 and did not reach the top-32 final. Practice peaked at 1.66 against a 1.15 starter baseline, with a practice placing of 396 of 418 — the weakness was visible all weekend. No timeouts, crashes or protocol failures, so the policy lost rather than the plumbing. Ran 20–22 Nov 2026."
+}

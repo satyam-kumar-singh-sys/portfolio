@@ -1,0 +1,4 @@
+# Python dependencies
+#
+# The site itself has no dependencies: it is plain HTML, CSS and JavaScript.
+# The build scripts use only the Python standard library (Python 3.10+).

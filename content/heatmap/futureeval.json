@@ -1,0 +1,16 @@
+{
+  "id": "futureeval",
+  "name": "FutureEval Bot Tournament — Fall 2026",
+  "org": "Metaculus · FutureEval",
+  "cat": "probability",
+  "date": "2027-01-06",
+  "kind": "Season close",
+  "status": "open",
+  "solo": "Solo",
+  "ai": "AI allowed — required",
+  "prizes": "US$50,000",
+  "rounds": "Season-long bot scoring",
+  "url": "https://www.metaculus.com/",
+  "urlLabel": "Register ↗",
+  "note": "Submit an autonomous forecasting bot. Tiny field for the prize pool, and it combines probability calibration with model building."
+}

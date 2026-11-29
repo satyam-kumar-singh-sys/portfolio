@@ -1,0 +1,16 @@
+{
+  "id": "duke",
+  "name": "Duke FinTech Trading Competition",
+  "org": "Duke FinTech · Gothic Hedge Society",
+  "cat": "manual",
+  "date": null,
+  "group": "rolling",
+  "status": "open",
+  "solo": "Solo",
+  "ai": "Unclear — check API rules",
+  "prizes": "Per-season recognition",
+  "rounds": "Continuous season",
+  "url": "https://fintechtradingcompetition.com/",
+  "urlLabel": "Register ↗",
+  "note": "Paper trading on Interactive Brokers with risk-adjusted scoring. Filler only — a weak signal next to ISTC."
+}

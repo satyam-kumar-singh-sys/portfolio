@@ -1,0 +1,16 @@
+{
+  "id": "metaculus-cup",
+  "name": "Metaculus Cup — Fall 2026",
+  "org": "Metaculus",
+  "cat": "probability",
+  "date": "2027-01-01",
+  "kind": "Season close",
+  "status": "open",
+  "solo": "Solo",
+  "ai": "Not allowed (human board)",
+  "prizes": "US$5,000",
+  "rounds": "~17 weekly batches",
+  "url": "https://www.metaculus.com/tournament/metaculus-cup-fall-2026/",
+  "urlLabel": "Register ↗",
+  "note": "Seasonal forecasting tournament, Fall 2026. Joining late — enter for the track record and the next full season."
+}

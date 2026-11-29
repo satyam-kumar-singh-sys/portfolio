@@ -1,0 +1,18 @@
+{
+  "id": "quantfest",
+  "name": "IICPC QuantFest 2027",
+  "org": "IICPC · IIT Madras Research Park",
+  "cat": "coding",
+  "date": null,
+  "group": "tba",
+  "hidden": true,
+  "redReason": "The pre-qualifier is an offline, screen-proctored Codeforces paper — no AI, and you sit it at a campus venue. Fails the AI rule.",
+  "status": "open",
+  "solo": "Solo prelims",
+  "ai": "Not allowed (proctored)",
+  "prizes": "Jane Street / HRT / IMC pipeline",
+  "rounds": "Prelims → regionals → finals",
+  "note": "IICPC's tentative 2027 schedule: prelims the third Sunday of August, regionals the third week of September, finals over the October long weekend. Same family as QuantStorm, so your R2 podium is a strong credential here.",
+  "url": "https://iicpc.com/",
+  "urlLabel": "Details ↗"
+}

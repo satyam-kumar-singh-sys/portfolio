@@ -1,0 +1,24 @@
+{
+  "id": "ritc",
+  "name": "Rotman International Trading Competition",
+  "org": "Rotman School · University of Toronto",
+  "cat": "manual",
+  "date": "2026-12-04",
+  "hidden": true,
+  "redReason": "Team of 4 required (nothing solo), plus a CAD 2,000+ team entry fee, plus travel to Toronto for the first round. Fails all three of your criteria at once.",
+  "kind": "Registration deadline",
+  "status": "open",
+  "solo": "Team of 4 required",
+  "ai": "Partial",
+  "prizes": "Cash + RITC title",
+  "rounds": "3-day event, 18–20 Feb 2027",
+  "url": "https://www.rotman.utoronto.ca/faculty-and-research/education-labs/bmo-financial-group-finance-research-and-trading-lab/rotman-international-trading-competition/",
+  "urlLabel": "Register ↗",
+  "events": [
+    {
+      "date": "2027-02-18",
+      "label": "RITC trading days (18–20 Feb)"
+    }
+  ],
+  "note": "The benchmark university trading competition. Needs a team of four, a CAD 2,000+ entry fee and travel to Toronto for the first round."
+}

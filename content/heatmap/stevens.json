@@ -1,0 +1,25 @@
+{
+  "id": "stevens",
+  "name": "Stevens HFTC 2027",
+  "org": "Stevens Institute of Technology",
+  "cat": "quant",
+  "date": "2027-02-01",
+  "estimated": true,
+  "hidden": true,
+  "redReason": "Teams of 2–4 only, plus a non-refundable US$100–250 team fee if selected. No solo entry.",
+  "kind": "Application deadline",
+  "status": "open",
+  "solo": "Team of 2–4 required",
+  "ai": "AI allowed",
+  "prizes": "~US$2,000 / $1,200 / $400",
+  "rounds": "Screen → 5 trading days, Apr 2027",
+  "url": "https://fsc.stevens.edu/hftc/",
+  "urlLabel": "Register ↗",
+  "events": [
+    {
+      "date": "2027-04-02",
+      "label": "First scored trading day (Apr 2027)"
+    }
+  ],
+  "note": "High-frequency algo trading on the SHIFT simulator, open worldwide. Teams of two to four and a US$100–250 fee once selected; aim for 1 Feb, listings put the cutoff nearer 15 Feb."
+}

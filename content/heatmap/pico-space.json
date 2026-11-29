@@ -1,0 +1,18 @@
+{
+  "id": "pico-space",
+  "name": "PICO Space Program",
+  "org": "PICO",
+  "cat": "coding",
+  "date": null,
+  "group": "tba",
+  "hidden": true,
+  "redReason": "The official FAQ lists the countries it accepts and India is not among them — directories that call it \"open in India\" are wrong, the official eligibility page controls.",
+  "status": "open",
+  "solo": "Solo or team — unconfirmed",
+  "ai": "Not stated",
+  "prizes": "Programme placement",
+  "rounds": "Application → selection",
+  "url": "https://picospaceprogram.com/",
+  "urlLabel": "Details ↗",
+  "note": "Not open to an India-based entrant — the official FAQ lists the accepted countries and India is not among them, whatever the directories say."
+}

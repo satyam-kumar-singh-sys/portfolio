@@ -1,0 +1,17 @@
+{
+  "id": "iqc",
+  "name": "WorldQuant IQC 2027",
+  "org": "WorldQuant",
+  "cat": "quant",
+  "date": "2027-03-17",
+  "estimated": true,
+  "kind": "Expected registration opens",
+  "status": "open",
+  "solo": "Solo — team of one",
+  "ai": "AI allowed",
+  "prizes": "Global $20K · national $3K",
+  "rounds": "3 stages to a live final",
+  "url": "https://www.worldquant.com/iqc/",
+  "urlLabel": "Details ↗",
+  "note": "WorldQuant's alpha-building contest on BRAIN, three stages to a live final; India is prize-eligible. Date inferred from the 2026 edition, which opened 17 Mar."
+}

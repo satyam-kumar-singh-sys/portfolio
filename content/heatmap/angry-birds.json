@@ -1,0 +1,16 @@
+{
+  "id": "angry-birds",
+  "name": "Angry Birds AI Competition 2027",
+  "org": "AI Birds",
+  "cat": "bots",
+  "date": null,
+  "group": "tba",
+  "status": "open",
+  "solo": "Solo — teams optional",
+  "ai": "AI is the task — assistant rules unconfirmed",
+  "prizes": "Per edition",
+  "rounds": "Agent build → conference play-off",
+  "url": "https://aibirds.org/",
+  "urlLabel": "Details ↗",
+  "note": "Autonomous agents playing Angry Birds levels. Dates, conference and software are all still TBC and the coding-assistant policy is unconfirmed — a watchlist item, not a plan."
+}

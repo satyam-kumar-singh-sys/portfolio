@@ -1,0 +1,24 @@
+{
+  "id": "limit",
+  "name": "LIMIT 2027 — ISI Bangalore Mathematics Competition",
+  "org": "ISI Bangalore · Jane Street",
+  "cat": "aptitude",
+  "date": "2026-12-13",
+  "hidden": true,
+  "redReason": "₹299 registration fee — it is not a free prelim, which is the one rule it breaks. Everything else fits: online, solo, undergraduate Category C, a 90-minute paper on 3 Jan 2027 and no travel.",
+  "kind": "Registration deadline",
+  "status": "open",
+  "solo": "Solo",
+  "ai": "Not allowed — timed exam",
+  "prizes": "Rewards worth ₹1,50,000+ · camps at ISI Bangalore",
+  "rounds": "Objective paper → interview → camp",
+  "url": "https://www.limitisi.in/",
+  "urlLabel": "Register ↗",
+  "events": [
+    {
+      "date": "2027-01-03",
+      "label": "Category C exam, 3:00 PM IST"
+    }
+  ],
+  "note": "Open-book online mathematics paper; Category C is for undergraduates. Top 10 per category get a funded camp at ISI Bangalore, top 50 an online camp. Registration closes 13 Dec 2026, exam 3 Jan 2027."
+}

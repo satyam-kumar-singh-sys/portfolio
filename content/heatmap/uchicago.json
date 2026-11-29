@@ -1,0 +1,24 @@
+{
+  "id": "uchicago",
+  "name": "UChicago Trading Competition 2027",
+  "org": "University of Chicago",
+  "cat": "manual",
+  "date": null,
+  "group": "rolling",
+  "hidden": true,
+  "redReason": "Teams of 3–4 only, and the first round is the in-person event in Chicago — travel before you compete. Neither solo nor free.",
+  "status": "open",
+  "solo": "Team of 3–4 required",
+  "ai": "Partial",
+  "prizes": "Cash, varies by year",
+  "rounds": "2 days, 9–10 Apr 2027",
+  "url": "https://tradingcompetition.uchicago.edu/",
+  "urlLabel": "Register ↗",
+  "events": [
+    {
+      "date": "2027-04-09",
+      "label": "UChicago trading days (9–10 Apr)"
+    }
+  ],
+  "note": "Team trading competition in Chicago for first- and second-year undergraduates. The first round is the in-person event, and international eligibility is unstated — ask first."
+}

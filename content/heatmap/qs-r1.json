@@ -1,0 +1,18 @@
+{
+  "id": "qs-r1",
+  "name": "QuantStorm R1 — Divided Oracle bot",
+  "org": "IICPC QuantStorm · IIT Bombay",
+  "cat": "quant",
+  "date": "2026-08-17",
+  "kind": "Played",
+  "played": true,
+  "status": "out",
+  "result": "Rank 44 / 2,118",
+  "solo": "Solo",
+  "ai": "AI allowed",
+  "prizes": "Qualification to R2",
+  "rounds": "Online bot round",
+  "url": "https://github.com/vishwasmiddha/quantstorm-ps",
+  "urlLabel": "Organizer repo ↗",
+  "note": "Online bot round of IIT Bombay's quant competition. Rank 44 of 2,118 earned the R2 invitation — substantially AI-assisted, so not an original top-40 placing."
+}

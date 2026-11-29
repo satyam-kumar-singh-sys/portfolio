@@ -1,0 +1,2 @@
+# Only needed for the browser checks in qa/check.py
+playwright>=1.45

@@ -1,0 +1,24 @@
+{
+  "id": "istc-sim2",
+  "name": "ISTC Online Trading Simulation #2",
+  "org": "ISTC · Indian Strategy & Trading Conclave",
+  "cat": "manual",
+  "date": null,
+  "kind": "Played",
+  "played": true,
+  "status": "out",
+  "result": "Rank 356 / 456 · PnL −296.00",
+  "solo": "Solo",
+  "ai": "Not applicable — live session",
+  "prizes": "Top 10: sponsor merch",
+  "rounds": "3 games — sum of draws → dice walk → battleship",
+  "url": "https://istc.co/signin",
+  "urlLabel": "ISTC site ↗",
+  "events": [
+    {
+      "date": "2026-11-28",
+      "label": "Trading Simulation #2 — three market-making games, 6:00 PM"
+    }
+  ],
+  "note": "Three live market-making games back to back, PnL aggregated across all three, about 450 participants — finished 356 of 456 at −296.00. Game 1, sum of draws: +63.00 (107th of 438). Game 2, dice walk: −418.00, the whole night — a short binary held into an upper-barrier payout. Game 3, battleship: +59.00, a partial recovery. The Game 2 and Game 3 figures are inferred from the PnL carried into and out of Battleship, not printed per game. Top 10 won sponsor merch."
+}

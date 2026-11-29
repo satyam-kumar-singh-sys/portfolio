@@ -1,0 +1,18 @@
+{
+  "id": "nfl-bowl",
+  "name": "NFL Big Data Bowl 2027 — University Track",
+  "org": "NFL Football Operations · Kaggle",
+  "cat": "ml",
+  "hidden": true,
+  "redReason": "Player-tracking computer vision and modelling, all compute-bound. A judged writeup still needs GPU-class training.",
+  "date": "2027-01-06",
+  "kind": "Entry deadline",
+  "status": "open",
+  "solo": "Solo",
+  "ai": "AI to build · writeup must be yours",
+  "prizes": "US$100,000 · $45K undergrad track",
+  "rounds": "Writeup → judging → Combine final",
+  "url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2027",
+  "urlLabel": "Register ↗",
+  "note": "Undergraduate-only University Track, and a solo entry qualifies. Judged on analysis rather than leaderboard luck — and a saved draft is not an entry."
+}

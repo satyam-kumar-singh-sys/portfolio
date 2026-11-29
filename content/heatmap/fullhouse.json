@@ -1,0 +1,18 @@
+{
+  "id": "fullhouse",
+  "name": "FullHouse 2027 — London × Munich",
+  "org": "FullHouse Hackathon",
+  "cat": "bots",
+  "date": null,
+  "group": "rolling",
+  "hidden": true,
+  "redReason": "The first round is played on site in London or Munich — there is no remote way to do it, so you would have to fund a trip to Europe before competing at all. Travel rule.",
+  "status": "open",
+  "solo": "Solo",
+  "ai": "AI allowed",
+  "prizes": "£6,000+",
+  "rounds": "On-site first round → ladder → live bracket",
+  "url": "https://fullhousehackathon.com/",
+  "urlLabel": "Details ↗",
+  "note": "Pokerbot hackathon whose first round is played on site in London or Munich, with no remote option — so it fails the no-travel rule whatever else it offers."
+}

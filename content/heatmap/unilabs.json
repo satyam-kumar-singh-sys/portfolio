@@ -1,0 +1,24 @@
+{
+  "id": "unilabs",
+  "name": "Brevan Howard × UChicago Digital Assets",
+  "org": "UChicago · Brevan Howard",
+  "cat": "manual",
+  "date": null,
+  "group": "tba",
+  "hidden": true,
+  "redReason": "One-day event in Chicago with no published eligibility — travel required for the first round, solo status unpublished, AI rules unstated.",
+  "status": "open",
+  "solo": "Unpublished",
+  "ai": "Unknown",
+  "prizes": "Cash, top 3 portfolios",
+  "rounds": "1 day, 23 Apr 2027",
+  "url": "https://careeradvancement.uchicago.edu/careers-in/finance/finance-competitions/",
+  "urlLabel": "Details ↗",
+  "events": [
+    {
+      "date": "2027-04-23",
+      "label": "Digital-asset competition day"
+    }
+  ],
+  "note": "Event date known, but registration and eligibility are not posted. Assume US-based until told otherwise."
+}

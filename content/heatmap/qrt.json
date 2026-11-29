@@ -1,0 +1,16 @@
+{
+  "id": "qrt",
+  "name": "QRT Data Challenge — Asset Allocation",
+  "org": "Qube Research & Technologies · ENS",
+  "cat": "quant",
+  "date": null,
+  "group": "rolling",
+  "status": "open",
+  "solo": "Solo",
+  "ai": "AI allowed",
+  "prizes": "Recruiting value, no cash pool",
+  "rounds": "Single leaderboard",
+  "url": "https://challengedata.ens.fr/challenges/167",
+  "urlLabel": "Register ↗",
+  "note": "Predict next-day return sign from daily allocations. Running since Jan 2026, so it is a mature leaderboard."
+}

@@ -1,0 +1,24 @@
+{
+  "id": "spc",
+  "name": "Shaastra Programming Contest 2027",
+  "org": "IIT Madras · Shaastra",
+  "cat": "coding",
+  "date": "2026-11-28",
+  "hidden": true,
+  "redReason": "The prelims are a rated CodeChef Starters contest — no AI, and the finals are on campus at IIT Madras. Same two blockers as QuantFest.",
+  "kind": "Registration deadline",
+  "status": "open",
+  "solo": "Solo — individual only",
+  "ai": "Not allowed — rated contest",
+  "prizes": "₹1,30,000 · Code Champion title",
+  "rounds": "CodeChef Starters prelims (1–8 Dec) → offline finals at IIT Madras (29 Dec–9 Jan)",
+  "url": "https://unstop.com/hackathons/shaastra-programming-contest-2027-iit-madras-1782685",
+  "urlLabel": "Register ↗",
+  "events": [
+    {
+      "date": "2026-12-01",
+      "label": "CodeChef Starters prelims open (1–8 Dec)"
+    }
+  ],
+  "note": "IIT Madras's flagship competitive programming contest, free and individual. Shortlisting comes from the problems common across divisions in a rated CodeChef Starters round."
+}

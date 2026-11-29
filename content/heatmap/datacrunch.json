@@ -1,0 +1,16 @@
+{
+  "id": "datacrunch",
+  "name": "DataCrunch Equity Market Neutral #2",
+  "org": "CrunchDAO",
+  "cat": "quant",
+  "date": null,
+  "group": "rolling",
+  "status": "open",
+  "solo": "Solo",
+  "ai": "AI allowed",
+  "prizes": "USDC, weekly",
+  "rounds": "Weekly, ongoing",
+  "url": "https://hub.crunchdao.com/competitions/datacrunch-2",
+  "urlLabel": "Register ↗",
+  "note": "Rank stocks weekly in a market-neutral setup. Needs a crypto wallet."
+}

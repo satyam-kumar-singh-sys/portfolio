@@ -1,0 +1,17 @@
+{
+  "id": "prosperity",
+  "name": "IMC Prosperity 5",
+  "org": "IMC Trading",
+  "cat": "quant",
+  "date": "2027-03-16",
+  "estimated": true,
+  "kind": "Expected registration opens",
+  "status": "open",
+  "solo": "Solo (or team ≤5)",
+  "ai": "Partial · manual round is you",
+  "prizes": "US$50,000 pool",
+  "rounds": "5 rounds, algo + manual",
+  "url": "https://prosperity.imc.com/",
+  "urlLabel": "Details ↗",
+  "note": "IMC's five-round algo and manual trading contest, US$50,000 pool, with India explicitly prize-eligible. The closest global analogue to QuantStorm plus SIG combined. Date inferred from Prosperity 4, which opened 16 Mar 2026."
+}
