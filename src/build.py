@@ -12,6 +12,7 @@ Run:  python3 src/build.py                      (writes both files)
       python3 src/build.py --content            (prints the generated window.PF script only)
 """
 import base64, html, json, pathlib, sys
+from datetime import datetime, timedelta, timezone
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE_DIR = ROOT / "content" / "site"
@@ -83,6 +84,12 @@ def content_js():
 
 
 # ---------- static HTML (same markup the page script writes, produced at build time) ----------
+
+def updated_html():
+    """Build date in India time (UTC+05:30). Shown on the page as "Last updated"."""
+    now = datetime.now(timezone(timedelta(hours=5, minutes=30)))
+    return f'<time datetime="{now:%Y-%m-%d}">{now.day} {now:%B %Y}</time>'
+
 
 def e(value):
     return html.escape(str(value), quote=True)
@@ -241,6 +248,7 @@ def render_page(pf):
         "<!--SEO-->": seo_head(pf),
         "<!--ROLE-->": e(pf["role"] + " · " + pf["location"]),
         "<!--ABOUT-->": about_html(pf),
+        "<!--UPDATED-->": updated_html(),
         "<!--NOSCRIPT-->": noscript_html(pf),
         "/*CONTENT*/": content_js(),
     }
