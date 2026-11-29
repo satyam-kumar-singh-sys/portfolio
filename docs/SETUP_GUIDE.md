@@ -165,23 +165,34 @@ Keep the commas and quotation marks as they are. A missing comma stops the whole
 
 **What it is:** Decap CMS is a free editor for websites stored in Git. You open `/admin`, log in with GitHub, fill in a form, and press **Publish**. Decap saves the change as a commit, and Netlify rebuilds the site.
 
-**What is already done in this package:**
+**What is done:**
 
-- The editor page: `site/admin/index.html`. It loads Decap from a public CDN.
-- The editor settings: `site/admin/config.yml`. It has one collection, **Competition heatmap**, with one form field per entry field, and dropdowns for category and status.
-- Heatmap entries stored as one file each (`content/heatmap/`), in the format the editor writes.
-- A build step that reads those files, so the heatmap updates after an edit and a rebuild.
-- The Netlify build settings (`netlify.toml`).
+- The editor page: `site/admin/index.html`, which loads Decap from a public CDN.
+- The editor settings: `site/admin/config.yml`, with one collection (**Competition heatmap**), one form field per entry field, and dropdowns for category and status.
+- Heatmap entries stored as one file each in `content/heatmap/`.
+- The GitHub login helper, in `netlify/functions/`:
+  - `auth.js` sends the editor to GitHub to log in.
+  - `callback.js` receives GitHub's reply, exchanges the code for a token, and hands the token to the editor window.
+  - `_shared.js` holds the shared code, with no secrets.
+  - `netlify.toml` routes `/auth` and `/callback` to these functions.
+- Tests for the helper: `qa/test_login_helper.js` (run with `node qa/test_login_helper.js`).
 
-**What you still need to do (I cannot do these without your accounts):**
+**What you need to do:**
 
-1. **Set the two placeholder values** in `site/admin/config.yml`:
-   - `repo:` your GitHub username and repository, for example `yourname/portfolio-site`.
-   - `base_url:` your Netlify address, for example `https://something.netlify.app`.
-2. **Create a GitHub OAuth App.** On GitHub, go to **Settings → Developer settings → OAuth Apps → New OAuth App**. Use your Netlify address as the homepage URL. Copy the client ID and client secret.
-3. **Deploy an OAuth helper.** Decap needs a small server function to finish GitHub login. This is the one step that needs a server, and I have not set it up. Options are the open-source Decap OAuth proxies, or Netlify's own GitHub login helpers. Check the current Decap docs before choosing, because these change. Then set `auth_endpoint:` in `config.yml` to the helper's path.
-4. **Test the editor.** Open `https://your-site/admin/`, log in, and open **Competition heatmap**. Edit a small field, press **Publish**, and check that Netlify builds and the heatmap changes.
-5. **Optional local test** (not tested by me): uncomment `local_backend: true` in `config.yml`, then run `npx decap-server` in the project folder and open `http://localhost:8000/admin/`. Remove the line again before publishing.
+1. **Set the GitHub OAuth App's callback.** On GitHub, go to **Settings → Developer settings → OAuth Apps → Portfolio CMS → Redirect URI** and set it to:
+   ```
+   https://portfolio-sxtym.netlify.app/callback
+   ```
+   Click **Update application**.
+2. **Set the two Netlify environment variables** (Site configuration → Environment variables):
+   - `GITHUB_CLIENT_ID`: the Client ID of the OAuth App.
+   - `GITHUB_CLIENT_SECRET`: the client secret you generated. Do not paste it anywhere else.
+3. **Check the repository name** in `site/admin/config.yml`. It must be `satyam-kumar-singh-sys/portfolio`.
+4. **Add the new files to the repository.** The repo needs `netlify/functions/`, `netlify.toml`, `qa/test_login_helper.js` and `site/admin/config.yml`. Commit them and push. Netlify redeploys automatically.
+5. **Test the login:** open `https://portfolio-sxtym.netlify.app/admin/`, click **Login with GitHub**, approve the app, then open **Competition heatmap**.
+6. **Test a save:** change one small field, press **Publish**, then check that the deploy finishes and `/heatmap.html` shows the change.
+
+If login fails, check the Netlify function log (**Logs → Functions**) and the callback URL on GitHub. The log shows which step failed, never the token.
 
 **Not yet in the editor:** portfolio text in `src/content.js`. Moving that into one file per entry (projects, competitions, achievements, skills) is the next step, once the heatmap editor works.
 
