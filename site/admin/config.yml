@@ -2,7 +2,7 @@
 # REPLACE the two values marked REPLACE before publishing.
 backend:
   name: github
-  repo: satyam-kumar-singh-sys/portfolio        # REPLACE: owner/repository on GitHub
+  repo: satyam-kumar-singh-sys/portfolio
   branch: main
   base_url: https://YOUR-SITE.netlify.app   # REPLACE: your Netlify address
   auth_endpoint: auth                       # login helper: netlify/functions/auth.js (see docs/SETUP_GUIDE.md section 8)
