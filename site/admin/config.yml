@@ -1,51 +1,518 @@
-# Decap CMS configuration. Edit with care: it controls the /admin editor.
-# REPLACE the two values marked REPLACE before publishing.
+# Decap CMS configuration. Controls the /admin editor.
+# Sections: About, Achievements, Categories, Pending, Result sets, Projects, Competitions, Heatmap.
+# Login helper: netlify/functions/auth.js (see docs/SETUP_GUIDE.md, section 8).
 backend:
   name: github
   repo: satyam-kumar-singh-sys/portfolio
   branch: main
-  base_url: https://portfolio-sxtym.netlify.app   # REPLACE: your Netlify address
-  auth_endpoint: auth                       # login helper: netlify/functions/auth.js (see docs/SETUP_GUIDE.md section 8)
-# local_backend: true                       # uncomment to test locally with `npx decap-server`
-
-media_folder: ""
-public_folder: ""
+  base_url: https://portfolio-sxtym.netlify.app
+  auth_endpoint: auth
+media_folder: content/site
+public_folder: ''
 publish_mode: simple
-
 collections:
-  - name: heatmap
-    label: "Competition heatmap"
-    label_singular: "Competition entry"
-    folder: content/heatmap
-    create: true
-    delete: true
-    extension: json
-    format: json
-    slug: "{{fields.id}}"
-    summary: "{{fields.name}} · {{fields.date}}"
-    sortable_fields: [date, name]
+- name: about
+  label: About (profile)
+  file: content/site/profile.json
+  fields:
+  - label: Name
+    name: name
+    widget: string
+    required: true
+  - label: GitHub handle
+    name: handle
+    widget: string
+    required: true
+  - label: Location
+    name: location
+    widget: string
+    required: false
+  - label: Role line (under the name)
+    name: role
+    widget: string
+    required: false
+  - label: GitHub URL
+    name: github
+    widget: string
+    required: false
+  - label: Email
+    name: email
+    widget: string
+    required: false
+  - label: Bio
+    name: bio
+    widget: text
+    required: false
+  - label: Photo
+    name: photo
+    widget: image
+    required: true
+  - label: Skills
+    name: skills
+    widget: list
+    required: false
+    field:
+      label: Skill
+      name: item
+      widget: string
+- name: achievements
+  label: Achievements (headline numbers)
+  file: content/site/achievements.json
+  fields:
+  - label: Headline numbers
+    name: items
+    widget: list
     fields:
-      - {label: "ID (lowercase, dashes, unique)", name: id, widget: string, required: true}
-      - {label: "Name", name: name, widget: string, required: true}
-      - {label: "Organiser", name: org, widget: string, required: false}
-      - {label: Category, name: cat, widget: select, options: ["aptitude", "bots", "coding", "manual", "ml", "probability", "quant"]}
-      - {label: "Date (deadline or entry date)", name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, required: false}
-      - {label: "Kind (e.g. Registration deadline, Played)", name: kind, widget: string, required: false}
-      - {label: "Already took part", name: played, widget: boolean, default: false, required: false}
-      - {label: Status, name: status, widget: select, options: ["open", "out", "pending", "registered"]}
-      - {label: "Result", name: result, widget: string, required: false}
-      - {label: "Solo or team", name: solo, widget: string, required: false}
-      - {label: "AI rule", name: ai, widget: string, required: false}
-      - {label: "Prizes", name: prizes, widget: string, required: false}
-      - {label: "Rounds", name: rounds, widget: string, required: false}
-      - {label: "Link (full URL)", name: url, widget: string, required: false}
-      - {label: "Link text (no arrow, the page adds it)", name: urlLabel, widget: string, required: false}
-      - {label: Note, name: note, widget: text, required: false}
-      - {label: "Group", name: group, widget: string, required: false}
-      - {label: "Estimated date", name: estimated, widget: boolean, default: false, required: false}
-      - {label: "Hide from heatmap", name: hidden, widget: boolean, default: false, required: false}
-      - {label: "Reason hidden (private, not shown)", name: redReason, widget: text, required: false}
-      - {label: "Competition days", name: events, widget: list, required: false, fields: [{label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false}, {label: Label, name: label, widget: string, required: false}]}
-      - {label: "Result dates", name: results, widget: list, required: false, fields: [{label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false}, {label: Label, name: label, widget: string, required: false}]}
-      - {label: "Waiting-for-result dates", name: waiting, widget: list, required: false, fields: [{label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false}, {label: Label, name: label, widget: string, required: false}]}
-      - {label: "Submission dates", name: submits, widget: list, required: false, fields: [{label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false}, {label: Label, name: label, widget: string, required: false}]}
+    - label: Big number
+      name: big
+      widget: string
+      required: false
+    - label: Of (e.g. /2118)
+      name: of
+      widget: string
+      required: false
+    - label: Label
+      name: label
+      widget: string
+      required: false
+    - label: Note
+      name: note
+      widget: string
+      required: false
+- name: categories
+  label: Project categories
+  file: content/site/categories.json
+  fields:
+  - label: Categories
+    name: items
+    widget: list
+    fields:
+    - label: ID (short, no spaces)
+      name: id
+      widget: string
+      required: true
+    - label: Label
+      name: label
+      widget: string
+      required: true
+- name: pending
+  label: Pending (not shown on site)
+  file: content/site/pending.json
+  fields:
+  - label: Pending projects
+    name: pendingProjects
+    widget: list
+    required: false
+    field:
+      label: Entry
+      name: item
+      widget: string
+  - label: Pending competitions
+    name: pendingCompetitions
+    widget: list
+    required: false
+    field:
+      label: Entry
+      name: item
+      widget: string
+- name: achievement_sets
+  label: Competition results (ticker and reels)
+  label_singular: Result set
+  folder: content/site/achievement-sets
+  create: true
+  delete: true
+  extension: json
+  format: json
+  slug: '{{fields.id}}'
+  summary: '{{fields.title}}'
+  fields:
+  - label: ID (short, unique)
+    name: id
+    widget: string
+    required: true
+  - label: Display order (lower first)
+    name: order
+    widget: number
+    value_type: int
+    min: 1
+    required: true
+  - label: Tag
+    name: tag
+    widget: string
+    required: false
+  - label: Title
+    name: title
+    widget: string
+    required: true
+  - label: Status line
+    name: status
+    widget: string
+    required: false
+  - label: Ticker headline
+    name: headline
+    widget: string
+    required: false
+  - label: Reels
+    name: kpis
+    widget: list
+    fields:
+    - label: Big
+      name: big
+      widget: string
+      required: false
+    - label: Of
+      name: of
+      widget: string
+      required: false
+    - label: Label
+      name: label
+      widget: string
+      required: false
+  - label: Lines
+    name: lines
+    widget: list
+    required: false
+    field:
+      label: Line
+      name: item
+      widget: string
+  - label: Caveat
+    name: caveat
+    widget: text
+    required: false
+- name: projects
+  label: Projects
+  label_singular: Project
+  folder: content/site/projects
+  create: true
+  delete: true
+  extension: json
+  format: json
+  slug: '{{fields.id}}'
+  summary: '{{fields.title}} · {{fields.year}}'
+  fields:
+  - label: ID (short, unique)
+    name: id
+    widget: string
+    required: true
+  - label: Display order (lower first)
+    name: order
+    widget: number
+    value_type: int
+    min: 1
+    required: true
+  - label: Tag
+    name: tag
+    widget: string
+    required: false
+  - label: Category
+    name: category
+    widget: select
+    options:
+    - fin
+    - tech
+    - mech
+    - personal
+  - label: Year
+    name: year
+    widget: string
+    required: false
+  - label: Date
+    name: date
+    widget: string
+    required: false
+  - label: Start
+    name: start
+    widget: string
+    required: false
+  - label: Title
+    name: title
+    widget: string
+    required: true
+  - label: Short title
+    name: short
+    widget: string
+    required: false
+  - label: Kind
+    name: kind
+    widget: string
+    required: false
+  - label: Summary
+    name: summary
+    widget: text
+    required: false
+  - label: Points
+    name: points
+    widget: list
+    required: false
+    field:
+      label: Point
+      name: item
+      widget: string
+  - label: Stack
+    name: stack
+    widget: list
+    required: false
+    field:
+      label: Tool
+      name: item
+      widget: string
+  - label: Live URL
+    name: live
+    widget: string
+    required: false
+  - label: Code URL
+    name: code
+    widget: string
+    required: false
+  - label: Caveat
+    name: caveat
+    widget: text
+    required: false
+- name: competitions
+  label: Competitions
+  label_singular: Competition
+  folder: content/site/competitions
+  create: true
+  delete: true
+  extension: json
+  format: json
+  slug: '{{fields.id}}'
+  summary: '{{fields.title}} · {{fields.year}}'
+  fields:
+  - label: ID (short, unique)
+    name: id
+    widget: string
+    required: true
+  - label: Display order (lower first)
+    name: order
+    widget: number
+    value_type: int
+    min: 1
+    required: true
+  - label: Tag
+    name: tag
+    widget: string
+    required: false
+  - label: Year
+    name: year
+    widget: string
+    required: false
+  - label: Start
+    name: start
+    widget: string
+    required: false
+  - label: Date
+    name: date
+    widget: string
+    required: false
+  - label: Title
+    name: title
+    widget: string
+    required: true
+  - label: Short title
+    name: short
+    widget: string
+    required: false
+  - label: Kind
+    name: kind
+    widget: string
+    required: false
+  - label: Rank line (shown in yellow)
+    name: rank
+    widget: string
+    required: false
+  - label: Summary
+    name: summary
+    widget: text
+    required: false
+  - label: Points
+    name: points
+    widget: list
+    required: false
+    field:
+      label: Point
+      name: item
+      widget: string
+  - label: Stack
+    name: stack
+    widget: list
+    required: false
+    field:
+      label: Tool
+      name: item
+      widget: string
+  - label: Live URL
+    name: live
+    widget: string
+    required: false
+  - label: Code URL
+    name: code
+    widget: string
+    required: false
+- name: heatmap
+  label: Competition heatmap
+  label_singular: Competition entry
+  folder: content/heatmap
+  create: true
+  delete: true
+  extension: json
+  format: json
+  slug: '{{fields.id}}'
+  summary: '{{fields.name}} · {{fields.date}}'
+  sortable_fields:
+  - date
+  - name
+  fields:
+  - label: ID (lowercase, dashes, unique)
+    name: id
+    widget: string
+    required: true
+  - label: Name
+    name: name
+    widget: string
+    required: true
+  - label: Organiser
+    name: org
+    widget: string
+    required: false
+  - label: Category
+    name: cat
+    widget: select
+    options:
+    - aptitude
+    - bots
+    - coding
+    - manual
+    - ml
+    - probability
+    - quant
+  - label: Date (deadline or entry date)
+    name: date
+    widget: datetime
+    date_format: YYYY-MM-DD
+    time_format: false
+    required: false
+  - label: Kind (e.g. Registration deadline, Played)
+    name: kind
+    widget: string
+    required: false
+  - label: Already took part
+    name: played
+    widget: boolean
+    default: false
+    required: false
+  - label: Status
+    name: status
+    widget: select
+    options:
+    - open
+    - out
+    - pending
+    - registered
+  - label: Result
+    name: result
+    widget: string
+    required: false
+  - label: Solo or team
+    name: solo
+    widget: string
+    required: false
+  - label: AI rule
+    name: ai
+    widget: string
+    required: false
+  - label: Prizes
+    name: prizes
+    widget: string
+    required: false
+  - label: Rounds
+    name: rounds
+    widget: string
+    required: false
+  - label: Link (full URL)
+    name: url
+    widget: string
+    required: false
+  - label: Link text (no arrow, the page adds it)
+    name: urlLabel
+    widget: string
+    required: false
+  - label: Note
+    name: note
+    widget: text
+    required: false
+  - label: Group
+    name: group
+    widget: string
+    required: false
+  - label: Estimated date
+    name: estimated
+    widget: boolean
+    default: false
+    required: false
+  - label: Hide from heatmap
+    name: hidden
+    widget: boolean
+    default: false
+    required: false
+  - label: Reason hidden (private, not shown)
+    name: redReason
+    widget: text
+    required: false
+  - label: Competition days
+    name: events
+    widget: list
+    required: false
+    fields:
+    - label: Date
+      name: date
+      widget: datetime
+      date_format: YYYY-MM-DD
+      time_format: false
+    - label: Label
+      name: label
+      widget: string
+      required: false
+  - label: Result dates
+    name: results
+    widget: list
+    required: false
+    fields:
+    - label: Date
+      name: date
+      widget: datetime
+      date_format: YYYY-MM-DD
+      time_format: false
+    - label: Label
+      name: label
+      widget: string
+      required: false
+  - label: Waiting-for-result dates
+    name: waiting
+    widget: list
+    required: false
+    fields:
+    - label: Date
+      name: date
+      widget: datetime
+      date_format: YYYY-MM-DD
+      time_format: false
+    - label: Label
+      name: label
+      widget: string
+      required: false
+  - label: Submission dates
+    name: submits
+    widget: list
+    required: false
+    fields:
+    - label: Date
+      name: date
+      widget: datetime
+      date_format: YYYY-MM-DD
+      time_format: false
+    - label: Label
+      name: label
+      widget: string
+      required: false

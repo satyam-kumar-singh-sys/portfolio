@@ -1,0 +1,30 @@
+{
+  "order": 1,
+  "id": "qs",
+  "tag": "QS26",
+  "title": "QuantStorm 2026",
+  "status": "",
+  "headline": "QUANTSTORM 2026 · ROUND 1 RANK 44/2118 · ROUND 2 3RD · ₹40K",
+  "kpis": [
+    {
+      "big": "44",
+      "of": "/ 2,118",
+      "label": "Round 1 rank"
+    },
+    {
+      "big": "3rd",
+      "of": "of 40",
+      "label": "Round 2 finish"
+    },
+    {
+      "big": "₹40k",
+      "of": "",
+      "label": "Second runner-up"
+    }
+  ],
+  "lines": [
+    "Round 1: online bot competition (Divided Oracle). Python bot, AI-assisted.",
+    "Round 2: offline trading and market-simulation final at IIT Bombay, 26 Sep 2026, with 40 participants."
+  ],
+  "caveat": ""
+}

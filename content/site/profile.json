@@ -1,0 +1,21 @@
+{
+  "name": "Satyam Kumar Singh",
+  "handle": "satyam-kumar-singh-sys",
+  "location": "Kolkata, India",
+  "role": "Python builder · quant-curious · learning in public",
+  "github": "https://github.com/satyam-kumar-singh-sys",
+  "email": "kumarsingh.satyam07@gmail.com",
+  "bio": "I build small, sharp tools in Python and the browser, then test them until they behave. I define the problem, steer the implementation, and review everything. I'm still building my own fluency, and I say so in every project.",
+  "photo": "content/site/photo.png",
+  "skills": [
+    "Python",
+    "Streamlit",
+    "JavaScript",
+    "HTML / CSS",
+    "yfinance · pandas · NumPy",
+    "Market-making",
+    "Probability & valuation",
+    "Netlify · GitHub",
+    "Git"
+  ]
+}

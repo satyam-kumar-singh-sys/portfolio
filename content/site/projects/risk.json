@@ -1,0 +1,34 @@
+{
+  "order": 1,
+  "id": "risk",
+  "tag": "RISK",
+  "category": "fin",
+  "year": "2026",
+  "date": "Jul 2026",
+  "start": "2026-07",
+  "title": "Portfolio Risk & Return Dashboard",
+  "short": "Risk lab for stock portfolios",
+  "kind": "Streamlit app",
+  "summary": "An interactive app that analyses the risk and return of a stock portfolio from historical daily prices pulled via yfinance.",
+  "points": [
+    "50-ticker universe across 9 sectors, plus SPY and QQQ",
+    "Custom % weights with a live check that they sum to 100%",
+    "Lookback from 30 to 1,825 days; adjustable risk-free rate",
+    "Per-stock annualised return, volatility and Sharpe ratio",
+    "Correlation heatmap to separate real diversification from redundant exposure",
+    "Max drawdown per stock, plus a drawdown-over-time chart",
+    "Portfolio Sharpe computed from the full covariance matrix, not a weighted average of volatilities"
+  ],
+  "stack": [
+    "Python",
+    "Streamlit",
+    "yfinance",
+    "pandas",
+    "NumPy",
+    "seaborn",
+    "matplotlib"
+  ],
+  "live": "https://portfolio-risk-dashboard-basic-ver.streamlit.app/",
+  "code": "",
+  "caveat": "Historical only. Static weights, no transaction costs, taxes or rebalancing. Not a forecast."
+}

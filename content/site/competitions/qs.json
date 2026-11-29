@@ -1,0 +1,27 @@
+{
+  "order": 1,
+  "id": "qs",
+  "tag": "QS26",
+  "year": "2026",
+  "start": "2026-08",
+  "date": "Round 1: Aug 2026 · Round 2: Sep 2026",
+  "title": "QuantStorm 2026",
+  "short": "QuantStorm 2026",
+  "kind": "Competition",
+  "rank": "RANK 44 OF 2,118 · ROUND 2: 3RD OF 40",
+  "summary": "A quant-finance competition run by student clubs at IIT Delhi, IIT Guwahati and IIT Bombay, sponsored by Jane Street, Optiver and QRT.",
+  "points": [
+    "Round 1: submitted a Python bot (KalpataruBITS) for Divided Oracle, a two-player hidden-information game. Ranked 44th of 2,118. The bot was AI-assisted.",
+    "Round 2: an offline trading and market-simulation final at IIT Bombay on 26 Sep 2026, with 40 participants. Played on the New Eden Exchange over 180 trading minutes, in two 90-minute halves with a break.",
+    "Rules: manual trading with limit and market orders, a 100-unit position limit per instrument, margin calls when free cash falls below zero, and loans. Final result is cash plus positions valued at the final market price.",
+    "Result: 3rd of 40 finalists in Round 2, second runner-up (₹40,000)."
+  ],
+  "stack": [
+    "Python",
+    "Market-making",
+    "Probability",
+    "Practice tools"
+  ],
+  "live": "",
+  "code": ""
+}

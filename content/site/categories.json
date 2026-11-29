@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "id": "fin",
+      "label": "Finance & Quant"
+    },
+    {
+      "id": "tech",
+      "label": "Tech & Data Analytics"
+    },
+    {
+      "id": "mech",
+      "label": "Mechanical"
+    },
+    {
+      "id": "personal",
+      "label": "Personal"
+    }
+  ]
+}

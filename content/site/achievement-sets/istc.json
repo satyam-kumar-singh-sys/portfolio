@@ -1,0 +1,30 @@
+{
+  "order": 4,
+  "id": "istc",
+  "tag": "ISTC26",
+  "title": "ISTC Trading Sim 02",
+  "status": "",
+  "headline": "ISTC TRADING SIM 02 · RANK 356/456 · GAME 1 +63 · GAME 3 +59 · MOCK",
+  "kpis": [
+    {
+      "big": "356th",
+      "of": "of 456",
+      "label": "Final rank"
+    },
+    {
+      "big": "+63",
+      "of": "Game 1 PnL",
+      "label": "Cards"
+    },
+    {
+      "big": "+59",
+      "of": "Game 3 PnL",
+      "label": "Battleship"
+    }
+  ],
+  "lines": [
+    "Game 1 Cards +63.00 · Game 2 Dice −418.00 · Game 3 Battleship +59.00.",
+    "Total PnL −296.00 virtual points, final rank 356 of 456."
+  ],
+  "caveat": "Practice simulation with virtual points, not a live competition."
+}

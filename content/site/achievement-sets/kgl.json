@@ -1,0 +1,25 @@
+{
+  "order": 3,
+  "id": "kgl",
+  "tag": "KGL26",
+  "title": "Kaggle S6E11",
+  "status": "",
+  "headline": "KAGGLE PLAYGROUND S6E11 · RANK 817/2,074 · NESTED-CV AUC 0.9507",
+  "kpis": [
+    {
+      "big": "817th",
+      "of": "of 2,074",
+      "label": "Rank"
+    },
+    {
+      "big": "0.9507",
+      "of": "ROC-AUC",
+      "label": "Nested-CV score"
+    }
+  ],
+  "lines": [
+    "Synthetic credit-card fraud detection, scored on ROC-AUC. CPU-only pipeline built from scratch.",
+    "Final submission chosen by nested cross-validation, not the public leaderboard."
+  ],
+  "caveat": "No prize money."
+}

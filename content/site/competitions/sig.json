@@ -1,0 +1,29 @@
+{
+  "order": 2,
+  "id": "sig",
+  "tag": "SIG26",
+  "year": "2026",
+  "start": "2026-10",
+  "date": "Oct–Nov 2026",
+  "title": "SIG Predictions Cup 2026",
+  "short": "SIG Predictions Cup",
+  "kind": "Competition · prediction market",
+  "rank": "RANK 138 OF 1,969 (DISPLAYED)",
+  "summary": "A simulated U.S. midterm election prediction market. I directed an AI-assisted Python trading system that combined researched probability estimates with order-book analysis and cross-market arbitrage screening.",
+  "points": [
+    "Displayed rank: 138th of 1,969 entrants, with +41.23% P&L on the 100,000 virtual SUSQies starting balance (+41,228.53 SUSQies, as checked 17 November 2026).",
+    "Compared election-outcome probability estimates with executable prices to identify and size directional opportunities.",
+    "Built a separate scanner for arbitrage across related election markets, using complete outcome positions rather than assuming an unmatched trade was risk-free.",
+    "The biggest lesson was execution and model risk: an apparent pricing edge is only useful when the order can fill at a viable price and the underlying probability estimate is sound."
+  ],
+  "stack": [
+    "Python",
+    "Prediction markets",
+    "Probability estimation",
+    "Order-book analysis",
+    "API integration"
+  ],
+  "live": "",
+  "code": "",
+  "caveat": "Simulated competition; SUSQies are virtual and cannot be withdrawn as cash. The displayed rank and P&L are provisional, not SIG-confirmed final standings: three positions were still unsettled at the last check."
+}

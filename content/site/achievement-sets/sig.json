@@ -1,0 +1,25 @@
+{
+  "order": 2,
+  "id": "sig",
+  "tag": "SIG26",
+  "title": "SIG Predictions Cup 2026",
+  "status": "",
+  "headline": "SIG PREDICTIONS CUP · RANK 138/1,969 · +41.2% VIRTUAL P&L",
+  "kpis": [
+    {
+      "big": "138th",
+      "of": "of 1,969",
+      "label": "Displayed rank"
+    },
+    {
+      "big": "+41.2%",
+      "of": "",
+      "label": "P&L · virtual"
+    }
+  ],
+  "lines": [
+    "Virtual election prediction-market tournament, 1 Oct to 4 Nov 2026. I directed an AI-assisted Python trading system.",
+    "P&L is marked profit on the 100,000 virtual starting balance."
+  ],
+  "caveat": "Simulation only. SUSQies are virtual, not cash."
+}

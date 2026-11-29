@@ -1,0 +1,29 @@
+{
+  "order": 2,
+  "id": "arcade",
+  "tag": "ARCD",
+  "category": "tech",
+  "year": "2026",
+  "date": "May–Jun 2026",
+  "start": "2026-05",
+  "title": "Python Arcade",
+  "short": "Terminal arcade of 11 tools and games",
+  "kind": "CLI · Python",
+  "summary": "A terminal collection of utilities and mini-games behind one numbered menu.",
+  "points": [
+    "ATM simulator (old and new versions): PIN-protected accounts, multi-account transfers",
+    "Currency converter across USD, EUR and CAD with history",
+    "QR code generator with custom colours",
+    "Text editor and to-do app",
+    "Slot machine with animated reels and payout multipliers",
+    "Pig Dice, Dice Roll, Number Guessing and Word Guessing"
+  ],
+  "stack": [
+    "Python",
+    "qrcode",
+    "Pillow"
+  ],
+  "live": "",
+  "code": "https://github.com/satyam-kumar-singh-sys/python-arcade",
+  "caveat": "Run with python main.py, pick a number from the menu."
+}

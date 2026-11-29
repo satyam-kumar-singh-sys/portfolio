@@ -5,8 +5,193 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Content admin</title>
+  <style>
+    #json-import-open{position:fixed;right:12px;bottom:12px;z-index:9999;padding:8px 12px;background:#1f2a44;color:#fff;border:0;border-radius:6px;font:14px system-ui,sans-serif;cursor:pointer}
+    #json-import{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:10000;font:14px system-ui,sans-serif}
+    #json-import.open{display:flex}
+    #json-import .box{background:#fff;color:#1d1d1d;width:min(760px,94vw);max-height:90vh;overflow:auto;border-radius:8px;padding:20px;box-sizing:border-box}
+    #json-import h2{margin:0 0 4px;font-size:18px}
+    #json-import p{margin:6px 0;line-height:1.45}
+    #json-import label{display:block;margin:10px 0 4px;font-weight:600}
+    #json-import select,#json-import textarea{width:100%;box-sizing:border-box;font:13px ui-monospace,Menlo,monospace;padding:6px;border:1px solid #bbb;border-radius:4px}
+    #json-import textarea{height:220px}
+    #json-import .row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+    #json-import button{padding:8px 14px;border-radius:5px;border:1px solid #888;background:#f4f4f4;cursor:pointer;font:14px system-ui,sans-serif}
+    #json-import button.primary{background:#1f2a44;color:#fff;border-color:#1f2a44}
+    #json-import button:disabled{opacity:.5;cursor:default}
+    #json-import .msg{white-space:pre-wrap;font:13px ui-monospace,Menlo,monospace;background:#f6f6f6;border-radius:4px;padding:8px;margin-top:10px;max-height:200px;overflow:auto}
+    #json-import .msg.bad{background:#fdecec;color:#7a1010}
+    #json-import .msg.good{background:#e9f7ee;color:#105a2a}
+  </style>
 </head>
 <body>
+  <button id="json-import-open" type="button">Import JSON</button>
+
+  <div id="json-import" role="dialog" aria-modal="true" aria-labelledby="json-import-title">
+    <div class="box">
+      <h2 id="json-import-title">Import entries from JSON</h2>
+      <p>Paste a JSON array of entries (or one entry object). Each entry becomes one file, the same as if you had typed it in the editor. All entries are saved in a single commit, so the site rebuilds once.</p>
+      <p>Project, competition and result-set entries need <code>id</code>, <code>title</code> and a numeric <code>order</code>. Heatmap entries need <code>id</code> and <code>name</code>. Ids use lowercase letters, numbers and hyphens.</p>
+
+      <label for="json-import-collection">Collection</label>
+      <select id="json-import-collection">
+        <option value="projects">Projects</option>
+        <option value="competitions">Competitions</option>
+        <option value="achievement_sets">Result sets</option>
+        <option value="heatmap">Heatmap entries</option>
+      </select>
+
+      <label for="json-import-text">JSON</label>
+      <textarea id="json-import-text" spellcheck="false" placeholder='[ { "id": "example", "title": "Example", "order": 9 } ]'></textarea>
+
+      <label><input type="checkbox" id="json-import-overwrite"> Overwrite entries that already exist (otherwise they are skipped)</label>
+
+      <div id="json-import-msg" class="msg" hidden></div>
+
+      <div class="row">
+        <button type="button" id="json-import-check">Check</button>
+        <button type="button" id="json-import-commit" class="primary">Commit to GitHub</button>
+        <button type="button" id="json-import-close">Close</button>
+      </div>
+    </div>
+  </div>
+
   <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <script src="import.js"></script>
+  <script>
+    (function () {
+      var J = window.JsonImport;
+      var $ = function (id) { return document.getElementById(id); };
+      var msg = $("json-import-msg");
+
+      function show(text, kind) {
+        msg.textContent = text;
+        msg.className = "msg" + (kind ? " " + kind : "");
+        msg.hidden = false;
+      }
+
+      // Decap keeps the GitHub login token in localStorage after you sign in.
+      function token() {
+        try {
+          var user = JSON.parse(localStorage.getItem("decap-cms-user") || "null");
+          return user && user.token ? user.token : null;
+        } catch (e) { return null; }
+      }
+
+      function gh(path, options) {
+        options = options || {};
+        return fetch("https://api.github.com/repos/" + J.REPO + path, {
+          method: options.method || "GET",
+          headers: {
+            "Accept": "application/vnd.github+json",
+            "Authorization": "Bearer " + token(),
+            "Content-Type": "application/json"
+          },
+          body: options.body ? JSON.stringify(options.body) : undefined
+        }).then(function (res) {
+          return res.text().then(function (t) {
+            var data = t ? JSON.parse(t) : {};
+            if (!res.ok) throw new Error((data && data.message) || ("GitHub error " + res.status));
+            return data;
+          });
+        });
+      }
+
+      // Returns the existing file's sha, or null if the file does not exist yet.
+      function existingSha(path) {
+        return gh("/contents/" + path + "?ref=" + J.BRANCH).then(function (d) { return d.sha; }, function (e) {
+          if (/Not Found/i.test(e.message)) return null;
+          throw e;
+        });
+      }
+
+      function readForm() {
+        var collection = $("json-import-collection").value;
+        var parsed = J.parseInput($("json-import-text").value);
+        if (!parsed.ok) return { error: parsed.error };
+        var v = J.validate(collection, parsed.entries);
+        return { collection: collection, valid: v.valid, problems: v.problems };
+      }
+
+      $("json-import-check").onclick = function () {
+        var r = readForm();
+        if (r.error) return show(r.error, "bad");
+        var lines = [r.valid.length + " entr" + (r.valid.length === 1 ? "y" : "ies") + " ready for " + $("json-import-collection").selectedOptions[0].text + "."];
+        r.valid.forEach(function (e) { lines.push("  + " + J.pathFor(r.collection, e)); });
+        if (r.problems.length) {
+          lines.push("", "Not imported:");
+          r.problems.forEach(function (p) { lines.push("  ! " + p); });
+        }
+        show(lines.join("\n"), r.problems.length ? "bad" : "good");
+      };
+
+      $("json-import-commit").onclick = function () {
+        var r = readForm();
+        if (r.error) return show(r.error, "bad");
+        if (!token()) return show("Sign in with GitHub first (the Content admin page, then come back here).", "bad");
+        if (!r.valid.length) return show(r.problems.join("\n") || "Nothing to import.", "bad");
+        var overwrite = $("json-import-overwrite").checked;
+        var btn = $("json-import-commit");
+        btn.disabled = true;
+        show("Checking which files already exist...");
+
+        Promise.all(r.valid.map(function (e) { return existingSha(J.pathFor(r.collection, e)); }))
+          .then(function (shas) {
+            var existing = {};
+            r.valid.forEach(function (e, i) { if (shas[i]) existing[J.pathFor(r.collection, e)] = shas[i]; });
+            var p = J.plan(r.collection, r.valid, existing, overwrite);
+            if (!p.create.length) throw new Error("Nothing to commit. Every entry already exists; tick Overwrite to replace them.");
+            show("Creating one commit with " + p.create.length + " file(s)...");
+            return commitFiles(r.collection, p).then(function (sha) {
+              var lines = ["Committed " + p.create.length + " file(s) to " + J.BRANCH + " (" + sha.slice(0, 7) + ")."];
+              p.create.forEach(function (f) { lines.push("  + " + f.path); });
+              if (p.skip.length) {
+                lines.push("", "Skipped (already exist):");
+                p.skip.forEach(function (f) { lines.push("  - " + f.path); });
+              }
+              if (r.problems.length) {
+                lines.push("", "Not imported:");
+                r.problems.forEach(function (x) { lines.push("  ! " + x); });
+              }
+              lines.push("", "Netlify will rebuild the site in a minute or two.");
+              show(lines.join("\n"), "good");
+              $("json-import-text").value = "";
+            });
+          })
+          .catch(function (err) { show("Import failed: " + err.message, "bad"); })
+          .then(function () { btn.disabled = false; });
+      };
+
+      // One commit for all files, using the Git data API. Netlify deploys once for the whole batch.
+      function commitFiles(collection, p) {
+        var base;
+        return gh("/git/ref/heads/" + J.BRANCH).then(function (ref) {
+          base = ref.object.sha;
+          return gh("/git/commits/" + base);
+        }).then(function (baseCommit) {
+          return Promise.all(p.create.map(function (f) {
+            return gh("/git/blobs", { method: "POST", body: { content: f.content, encoding: "utf-8" } });
+          })).then(function (blobs) {
+            return gh("/git/trees", { method: "POST", body: {
+              base_tree: baseCommit.tree.sha,
+              tree: p.create.map(function (f, i) { return { path: f.path, mode: "100644", type: "blob", sha: blobs[i].sha }; })
+            } });
+          });
+        }).then(function (tree) {
+          var names = p.create.map(function (f) { return f.id; });
+          var subject = "Import " + names.length + " " + J.COLLECTIONS[collection].label.toLowerCase() + " entr" + (names.length === 1 ? "y" : "ies") + " via admin";
+          return gh("/git/commits", { method: "POST", body: { message: subject + "\n\n" + names.join(", "), tree: tree.sha, parents: [base] } });
+        }).then(function (commit) {
+          return gh("/git/refs/heads/" + J.BRANCH, { method: "PATCH", body: { sha: commit.sha } }).then(function () { return commit.sha; });
+        });
+      }
+
+      function open() { $("json-import").classList.add("open"); }
+      function close() { $("json-import").classList.remove("open"); }
+      $("json-import-open").onclick = open;
+      $("json-import-close").onclick = close;
+      $("json-import").addEventListener("click", function (e) { if (e.target.id === "json-import") close(); });
+    })();
+  </script>
 </body>
 </html>

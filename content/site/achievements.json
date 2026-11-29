@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "big": "44",
+      "of": "/ 2,118",
+      "label": "Round 1 rank",
+      "note": "QuantStorm 2026 online bot competition (Divided Oracle). Python bot, AI-assisted."
+    },
+    {
+      "big": "3rd",
+      "of": "of 40",
+      "label": "Round 2 finish",
+      "note": "Offline trading and market-simulation final at IIT Bombay, 26 Sep 2026, with 40 participants."
+    },
+    {
+      "big": "₹40k",
+      "of": "",
+      "label": "Second runner-up",
+      "note": "Award for the Round 2 finish."
+    },
+    {
+      "big": "356th",
+      "of": "/ 456",
+      "label": "ISTC Sim 02 rank",
+      "note": "ISTC Trading Simulation 02, online mock trading event, 28 Nov 2026. Final rank 356 of 456."
+    }
+  ]
+}

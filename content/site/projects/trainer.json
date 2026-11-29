@@ -1,0 +1,29 @@
+{
+  "order": 3,
+  "id": "trainer",
+  "tag": "TRNR",
+  "category": "fin",
+  "year": "2026",
+  "date": "Aug–Sep 2026",
+  "start": "2026-08",
+  "title": "QuantStorm Trading Trainer",
+  "short": "Browser trainer for market-making",
+  "kind": "Web · vanilla JS",
+  "summary": "A browser-based educational trainer for market-making and quant decisions: interactive lessons, scenarios and timed drills.",
+  "points": [
+    "Fair-value estimation and updating under partial information",
+    "Order-book execution practice",
+    "ETF and basket arbitrage, put-call parity and option-value reasoning",
+    "Adverse selection and inventory / mark-to-market P&L tracking",
+    "Timed mental-arithmetic and valuation drills",
+    "Seeded sessions so scenarios can be replayed"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "live": "https://quantstorm-training.netlify.app/",
+  "code": "https://github.com/satyam-kumar-singh-sys/quantstorm-trading-trainer-sim",
+  "caveat": "Educational simulator. Not a production exchange and not evidence of live-market profitability. GenAI helped with scaffolding; I defined the objectives, tested it and maintain it."
+}

@@ -1,0 +1,18 @@
+{
+  "id": "tata-crucible-cluster",
+  "name": "Tata Crucible Campus Quiz 2027 — Cluster Final",
+  "org": "Tata Group",
+  "cat": "aptitude",
+  "date": null,
+  "group": "tba",
+  "kind": "Final round",
+  "played": false,
+  "status": "open",
+  "solo": "Solo — top 8 per cluster",
+  "ai": "Not stated in the rules — live event",
+  "prizes": "Winner ₹35,000 · runner-up ₹18,000",
+  "rounds": "Round 3 of 5 — on-ground, top 8 per cluster",
+  "url": "https://www.tatacrucible.com/campus-quiz/",
+  "urlLabel": "Competition page ↗",
+  "note": "Round 3 of 5: the on-ground Cluster Final, top 8 from each of the 18 clusters. Venue and date are not yet announced."
+}

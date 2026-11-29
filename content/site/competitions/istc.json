@@ -1,0 +1,30 @@
+{
+  "order": 5,
+  "id": "istc",
+  "tag": "ISTC26",
+  "year": "2026",
+  "start": "2026-11",
+  "date": "28 Nov 2026",
+  "title": "ISTC Trading Simulation 02",
+  "short": "ISTC Sim 02",
+  "kind": "Mock trading simulation · online",
+  "rank": "RANK 356 OF 456",
+  "summary": "Online market-making simulation sponsored by Jane Street, Optiver and Jump Trading, with about 450 participants across three games: probability, options pricing and information processing under time pressure. I finished 356th of 456 with a final PnL of −296.00 virtual points.",
+  "points": [
+    "Game 1, Sum of Draws: quoted a contract on the sum of ten cards, plus calls and puts at strike 50. Used the revealed sum plus 5 per unrevealed card as a fair-value reference. Settled the game at +63.00 (sum contract +47, calls +16, puts 0), ranked 107th of 438.",
+    "Game 2, Dice Walk: a biased die (one face +5, five faces −1) with barriers at ±12, traded as a duration market and a +12 binary. The first run stopped at +12 with a short binary position. Game 2 PnL was −418.00.",
+    "Game 3, Battleship: a 14×14 board where each enemy hit scored +5 and each friendly hit −5. Shots were chosen by crowd vote as the vote timer dropped from 20 to 5 seconds. Settled at 30 for the amber-region market (13 enemy, 7 friendly hits) and 40 for the other market (17 enemy, 9 friendly hits). Game 3 PnL was +59.00.",
+    "PnL by game: Game 1 +63.00, Game 2 −418.00, Game 3 +59.00. Total −296.00.",
+    "Main lessons: enforce position limits on high-convexity binaries, skew quotes when inventory builds, and manage attention when several markets move at once."
+  ],
+  "stack": [
+    "Market-making",
+    "Probability",
+    "Options pricing",
+    "Random walks",
+    "Risk limits"
+  ],
+  "live": "",
+  "code": "",
+  "caveat": "Practice simulation with virtual points, not a live competition. Ranks and PnL are as shown on the final leaderboard."
+}
