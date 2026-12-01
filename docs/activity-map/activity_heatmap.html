@@ -1,0 +1,1414 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>Activity Map</title>
+  <style>
+    :root {
+      --ink: #f2f5f4;
+      --muted: #9aa5a3;
+      --faint: #6f7b78;
+      --base: #0a0d0c;
+      --panel: #101513;
+      --raised: #151b19;
+      --line: #2a332f;
+      --line-strong: #405049;
+      --mint: #65e6ae;
+      --mint-2: #39b983;
+      --mint-3: #22805c;
+      --mint-4: #17503c;
+      --amber: #f0ad4e;
+      --empty: #161c1a;
+      --empty-line: #222b27;
+      --dur: 420ms;
+      --ease: cubic-bezier(.22, .72, .18, 1);
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      --shadow: 0 20px 60px rgba(0,0,0,.28);
+    }
+
+    * { box-sizing: border-box; }
+    html { background: var(--base); }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--ink);
+      background:
+        linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px),
+        var(--base);
+      background-size: 32px 32px;
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    button:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+    [hidden] { display: none !important; }
+
+    .mono { font-family: var(--mono); }
+
+    .shell {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 36px 0 72px;
+    }
+
+    /* ---------- masthead ---------- */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 28px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .brandline { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+
+    .brand-mark {
+      display: grid; place-items: center;
+      width: 27px; height: 27px;
+      color: #07100c; background: var(--mint);
+      font: 800 12px/1 var(--mono);
+      box-shadow: 6px 6px 0 rgba(101,230,174,.13);
+    }
+
+    .eyebrow {
+      color: var(--mint);
+      font: 700 12px/1.2 var(--mono);
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 820px;
+      margin: 0;
+      font-size: clamp(38px, 6vw, 72px);
+      line-height: .98;
+      letter-spacing: -.055em;
+      font-weight: 760;
+      text-wrap: balance;
+    }
+    h1 span { color: var(--muted); }
+
+    .lead {
+      max-width: 700px;
+      margin: 18px 0 0;
+      color: #c2cbc8;
+      font-size: clamp(16px, 1.8vw, 19px);
+    }
+
+    .range-box {
+      display: grid;
+      gap: 6px;
+      padding: 12px 14px;
+      border: 1px solid var(--line-strong);
+      background: #0d1210;
+      font: 12px/1.4 var(--mono);
+      color: #cad2cf;
+      white-space: nowrap;
+    }
+    .range-box small { color: var(--faint); letter-spacing: .08em; text-transform: uppercase; font-size: 10px; }
+    .range-box b { color: var(--ink); font-weight: 600; }
+
+    /* ---------- stats ---------- */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      margin-top: 22px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+    .stat {
+      min-height: 104px;
+      padding: 16px 18px;
+      border-right: 1px solid var(--line);
+    }
+    .stat:last-child { border-right: 0; }
+    .stat .label { display: block; margin-bottom: 10px; color: var(--faint); font: 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .stat .value { display: block; font: 700 34px/1 var(--mono); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+    .stat .sub { display: block; margin-top: 8px; color: var(--muted); font-size: 12px; }
+    .stat.accent .value { color: var(--mint); }
+    .stat.amber .value { color: var(--amber); }
+
+    /* ---------- map card ---------- */
+    .map-card {
+      margin-top: 28px;
+      border: 1px solid var(--line-strong);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .map-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 22px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+
+    .seg {
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 3px;
+      border: 1px solid var(--line-strong);
+      background: #0b100e;
+    }
+    .seg-thumb {
+      position: absolute;
+      top: 3px; left: 3px;
+      width: calc(50% - 3px);
+      height: calc(100% - 6px);
+      background: var(--mint);
+      transition: transform var(--dur) var(--ease);
+    }
+    .seg[data-scope="year"] .seg-thumb { transform: translateX(100%); }
+    .seg button {
+      position: relative;
+      z-index: 1;
+      min-width: 82px;
+      padding: 7px 12px;
+      font: 700 11px/1 var(--mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 200ms;
+    }
+    .seg button[aria-pressed="true"] { color: #07100c; }
+
+    .month-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      border: 1px solid var(--line-strong);
+      background: #0b100e;
+      transition: opacity 240ms, transform var(--dur) var(--ease);
+    }
+    .month-nav[hidden] { display: none; }
+    .month-nav.ghost { opacity: .35; pointer-events: none; }
+    .month-nav button {
+      width: 34px; height: 32px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 14px;
+    }
+    .month-nav button:hover:not(:disabled) { color: var(--ink); background: var(--raised); }
+    .month-nav button:disabled { color: #3c4743; cursor: default; }
+    .month-nav .current {
+      min-width: 150px;
+      text-align: center;
+      font: 600 12px/1 var(--mono);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .layers { display: inline-flex; gap: 8px; }
+    .layer-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 11px;
+      border: 1px solid var(--line-strong);
+      background: #0b100e;
+      color: var(--ink);
+      font: 600 11px/1 var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: border-color 200ms, color 200ms, background 200ms;
+    }
+    .layer-btn .sw { width: 10px; height: 10px; background: var(--mint); transition: background 200ms, opacity 200ms; }
+    .layer-btn[data-layer="competition"] .sw { background: var(--amber); }
+    .layer-btn[data-layer="bot"] .sw { background: #8fbfe8; }
+    .layer-btn[data-layer="github"] .sw { background: #c4a7ff; }
+    .layer-btn .n { color: var(--muted); font-weight: 500; }
+    .layer-btn[aria-pressed="false"] { color: var(--faint); border-color: var(--line); background: transparent; }
+    .layer-btn[aria-pressed="false"] .sw { opacity: .25; }
+
+    .scroller {
+      position: relative;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 54px 18px 22px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--line-strong) transparent;
+    }
+
+    .stage {
+      position: relative;
+      margin: 0 auto;
+      transition: height var(--dur) var(--ease);
+      user-select: none;
+    }
+
+    .stage.resizing, .stage.resizing * { transition: none !important; }
+
+    .lbl {
+      position: absolute;
+      color: var(--faint);
+      font: 10px/1 var(--mono);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: opacity 260ms var(--ease);
+    }
+    .lbl.month-btn { color: var(--muted); cursor: pointer; padding: 2px 0; }
+    .lbl.month-btn:hover { color: var(--mint); }
+    .lbl.wd { transform: translateY(-50%); }
+    .lbl.wh { transform: translateX(-50%); font-size: 11px; color: var(--muted); }
+    .lbl-layer { position: absolute; inset: 0; pointer-events: none; }
+    .lbl-layer .month-btn { pointer-events: auto; }
+    .lbl-layer.out { opacity: 0; }
+    .lbl-layer.in { opacity: 0; }
+    .lbl-layer { transition: opacity 280ms var(--ease); }
+
+    .cell {
+      position: absolute;
+      top: 0; left: 0;
+      display: grid;
+      place-items: center;
+      background: var(--empty);
+      box-shadow: inset 0 0 0 1px var(--empty-line);
+      transition:
+        transform var(--dur) var(--ease),
+        width var(--dur) var(--ease),
+        height var(--dur) var(--ease),
+        opacity calc(var(--dur) * .7) var(--ease),
+        background-color 240ms, box-shadow 160ms;
+      will-change: transform, opacity;
+    }
+    .cell.pre { transition: none !important; opacity: 0 !important; }
+    .cell.l1 { background: var(--mint-4); box-shadow: inset 0 0 0 1px rgba(101,230,174,.08); }
+    .cell.l2 { background: var(--mint-3); box-shadow: none; }
+    .cell.l3 { background: var(--mint-2); box-shadow: none; }
+    .cell.l4 { background: var(--mint); box-shadow: none; }
+    .cell.off { background: transparent; box-shadow: inset 0 0 0 1px #1b211f; cursor: default; }
+    .cell.off .d { color: #39453f; }
+    .cell.future { background-image: repeating-linear-gradient(135deg, transparent 0 4px, rgba(255,255,255,.025) 4px 5px); }
+    .cell:not(.off):hover { box-shadow: inset 0 0 0 1px var(--ink); z-index: 2; }
+    .cell.l4:hover, .cell.l3:hover { box-shadow: inset 0 0 0 1px #07100c, 0 0 0 1px var(--ink); }
+    .cell.today::before {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border: 1px solid var(--mint);
+      pointer-events: none;
+    }
+    .cell.selected { z-index: 3; box-shadow: inset 0 0 0 2px var(--ink), 0 0 0 2px var(--base), 0 0 0 3px var(--ink) !important; }
+    .cell.gh::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: var(--mk, 5px); height: var(--mk, 5px);
+      background: #c4a7ff;
+      box-shadow: 1px 1px 0 var(--base);
+    }
+    .legend .mk.gh::after { background: #c4a7ff; }
+    .cell.bot::after {
+      content: "";
+      position: absolute;
+      bottom: 0; left: 0;
+      width: var(--mk, 5px); height: var(--mk, 5px);
+      background: #8fbfe8;
+      box-shadow: 1px -1px 0 var(--base);
+    }
+    .legend .mk.bot::after { background: #8fbfe8; }
+    .cell.comp::after {
+      content: "";
+      position: absolute;
+      top: 0; right: 0;
+      width: var(--mk, 5px); height: var(--mk, 5px);
+      background: var(--amber);
+      box-shadow: -1px 1px 0 var(--base);
+      pointer-events: none;
+    }
+
+    .cell .d {
+      font: 500 12px/1 var(--mono);
+      color: var(--muted);
+      opacity: 0;
+      transition: opacity 220ms var(--ease);
+      pointer-events: none;
+    }
+    .cell.l3 .d, .cell.l4 .d { color: #07100c; font-weight: 700; }
+    .cell.l1 .d, .cell.l2 .d { color: #e3efe9; }
+    .stage[data-scope="month"] .cell .d { opacity: 1; transition-delay: calc(var(--dur) * .55); }
+    .stage[data-scope="year"] .cell .d { transition-delay: 0ms; }
+
+    .tip {
+      position: absolute;
+      z-index: 10;
+      padding: 8px 10px;
+      border: 1px solid var(--line-strong);
+      background: #0b100e;
+      color: var(--ink);
+      font: 12px/1.45 var(--mono);
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -100%) translateY(-10px);
+      transition: opacity 120ms, transform 160ms var(--ease);
+      box-shadow: 0 10px 30px rgba(0,0,0,.4);
+    }
+    .tip.show { opacity: 1; transform: translate(-50%, -100%) translateY(-8px); }
+    .tip.below { transform: translate(-50%, 0) translateY(12px); }
+    .tip.below.show { transform: translate(-50%, 0) translateY(10px); }
+    .tip b { color: var(--mint); }
+    .tip .sub { display: block; color: var(--muted); font-size: 11px; }
+    .tip .sub i { font-style: normal; color: var(--amber); }
+
+    .map-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding: 12px 18px 14px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font: 11px/1.4 var(--mono);
+      letter-spacing: .04em;
+    }
+    .legend { display: inline-flex; align-items: center; gap: 5px; }
+    .legend i { width: 12px; height: 12px; display: inline-block; background: var(--empty); box-shadow: inset 0 0 0 1px var(--empty-line); }
+    .legend i.l1 { background: var(--mint-4); box-shadow: none; }
+    .legend i.l2 { background: var(--mint-3); box-shadow: none; }
+    .legend i.l3 { background: var(--mint-2); box-shadow: none; }
+    .legend i.l4 { background: var(--mint); box-shadow: none; }
+    .legend .gap { width: 6px; }
+    .legend .mk { position: relative; background: var(--mint-3); box-shadow: none; }
+    .legend .mk::after { content: ""; position: absolute; top: 0; right: 0; width: 5px; height: 5px; background: var(--amber); }
+    .legend .td { position: relative; }
+    .legend .td::before { content: ""; position: absolute; inset: -3px; border: 1px solid var(--mint); }
+    .hint kbd { font-family: var(--mono); padding: 1px 5px; border: 1px solid var(--line-strong); color: var(--ink); font-size: 10px; }
+
+    /* ---------- day panel ---------- */
+    .day-panel {
+      border: 1px solid var(--line-strong);
+      border-top: 0;
+      background: #0d1210;
+      transition: background 300ms;
+    }
+    .day-panel[data-state="filled"] { background: var(--panel); }
+
+    .day-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 22px;
+    }
+    .day-panel[data-state="filled"] .day-head { border-bottom: 1px solid var(--line); }
+
+    .day-head h2 {
+      margin: 6px 0 0;
+      font-size: clamp(20px, 2.6vw, 28px);
+      line-height: 1.1;
+      letter-spacing: -.03em;
+    }
+    .day-head .empty-copy { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+    .day-side { display: flex; align-items: center; gap: 14px; }
+    .count-big {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      font: 700 40px/1 var(--mono);
+      letter-spacing: -.05em;
+      color: var(--mint);
+    }
+    .count-big small { font: 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .chips { display: flex; gap: 6px; }
+    .chip {
+      padding: 5px 8px;
+      border: 1px solid var(--line-strong);
+      font: 600 10px/1 var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .chip.study { border-color: #255d47; color: var(--mint); }
+    .chip.competition { border-color: #6a4d25; color: var(--amber); }
+    .chip.github { border-color: #4a3d6e; color: #c4a7ff; }
+    .chip.bot { border-color: #2b4a6e; color: #8fbfe8; }
+    .caption { margin: 0; padding: 12px 20px 0; color: var(--muted); font-size: 12.5px; line-height: 1.55; max-width: 92ch; }
+
+    .close-btn {
+      width: 34px; height: 34px;
+      display: grid; place-items: center;
+      border: 1px solid var(--line-strong);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 15px;
+    }
+    .close-btn:hover { color: var(--ink); background: var(--raised); }
+
+    .day-list { list-style: none; margin: 0; padding: 0; }
+    .day-list li {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 18px;
+      padding: 14px 22px;
+      border-bottom: 1px solid var(--line);
+      animation: rise 360ms var(--ease) both;
+      animation-delay: calc(var(--i) * 45ms);
+    }
+    .day-list li:last-child { border-bottom: 0; }
+    .day-list .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font: 600 10px/1 var(--mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .day-list .tag::before { content: ""; width: 9px; height: 9px; background: var(--mint); }
+    .day-list .tag.competition::before { background: var(--amber); }
+    .day-list .tag.github::before { background: #c4a7ff; }
+    .day-list .tag.bot::before { background: #8fbfe8; }
+    .day-list strong { display: block; font-size: 15px; font-weight: 600; }
+    .day-list small { display: block; margin-top: 2px; color: var(--muted); font-size: 13px; }
+    .day-list .result {
+      padding: 5px 8px;
+      border: 1px solid #6a4d25;
+      color: var(--amber);
+      font: 600 11px/1 var(--mono);
+      white-space: nowrap;
+    }
+    .day-list .resource { display: inline-block; margin-top: 6px; color: var(--mint); font-size: 12.5px; text-decoration: none; }
+    .day-list .resource:hover { text-decoration: underline; }
+    .day-list .sample { color: var(--faint); font: 10px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; border: 1px dashed var(--line-strong); padding: 4px 6px; white-space: nowrap; }
+    .day-list .none { grid-template-columns: 1fr; color: var(--muted); font-size: 14px; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* ---------- competitions ---------- */
+    .section {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr);
+      gap: 40px;
+      padding: 52px 0 0;
+    }
+    .section-label .mono { display: block; color: var(--mint); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .section-label h2 { margin: 8px 0 0; font-size: 22px; line-height: 1.1; letter-spacing: -.025em; }
+    .section-label p { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
+
+    .comp-table { border: 1px solid var(--line-strong); background: var(--panel); }
+    .comp-row {
+      display: grid;
+      grid-template-columns: 130px minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      width: 100%;
+      transition: background 160ms;
+    }
+    .comp-row:last-child { border-bottom: 0; }
+    .comp-row:hover { background: var(--raised); }
+    .comp-row .date { color: var(--muted); font: 12px/1.3 var(--mono); }
+    .comp-row strong { display: block; font-size: 15px; font-weight: 600; }
+    .comp-row small { display: block; color: var(--muted); font-size: 13px; }
+    .comp-row .result { padding: 5px 8px; border: 1px solid #6a4d25; color: var(--amber); font: 600 11px/1 var(--mono); white-space: nowrap; }
+    .comp-row .go { color: var(--faint); font: 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .comp-row:hover .go { color: var(--mint); }
+    .comp-empty { padding: 20px; color: var(--muted); font-size: 14px; }
+
+    /* ---------- footer ---------- */
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+      margin-top: 52px;
+      padding: 22px 24px;
+      border: 1px solid #1e3a2e;
+      background: linear-gradient(90deg, rgba(101,230,174,.055), transparent 55%), var(--panel);
+    }
+    .pill {
+      padding: 9px 11px;
+      font: 700 11px/1 var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      border: 1px solid #70522a;
+      color: var(--amber);
+    }
+    .pill.off { border-color: #255d47; color: var(--mint); }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 900px) {
+      .masthead { grid-template-columns: 1fr; align-items: start; }
+      .range-box { justify-self: start; }
+      .stats { grid-template-columns: repeat(3, 1fr); }
+      .stat:nth-child(3) { border-right: 0; }
+      .stat:nth-child(-n+3) { border-bottom: 1px solid var(--line); }
+      .section { grid-template-columns: 1fr; gap: 20px; }
+      .day-list li { grid-template-columns: 1fr; gap: 6px; }
+      .comp-row { grid-template-columns: 1fr; gap: 6px; }
+    }
+    @media (max-width: 640px) {
+      .shell { width: min(100% - 24px, 1180px); padding-top: 20px; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .stat { min-height: 0; }
+      .stat:nth-child(3) { border-right: 1px solid var(--line); }
+      .stat:nth-child(2n) { border-right: 0; }
+      .stat:nth-child(-n+4) { border-bottom: 1px solid var(--line); }
+      .stat:nth-child(5) { grid-column: 1 / -1; border-bottom: 0; }
+      .scroller { padding: 50px 12px 18px; }
+      .hint { display: none; }
+      .day-head { grid-template-columns: 1fr; }
+      .pill { justify-self: start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      :root { --dur: 1ms; }
+      .cell { transition: opacity 120ms, background-color 120ms; }
+      .day-list li { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+
+    <header class="masthead">
+      <div>
+        <div class="brandline">
+          <span class="brand-mark">AM</span>
+          <span class="eyebrow">Activity Map</span>
+        </div>
+        <h1>Work leaves a trace.<br /><span>Not only on GitHub.</span></h1>
+        <p class="lead">Study sessions, competition entries and competition work from the last twelve months. One contribution per completed item, no weighting.</p>
+      </div>
+      <div class="range-box">
+        <small>Window</small>
+        <b id="rangeText">—</b>
+        <span id="rangeMode" style="color:var(--faint)">rolling 12 months</span>
+      </div>
+    </header>
+
+    <section class="stats" aria-label="Summary">
+      <div class="stat accent"><span class="label">Contributions</span><span class="value" id="sTotal">0</span><span class="sub" id="sTotalSub">in window</span></div>
+      <div class="stat"><span class="label">Active days</span><span class="value" id="sDays">0</span><span class="sub" id="sDaysSub">of 365</span></div>
+      <div class="stat"><span class="label">Current streak</span><span class="value" id="sStreak">0</span><span class="sub">days, ending today</span></div>
+      <div class="stat"><span class="label">Longest streak</span><span class="value" id="sLongest">0</span><span class="sub" id="sLongestSub">days</span></div>
+      <div class="stat amber"><span class="label">Competitions</span><span class="value" id="sComp">0</span><span class="sub" id="sCompSub">entered</span></div>
+    </section>
+
+    <section class="map-card" aria-label="Contribution heatmap">
+      <div class="map-head">
+        <div class="controls">
+          <div class="seg" id="seg" data-scope="year" role="group" aria-label="Scope">
+            <span class="seg-thumb" aria-hidden="true"></span>
+            <button type="button" data-scope="month" aria-pressed="false">Month</button>
+            <button type="button" data-scope="year" aria-pressed="true">Year</button>
+          </div>
+          <div class="month-nav ghost" id="monthNav" aria-label="Month navigation">
+            <button type="button" id="prevMonth" aria-label="Previous month">‹</button>
+            <span class="current" id="monthLabel">—</span>
+            <button type="button" id="nextMonth" aria-label="Next month">›</button>
+          </div>
+        </div>
+        <div class="layers" role="group" aria-label="Layers">
+          <button type="button" class="layer-btn" data-layer="study" aria-pressed="true"><span class="sw"></span>Study <span class="n" data-count="study">0</span></button>
+          <button type="button" class="layer-btn" data-layer="competition" aria-pressed="true"><span class="sw"></span>Competition <span class="n" data-count="competition">0</span></button>
+          <button type="button" class="layer-btn" data-layer="bot" aria-pressed="true"><span class="sw"></span>Comp work <span class="n" data-count="bot">0</span></button>
+          <button type="button" class="layer-btn" data-layer="github" aria-pressed="true"><span class="sw"></span>GitHub <span class="n" data-count="github">0</span></button>
+        </div>
+      </div>
+
+      <div class="scroller" id="scroller">
+        <div class="stage" id="stage" data-scope="year" role="grid" aria-label="Activity by day">
+          <div class="tip" id="tip" role="tooltip"></div>
+        </div>
+      </div>
+
+      <div class="map-foot">
+        <span class="legend" aria-label="Legend">
+          Less <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More
+          <span class="gap"></span><i class="mk"></i> competition day
+          <span class="gap"></span><i class="mk bot"></i> Comp work
+          <span class="gap"></span><i class="mk gh"></i> GitHub
+          <span class="gap"></span><i class="td"></i> today
+        </span>
+        <span class="hint">Hover for the count · click for the list · <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> to move · <kbd>Esc</kbd> to clear</span>
+      </div>
+    </section>
+
+    <section class="day-panel" id="dayPanel" data-state="empty" aria-live="polite">
+      <div class="day-head">
+        <div>
+          <span class="eyebrow" id="dayEyebrow">Selected day</span>
+          <h2 id="dayTitle" hidden></h2>
+          <p class="empty-copy" id="dayEmpty">Click any square to list that day's contributions here.</p>
+        </div>
+        <div class="day-side" id="daySide" hidden>
+          <span class="count-big"><span id="dayCount">0</span><small id="dayCountLabel">contributions</small></span>
+          <span class="chips" id="dayChips"></span>
+          <button type="button" class="close-btn" id="dayClose" aria-label="Clear selection">×</button>
+        </div>
+      </div>
+      <ol class="day-list" id="dayList"></ol>
+      <p class="caption" id="compNote" hidden>Comp work entries, mostly SIG bot tasks (2–11 Oct 2026) are development, model-research and safeguard work for the SIG Predictions Cup entry, not trades. Trading ran 1 Oct to 4 Nov 2026. The result is provisional as of 11 Nov 2026: rank 138 of 1,969 and +41,228.53 virtual SUSQies, with three positions unresolved.</p>
+    </section>
+
+    <section class="section" aria-label="Competition log">
+      <div class="section-label">
+        <span class="mono">Log</span>
+        <h2>Competitions in window</h2>
+        <p>Each entry counts once, on its result or final submission date. Select a row to jump to that day.</p>
+      </div>
+      <div class="comp-table" id="compTable"></div>
+    </section>
+
+  </main>
+
+  <script>
+  /* =====================================================================
+     DATA — edit here
+     type: "study" | "competition" | "bot" | "github"  (bot = competition work, e.g. SIG Predictions Cup bot tasks; titles keep the specific name)
+     date: "YYYY-MM-DD"   title: short name   detail: optional note
+     result: optional (competitions)  — shown as a badge
+     ===================================================================== */
+  const RANGE_MODE = "rolling";        // "rolling" = last 12 months · "calendar" = Jan–Dec of this year
+  const WEEK_STARTS_MONDAY = true;
+
+  const activities = [
+    // Source: QuantStorm_Study_Heatmap_Activity_Log.csv (single canonical ledger).
+    // Each object = one contribution. Optional: url (external link), inferred (date not reported exactly).
+    { date: "2026-08-17", type: "competition", title: "QuantStorm R1 — Divided Oracle bot", detail: "Online bot round. Bot was substantially AI-assisted; this is not an original top-40 qualification.", result: "Rank 44 / 2,118" },
+    { date: "2026-09-15", type: "study", title: "QuantStorm prep — 18-question diagnostic", detail: "Untimed diagnostic. Basics: 8 correct, 1 uncertain; intermediate: 3 correct, 2 uncertain, 4 incorrect. No aggregate score." },
+    { date: "2026-09-15", type: "study", title: "QuantStorm R1 — Organizer repo review", detail: "Reviewed the organizer’s public Round 1 repository; exact pages not recorded. Date inferred from the Tue 15 Sep progress entry.", url: "https://github.com/vishwasmiddha/quantstorm-ps", inferred: true },
+    { date: "2026-09-15", type: "study", title: "Quote & update — 2-question quiz", detail: "Untimed two-question check. First quote was acceptable but wide; update direction was right but too timid. Date inferred from the Tue 15 Sep entry.", inferred: true },
+    { date: "2026-09-16", type: "study", title: "Zetamac — 2-minute Round 1", detail: "Timed 2-minute arithmetic round; score 21.", url: "https://arithmetic.zetamac.com/" },
+    { date: "2026-09-16", type: "study", title: "Zetamac — 2-minute Round 2", detail: "Timed 2-minute arithmetic round; score 21.", url: "https://arithmetic.zetamac.com/" },
+    { date: "2026-09-16", type: "study", title: "Zetamac — 2-minute Round 3", detail: "Timed 2-minute arithmetic round; score 20.", url: "https://arithmetic.zetamac.com/" },
+    { date: "2026-09-16", type: "study", title: "Zetamac — 2-minute Round 4", detail: "Timed 2-minute arithmetic round; score 28.", url: "https://arithmetic.zetamac.com/" },
+    { date: "2026-09-16", type: "study", title: "StatQuest — Normal distribution", detail: "Watched the video.", url: "https://www.youtube.com/watch?v=rzFX5NWojp0" },
+    { date: "2026-09-16", type: "study", title: "StatQuest — Central limit theorem", detail: "Watched the video.", url: "https://www.youtube.com/watch?v=YAlJCEDH2uY" },
+    { date: "2026-09-16", type: "study", title: "Jane Street — Trading interview mock", detail: "Watched the 26-minute embedded mock interview.", url: "https://www.janestreet.com/trading-interviews/" },
+    { date: "2026-09-16", type: "study", title: "Make Me a Market — Nile estimate", detail: "One market-making estimate; reported −30,100 and finished short 6. The initial range missed truth and updates were too small.", url: "https://tradinginterview.com/courses/market-making/quizzes/market-making-game/" },
+    { date: "2026-09-16", type: "study", title: "Make Me a Market — Coffee-shop estimate", detail: "One market-making estimate; reported −12,800 and finished flat.", url: "https://tradinginterview.com/courses/market-making/quizzes/market-making-game/" },
+    { date: "2026-09-16", type: "study", title: "Hidden cards — Fair value & uncertainty", detail: "Wrote “fair = seen + average × unseen” and “SD = typical miss.”" },
+    { date: "2026-09-16", type: "study", title: "Spaniel #76 — Adverse selection", detail: "Watched the video.", url: "https://www.youtube.com/watch?v=d1Wsmj8iSWU" },
+    { date: "2026-09-17", type: "study", title: "Zetamac — Round 1", detail: "Zetamac round; score 30.", url: "https://arithmetic.zetamac.com/" },
+    { date: "2026-09-17", type: "study", title: "Zetamac — Round 2", detail: "Zetamac round; score 28.", url: "https://arithmetic.zetamac.com/" },
+    { date: "2026-09-17", type: "study", title: "Zetamac — Round 3", detail: "Zetamac round; score 28.", url: "https://arithmetic.zetamac.com/" },
+    { date: "2026-09-17", type: "study", title: "TED-Ed — Fermi estimation", detail: "Watched video on estimating very large quantities.", url: "https://www.youtube.com/watch?v=0YzvupOX8Is" },
+    { date: "2026-09-17", type: "study", title: "MRU — Asymmetric information", detail: "Watched video on asymmetric information and the health-insurance “death spiral.”", url: "https://www.youtube.com/watch?v=pUkRo9COd38" },
+    { date: "2026-09-17", type: "study", title: "StatQuest — Bias & variance", detail: "Watched the video.", url: "https://www.youtube.com/watch?v=EuBBz3bI-aA" },
+    { date: "2026-09-17", type: "study", title: "Spaniel #71 — Bayes’ rule", detail: "Watched the video.", url: "https://www.youtube.com/watch?v=6b6EatZzgjI" },
+    { date: "2026-09-17", type: "study", title: "Spaniel #17 — Backward induction", detail: "Watched the video.", url: "https://www.youtube.com/watch?v=pyLKkN5HpDY" },
+    { date: "2026-09-17", type: "study", title: "Upswing — GTO vs. exploitative play", detail: "Watched the video.", url: "https://www.youtube.com/watch?v=diNJ2gY2n7Q" },
+    { date: "2026-09-17", type: "study", title: "Yale ECON 159 — Auctions & winner’s curse", detail: "Watched the full lecture.", url: "https://www.youtube.com/watch?v=pJAhnc8VuDo" },
+    { date: "2026-09-17", type: "study", title: "Round 1 glossary — Sections 0–2a", detail: "Read sections 0–2a of the assistant-created glossary." },
+    { date: "2026-09-17", type: "study", title: "Hidden-card SD table — Recall drill", detail: "Recalled the SD table: 3.7 / 5.3 / 7.5 / 9.2 / 10.6 / 12.4 for 1, 2, 4, 6, 8, 11 hidden cards." },
+    { date: "2026-09-17", type: "study", title: "Qutub Minar — Paper market", detail: "Paper Fermi/market drill. Range 20–500 contained the stated 72.5 m truth; the quote was judged too wide and only one trade branch was initially planned." },
+    { date: "2026-09-18", type: "study", title: "Zetamac — Round 1", detail: "Zetamac round; score 28.", url: "https://arithmetic.zetamac.com/" },
+    { date: "2026-09-18", type: "study", title: "Zetamac — Round 2", detail: "Zetamac round; score 33.", url: "https://arithmetic.zetamac.com/" },
+    { date: "2026-09-18", type: "study", title: "Zetamac — Round 3", detail: "Zetamac round; score 35.", url: "https://arithmetic.zetamac.com/" },
+    { date: "2026-09-18", type: "study", title: "Spaniel #41 — Second-price auctions", detail: "Watched the video.", url: "https://www.youtube.com/watch?v=VUN-k_nfDts" },
+    { date: "2026-09-18", type: "study", title: "Spaniel #72 — Winner’s curse (Part 1)", detail: "Watched the video.", url: "https://www.youtube.com/watch?v=DkdiZr008HY" },
+    { date: "2026-09-18", type: "study", title: "Spaniel #73 — Winner’s curse (Part 2)", detail: "Watched the video.", url: "https://www.youtube.com/watch?v=Fk8ZF-YpOrU" },
+    { date: "2026-09-18", type: "study", title: "Jane Street — Figgie tutorial", detail: "Watched the tutorial; the later game attempt was confusing to the user.", url: "https://www.youtube.com/watch?v=s4VN36VYhog" },
+    { date: "2026-09-18", type: "study", title: "Figgie — Bot game", detail: "Finished 4th; reported −98. The user later said Figgie was confusing; no skill inference.", url: "https://www.figgie.com/play" },
+    { date: "2026-09-18", type: "study", title: "Round 3 — 36-question quiz", detail: "Custom untimed quiz; 30/36. 15 minutes was elapsed time, not a timer limit." },
+    { date: "2026-09-18", type: "study", title: "Make Me a Market — Informed session", detail: "Custom local simulator, not the competition platform. Three questions; all 3 initial 95% ranges hit; about −604 points total (−49.6, −24.7, −529.5)." },
+    { date: "2026-09-18", type: "study", title: "Zetamac — Extra round", detail: "Extra/late Zetamac score: 33. The progress report was logged at 01:05 on 18 Sep; that is not a verified play time.", url: "https://arithmetic.zetamac.com/", inferred: true },
+    { date: "2026-09-19", type: "study", title: "Auctions, ETF & options — Review", detail: "Short review block recorded as completed in the 19 Sep task file. Date follows the task heading; the 20 Sep 02:42 file update is not an activity time.", inferred: true },
+    { date: "2026-09-19", type: "study", title: "Kolkata Metro — Paper market", detail: "Paper Fermi/market estimate; the task file notes the answer as 26 stations. Date follows the 19 Sep task heading.", inferred: true },
+    { date: "2026-09-19", type: "study", title: "Zerodha Options 01 — Introduction", detail: "Completed by the 20 Sep 6/14 snapshot; assigned to 19 Sep as a best-effort date. Exact episode day is unknown.", url: "https://zerodha.com/varsity/chapter/introduction-to-options/", inferred: true },
+    { date: "2026-09-19", type: "study", title: "Zerodha Options 02 — Option jargon", detail: "Completed by the 20 Sep 6/14 snapshot; assigned to 19 Sep as a best-effort date. Exact episode day is unknown.", url: "https://zerodha.com/varsity/chapter/option-jargons/", inferred: true },
+    { date: "2026-09-19", type: "study", title: "Zerodha Options 03 — Call payoffs", detail: "Completed by the 20 Sep 6/14 snapshot; assigned to 19 Sep as a best-effort date. Exact episode day is unknown.", url: "https://zerodha.com/varsity/chapter/long-call-payoff-and-short-call-trade/", inferred: true },
+    { date: "2026-09-19", type: "study", title: "Zerodha Options 04 — Put buy & sell", detail: "Completed by the 20 Sep 6/14 snapshot; assigned to 19 Sep as a best-effort date. Exact episode day is unknown.", url: "https://zerodha.com/varsity/chapter/put-buy-and-put-sell/", inferred: true },
+    { date: "2026-09-19", type: "study", title: "Zerodha Options 05 — Calls & puts summary", detail: "Completed by the 20 Sep 6/14 snapshot; assigned to 19 Sep as a best-effort date. Exact episode day is unknown.", url: "https://zerodha.com/varsity/chapter/summarizing-call-put-options-2/", inferred: true },
+    { date: "2026-09-19", type: "study", title: "Zerodha Options 06 — Moneyness", detail: "Completed by the 20 Sep 6/14 snapshot; assigned to 19 Sep as a best-effort date. Exact episode day is unknown.", url: "https://zerodha.com/varsity/chapter/moneyness-of-option/", inferred: true },
+    { date: "2026-09-19", type: "study", title: "Trading card — Revision card", detail: "Reported complete before the 20 Sep status snapshot; assigned to 19 Sep as a best-effort date. Exact completion day is unknown.", inferred: true },
+    { date: "2026-09-19", type: "study", title: "Tradermath — Card Game", detail: "One practice run; balance 500 → 695 (+195). Assigned to 19 Sep from the 20 Sep completion snapshot; exact run date is unknown.", url: "https://www.tradermath.org/market-games", inferred: true },
+    { date: "2026-09-19", type: "study", title: "Tradermath — ETF arbitrage Run 1", detail: "ETF run 1: +3; 3/6 correct trades, two skips; initially traded mainly on news. Assigned to 19 Sep from the 20 Sep snapshot.", url: "https://www.tradermath.org/market-games", inferred: true },
+    { date: "2026-09-19", type: "study", title: "Tradermath — ETF arbitrage Run 2", detail: "ETF run 2: +295; 5/6 correct trades; a calculator was used for NAV. Assigned to 19 Sep from the 20 Sep snapshot.", url: "https://www.tradermath.org/market-games", inferred: true },
+    { date: "2026-09-19", type: "study", title: "QuantQuestions — Market-making game", detail: "One 10-round practice run; P&L −4.00. Listed as completed in the 20 Sep snapshot; assigned to 19 Sep as a best-effort date.", url: "https://www.quantquestions.app/market-making-game", inferred: true },
+    { date: "2026-09-20", type: "study", title: "Zerodha Options 07 — Delta", detail: "Completed by the 21 Sep 14/14 status; assigned to the 20 Sep task block. Exact episode day is unknown.", url: "https://zerodha.com/varsity/chapter/the-option-greeks-delta/", inferred: true },
+    { date: "2026-09-20", type: "study", title: "Zerodha Options 08 — Gamma", detail: "Completed by the 21 Sep 14/14 status; assigned to the 20 Sep task block. Exact episode day is unknown.", url: "https://zerodha.com/varsity/chapter/gamma/", inferred: true },
+    { date: "2026-09-20", type: "study", title: "Zerodha Options 09 — Theta", detail: "Completed by the 21 Sep 14/14 status; assigned to the 20 Sep task block. Exact episode day is unknown.", url: "https://zerodha.com/varsity/chapter/theta-2/", inferred: true },
+    { date: "2026-09-20", type: "study", title: "Zerodha Options 10 — Vega", detail: "Completed by the 21 Sep 14/14 status; assigned to the 20 Sep task block. Exact episode day is unknown.", url: "https://zerodha.com/varsity/chapter/vega-2/", inferred: true },
+    { date: "2026-09-20", type: "study", title: "Zerodha Options 11 — P&L calculation", detail: "Completed by the 21 Sep 14/14 status; assigned to the 20 Sep task block. Exact episode day is unknown.", url: "https://zerodha.com/varsity/chapter/options-m2m-and-pl-calculation/", inferred: true },
+    { date: "2026-09-20", type: "study", title: "Zerodha Options 12 — Physical settlement", detail: "Completed by the 21 Sep 14/14 status; assigned to the 20 Sep task block. Exact episode day is unknown.", url: "https://zerodha.com/varsity/chapter/physical-settlement-of-futures-and-options/", inferred: true },
+    { date: "2026-09-20", type: "study", title: "Zerodha Options 13 — Bull call spread", detail: "Completed by the 21 Sep 14/14 status; assigned to the 20 Sep task block. Exact episode day is unknown.", url: "https://zerodha.com/varsity/chapter/bull-call-spread-2/", inferred: true },
+    { date: "2026-09-20", type: "study", title: "Zerodha Options 14 — Straddle", detail: "Completed by the 21 Sep 14/14 status; assigned to the 20 Sep task block. Exact episode day is unknown.", url: "https://zerodha.com/varsity/chapter/the-straddle/", inferred: true },
+    { date: "2026-09-20", type: "study", title: "Round 1 mechanics — Sections 1–2", detail: "Read sections 1–2 of the assistant-created Round 1 mechanics note; score for the following quiz was not recorded. Assigned to 20 Sep after the deferred-task note.", inferred: true },
+    { date: "2026-09-20", type: "study", title: "Round 1 mechanics — 6-question check", detail: "Attempted the six-question check after the reading; score was not preserved. Assigned to 20 Sep after the deferred-task note.", inferred: true },
+    { date: "2026-09-20", type: "study", title: "QuantStorm trainer — Level 0", detail: "One guided session; Level 0 was complete by 21 Sep. Assigned to Sunday 20 Sep; no later levels are implied.", url: "https://quantstorm-training.netlify.app/", inferred: true },
+    { date: "2026-09-20", type: "study", title: "QuantStorm trainer — Level 1 session", detail: "One Level 1 session completed by 21 Sep. Assigned to Sunday 20 Sep; no later levels are implied.", url: "https://quantstorm-training.netlify.app/", inferred: true },
+    { date: "2026-09-20", type: "study", title: "Make Me a Market — Informed (+14)", detail: "Custom local practice session; +14, rank 2/5. Assigned from the handoff prompt dated 20 Sep; no send time recorded.", inferred: true },
+    { date: "2026-09-20", type: "study", title: "Make Me a Market — Informed (+33)", detail: "Custom local practice session; +33, rank 3/7. Assigned from the handoff prompt dated 20 Sep; no send time recorded.", inferred: true },
+    { date: "2026-09-23", type: "study", title: "Concept variations — 8-question quiz", detail: "Completed under the Wed 23 Sep task section. Reliable score not preserved; Q1 was under-specified, so do not treat its keyed ETF trade as valid." },
+    { date: "2026-09-23", type: "study", title: "Zetamac — 23 Sep round", detail: "Zetamac score 32; completion is recorded under the Wed 23 Sep task section.", url: "https://arithmetic.zetamac.com/" },
+    { date: "2026-09-23", type: "study", title: "Trading guide — Selected reading", detail: "Read selected guide pages 2–6 and 9–15. Its connection to the actual QuantStorm R2 rules is unverified." },
+    { date: "2026-09-23", type: "study", title: "Trading guide — Problems 1–10", detail: "Attempted problems 1–10 without notes; all reported correct. The guide is not verified as the live event rulebook." },
+    { date: "2026-09-26", type: "competition", title: "QuantStorm R2 — Meluha The Fern", detail: "Round 2 was held at Meluha The Fern and conducted by IIT Bombay; results were announced on 26 Sep. Round 2 invitation followed non-attendance by some higher-ranked Round 1 participants.", result: "3rd of ~40 · 2nd runner-up · ₹40,000" },
+    { date: "2026-11-08", type: "study", title: "CodeWithHarry C++ #1 — Intro to C++, VS Code & g++", detail: "Lecture 1 of 74 · 22 min", url: "https://www.youtube.com/watch?v=j8nAHeVKL08" },
+    { date: "2026-11-09", type: "study", title: "CodeWithHarry C++ #2 — Basic Structure of a C++ Program", detail: "Lecture 2 of 74 · 19 min", url: "https://www.youtube.com/watch?v=oW2r0r_i5Ps" },
+    { date: "2026-11-09", type: "study", title: "CodeWithHarry C++ #3 — Variables & Comments in C++", detail: "Lecture 3 of 74 · 16 min", url: "https://www.youtube.com/watch?v=jigb6W35zHc" },
+    { date: "2026-10-25", type: "competition", title: "Engineers' Ring of Honor — Naukri Campus × GfG", detail: "Online engineering contest by Naukri Campus and GeeksforGeeks", url: "https://www.naukri.com/campus/contests/scholarship-for-engineering-students" },
+    { date: "2026-10-01", type: "competition", title: "SIG Predictions Cup 2026 — clever-harbor bot", detail: "Susquehanna Predictions Cup, Midterm Elections. Simulated trading with 100,000 virtual SUSQies. Entered 1 Oct 2026 (12:00 ET); trading closed 4 Nov 2026. Marked PnL +41,228.53 virtual SUSQies (provisional).", result: "Rank 138 / 1,969 · +41.2% PnL" },
+    // ---- GitHub contributions, 4 May – 1 Nov 2026 (source: GitHub contribution activity screenshots) ----
+    { date: "2026-05-04", type: "github", title: "Joined GitHub", detail: "Account created on GitHub.", url: "https://github.com/satyam-kumar-singh-sys" },
+    { date: "2026-07-27", type: "github", title: "Created python-arcade", detail: "First repository, created on GitHub.", url: "https://github.com/satyam-kumar-singh-sys/python-arcade" },
+    { date: "2026-07-27", type: "github", title: "Initial commit", detail: "Commit in python-arcade.", url: "https://github.com/satyam-kumar-singh-sys/python-arcade" },
+    { date: "2026-07-27", type: "github", title: "Add files via upload", detail: "Commit in python-arcade.", url: "https://github.com/satyam-kumar-singh-sys/python-arcade" },
+    { date: "2026-07-27", type: "github", title: "Added modules folder", detail: "Commit in python-arcade.", url: "https://github.com/satyam-kumar-singh-sys/python-arcade" },
+    { date: "2026-07-27", type: "github", title: "Enhanced README with project details and setup instructions", detail: "Commit in python-arcade.", url: "https://github.com/satyam-kumar-singh-sys/python-arcade" },
+    { date: "2026-07-27", type: "github", title: "Refactor README.md for improved formatting", detail: "Commit in python-arcade.", url: "https://github.com/satyam-kumar-singh-sys/python-arcade" },
+    { date: "2026-07-27", type: "github", title: "Update README.md", detail: "Commit in python-arcade.", url: "https://github.com/satyam-kumar-singh-sys/python-arcade" },
+    { date: "2026-07-27", type: "github", title: "Update README.md", detail: "Commit in python-arcade.", url: "https://github.com/satyam-kumar-singh-sys/python-arcade" },
+    { date: "2026-07-28", type: "github", title: "Refactor ATM Simulator with old and new versions", detail: "Commit in python-arcade.", url: "https://github.com/satyam-kumar-singh-sys/python-arcade" },
+    { date: "2026-07-28", type: "github", title: "Renamed old ATM sim", detail: "Commit in python-arcade.", url: "https://github.com/satyam-kumar-singh-sys/python-arcade" },
+    { date: "2026-07-28", type: "github", title: "Added new ATM simulation with account management features", detail: "Commit in python-arcade.", url: "https://github.com/satyam-kumar-singh-sys/python-arcade" },
+    { date: "2026-07-29", type: "github", title: "Created portfolio-risk-dashboard", detail: "Repository created on GitHub.", url: "https://github.com/satyam-kumar-singh-sys/portfolio-risk-dashboard" },
+    { date: "2026-07-29", type: "github", title: "Initial commit", detail: "Commit in portfolio-risk-dashboard.", url: "https://github.com/satyam-kumar-singh-sys/portfolio-risk-dashboard" },
+    { date: "2026-07-29", type: "github", title: "Initial commit", detail: "Commit in portfolio-risk-dashboard.", url: "https://github.com/satyam-kumar-singh-sys/portfolio-risk-dashboard" },
+    { date: "2026-07-29", type: "github", title: "Revise README for Portfolio Risk & Return Dashboard", detail: "Commit in portfolio-risk-dashboard.", url: "https://github.com/satyam-kumar-singh-sys/portfolio-risk-dashboard" },
+    { date: "2026-07-29", type: "github", title: "Add Python version and license badges to README", detail: "Commit in portfolio-risk-dashboard.", url: "https://github.com/satyam-kumar-singh-sys/portfolio-risk-dashboard" },
+    { date: "2026-07-29", type: "github", title: "Added Dev Container Folder", detail: "Commit in portfolio-risk-dashboard.", url: "https://github.com/satyam-kumar-singh-sys/portfolio-risk-dashboard" },
+    { date: "2026-07-29", type: "github", title: "Added live app link to README", detail: "Commit in portfolio-risk-dashboard.", url: "https://github.com/satyam-kumar-singh-sys/portfolio-risk-dashboard" },
+    { date: "2026-07-29", type: "github", title: "Change live app URL in README", detail: "Commit in portfolio-risk-dashboard.", url: "https://github.com/satyam-kumar-singh-sys/portfolio-risk-dashboard" },
+    { date: "2026-07-29", type: "github", title: "Revise README for ATM Simulator versions", detail: "Commit in python-arcade.", url: "https://github.com/satyam-kumar-singh-sys/python-arcade" },
+    { date: "2026-07-30", type: "github", title: "Update repository URL in README", detail: "Commit in python-arcade.", url: "https://github.com/satyam-kumar-singh-sys/python-arcade" },
+    { date: "2026-08-03", type: "github", title: "Refactor use_to_do_app function for clarity", detail: "Commit in python-arcade.", url: "https://github.com/satyam-kumar-singh-sys/python-arcade" },
+    { date: "2026-08-03", type: "github", title: "fixed file-handling bugs", detail: "Commit in python-arcade.", url: "https://github.com/satyam-kumar-singh-sys/python-arcade" },
+    { date: "2026-08-03", type: "github", title: "refactored input validation", detail: "Commit in python-arcade.", url: "https://github.com/satyam-kumar-singh-sys/python-arcade" },
+    { date: "2026-10-02", type: "github", title: "Created quantstorm-trading-trainer-sim", detail: "Repository created on GitHub.", url: "https://github.com/satyam-kumar-singh-sys/quantstorm-trading-trainer-sim" },
+    { date: "2026-10-02", type: "github", title: "Initial commit", detail: "Commit in quantstorm-trading-trainer-sim.", url: "https://github.com/satyam-kumar-singh-sys/quantstorm-trading-trainer-sim" },
+    { date: "2026-10-02", type: "github", title: "Added initial QuantStorm trading trainer", detail: "Commit in quantstorm-trading-trainer-sim.", url: "https://github.com/satyam-kumar-singh-sys/quantstorm-trading-trainer-sim" },
+    { date: "2026-10-13", type: "github", title: "Created bankroll", detail: "Repository created on GitHub.", url: "https://github.com/satyam-kumar-singh-sys/bankroll" },
+    { date: "2026-10-13", type: "github", title: "Added an image of dashboard", detail: "Commit in bankroll.", url: "https://github.com/satyam-kumar-singh-sys/bankroll" },
+    { date: "2026-10-13", type: "github", title: "Add documentation for Bankroll poker ledger", detail: "Commit in bankroll.", url: "https://github.com/satyam-kumar-singh-sys/bankroll" },
+    { date: "2026-10-13", type: "github", title: "Added sessions.mjs", detail: "Commit in bankroll.", url: "https://github.com/satyam-kumar-singh-sys/bankroll" },
+    { date: "2026-10-13", type: "github", title: "Add owner login check in auth function", detail: "Commit in bankroll.", url: "https://github.com/satyam-kumar-singh-sys/bankroll" },
+    { date: "2026-10-13", type: "github", title: "Bankroll - initial commit", detail: "Commit in bankroll.", url: "https://github.com/satyam-kumar-singh-sys/bankroll" },
+    { date: "2026-10-14", type: "github", title: "docs: refresh dashboard image (8-KPI layout)", detail: "Commit in bankroll.", url: "https://github.com/satyam-kumar-singh-sys/bankroll" },
+    { date: "2026-10-14", type: "github", title: "Enhance KPI cards with additional form analytics", detail: "Commit in bankroll.", url: "https://github.com/satyam-kumar-singh-sys/bankroll" },
+    { date: "2026-10-14", type: "github", title: "Add new KPIs and update ROI note", detail: "Commit in bankroll.", url: "https://github.com/satyam-kumar-singh-sys/bankroll" },
+    { date: "2026-10-28", type: "github", title: "V2 redesign, player leaderboard page, unified nav gestures", detail: "Commit in bankroll.", url: "https://github.com/satyam-kumar-singh-sys/bankroll" },
+    { date: "2026-10-28", type: "github", title: "venue rename + railbook cloud additions & owner upload", detail: "Commit in bankroll.", url: "https://github.com/satyam-kumar-singh-sys/bankroll" },
+    { date: "2026-10-28", type: "github", title: "minor ui changes to avoid clipping", detail: "Commit in bankroll.", url: "https://github.com/satyam-kumar-singh-sys/bankroll" },
+    { date: "2026-10-29", type: "github", title: "Release Pocket Ledger v2 and fix Netlify auth", detail: "Commit in pocket-ledger (shaurya18072008).", url: "https://github.com/shaurya18072008/pocket-ledger" },
+    { date: "2026-10-29", type: "github", title: "Build Pocket Ledger personal expense tracker", detail: "Commit in pocket-ledger (shaurya18072008).", url: "https://github.com/shaurya18072008/pocket-ledger" },
+    { date: "2026-10-29", type: "github", title: "Update dashboard.png", detail: "Commit in bankroll.", url: "https://github.com/satyam-kumar-singh-sys/bankroll" },
+    { date: "2026-11-01", type: "github", title: "Add security headers and site metadata", detail: "Commit in bankroll.", url: "https://github.com/satyam-kumar-singh-sys/bankroll" },
+    { date: "2026-11-13", type: "github", title: "Created finrl-gfc-sxtym", detail: "Repository created on GitHub. Part of the AI4Finance Open Trading Challenge (ai4finance.org/competition).", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-13", type: "github", title: "Initial commit", detail: "Commit in finrl-gfc-sxtym (AI4Finance Open Trading Challenge).", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-13", type: "github", title: "Update CI workflow to use Ubuntu 24.04 and action versions", detail: "Commit in finrl-gfc-sxtym (AI4Finance Open Trading Challenge).", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-13", type: "github", title: "Update workflow to use Ubuntu 24.04 and action versions", detail: "Commit in finrl-gfc-sxtym (AI4Finance Open Trading Challenge).", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-13", type: "github", title: "Merge branch 'main' of https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym", detail: "Commit in finrl-gfc-sxtym (AI4Finance Open Trading Challenge).", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-13", type: "github", title: "Added a report feature", detail: "Commit in finrl-gfc-sxtym (AI4Finance Open Trading Challenge).", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-13", type: "github", title: "Add health monitoring, public dashboard, and failure alerts", detail: "Commit in finrl-gfc-sxtym (AI4Finance Open Trading Challenge).", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-13", type: "github", title: "Fix non-UTF-8 files that broke the Pages build", detail: "Commit in finrl-gfc-sxtym (AI4Finance Open Trading Challenge).", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-13", type: "github", title: "Fix first-evening report, ramp-aware cadence, universe study", detail: "Commit in finrl-gfc-sxtym (AI4Finance Open Trading Challenge).", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-13", type: "github", title: "A deliberate pause is not a fault: clean exit + latching-switch warning", detail: "Commit in finrl-gfc-sxtym (AI4Finance Open Trading Challenge).", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-13", type: "github", title: "Add pre-trade guards, kill switch, provenance, review checklist, hold-out study", detail: "Commit in finrl-gfc-sxtym (AI4Finance Open Trading Challenge).", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+  // ── SupeRR Selector S2 R1 (Nov 2026) ──────────────────────────────
+  { date: "2026-11-16", type: "bot", title: "SupeRR — registered",
+    detail: "Rajasthan Royals × Unstop. Individual entry: 10 batters + 10 bowlers for the IPL 2027 auction.",
+    result: "Registered" },
+  { date: "2026-11-16", type: "bot", title: "SupeRR — data pack + EDA",
+    detail: "Six EDA passes: 883 matches, 192,709 legal balls, 141 competitions, 1,217 players." },
+  { date: "2026-11-16", type: "bot", title: "SupeRR — Composite Pressure Index v1–v3",
+    detail: "Every ball scored 0–100 on situation, stage and stakes. 50,986 pressure balls — 26.5% of legal deliveries." },
+  { date: "2026-11-16", type: "bot", title: "SupeRR — Ratings + robustness v4–v5",
+    detail: "Shrinkage k=50 from split-half reliability, bootstrap intervals, six-way sensitivity, face-validity check." },
+  { date: "2026-11-16", type: "bot", title: "SupeRR — Battle plan + glossary + draft Top 10s",
+    detail: "39 KB plan written before the build; glossary for non-specialist judges; picks presented for approval." },
+  { date: "2026-11-16", type: "bot", title: "SupeRR — Handoff prompt + OpenCode P0/P1 fixes",
+    detail: "Retired players, nationality counting, duplicate names, first click-through test of every view." },
+  { date: "2026-11-16", type: "bot", title: "SupeRR — Report and deck generated from dashboard data",
+    detail: "Documents built by reading the dashboard\u2019s own data block, so no number is typed twice." },
+  { date: "2026-11-17", type: "bot", title: "SupeRR — Rubric written, three independent AI reviews",
+    detail: "Ten-factor 1–100 rubric. My report scored 38/100 against a rival report\u2019s 81 — the finding that set the next two days." },
+  { date: "2026-11-17", type: "bot", title: "SupeRR — Claude improvement prompt v2",
+    detail: "Sixteen numbered fixes with target scores for the report and dashboard." },
+  { date: "2026-11-18", type: "bot", title: "SupeRR — 28 audit fixes in 7 rounds",
+    detail: "Eligibility, persistence, browser-tested UI, honest sync badge, theme, clean URLs, WCAG AA contrast. Worst pair 2.93:1 \u2192 6.61:1." },
+  { date: "2026-11-18", type: "bot", title: "SupeRR — Cross-device sync bug fixed",
+    detail: "An empty share code returned 404 and one 404 disabled saving for the session. Endpoint now returns 200 with a null body." },
+  { date: "2026-11-18", type: "github", title: "SupeRR — Dashboard deployed to Netlify via GitHub",
+    detail: "Single-file dashboard live, sync endpoint redirect fixed, clean URLs without share fragments.",
+    url: "https://superr-selector-sxtym.netlify.app/" },
+  { date: "2026-11-18", type: "competition", title: "SupeRR — Round 1 submitted — both Top 10s",
+    detail: "Batters and bowlers ranked, hide-retained on, 100-ball floor, 3 overseas per list. Deadline 23:59 IST.",
+    result: "Submitted" },
+  { date: "2026-11-18", type: "bot", title: "SupeRR — Deck, report and cap fix after submission",
+    detail: "Two recommendation pages and slides added, banned player removed, overseas control changed from quota to cap; 46 new checks, 49/49 acceptance." },
+    // ---- Commit history and pending competitions (added 23 Nov 2026) ----
+    { date: "2026-11-13", type: "bot", title: "AI4Finance — Merge branch 'main' (pre-audit merge)", detail: "Commit in finrl-gfc-sxtym (AI4Finance Open Trading Challenge).", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-13", type: "bot", title: "AI4Finance — Add positions audit log and automated heartbeat setup guide", detail: "Commit in finrl-gfc-sxtym (AI4Finance Open Trading Challenge).", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-13", type: "bot", title: "AI4Finance — Merge branch 'main' (heartbeat merge)", detail: "Commit in finrl-gfc-sxtym (AI4Finance Open Trading Challenge).", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-13", type: "bot", title: "AI4Finance — Retry slots for dropped scheduled runs", detail: "Commit in finrl-gfc-sxtym (AI4Finance Open Trading Challenge).", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-14", type: "bot", title: "AI4Finance — Merge branch 'main' (provenance merge)", detail: "Commit in finrl-gfc-sxtym (AI4Finance Open Trading Challenge).", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-14", type: "bot", title: "AI4Finance — Declare provenance freeze baseline and preserve setup history", detail: "Commit in finrl-gfc-sxtym (AI4Finance Open Trading Challenge).", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-18", type: "bot", title: "AI4Finance — Merge branch 'main' (pre-flight merge)", detail: "Commit in finrl-gfc-sxtym (AI4Finance Open Trading Challenge).", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-18", type: "bot", title: "AI4Finance — Fix date-sensitive dashboard test blocking live pre-flight checks", detail: "Commit in finrl-gfc-sxtym (AI4Finance Open Trading Challenge).", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-18", type: "bot", title: "SupeRR — Only write the state hash when there is something to share", detail: "Commit in superr-selector-s2 (SupeRR Selector Season 2).", url: "https://github.com/satyam-kumar-singh-sys/superr-selector-s2" },
+    { date: "2026-11-18", type: "bot", title: "SupeRR — Initial commit: SupeRR Selector pressure dashboard", detail: "Commit in superr-selector-s2 (SupeRR Selector Season 2).", url: "https://github.com/satyam-kumar-singh-sys/superr-selector-s2" },
+    { date: "2026-11-22", type: "bot", title: "Mech Royale — Merge pull request #1 (arena/0e2db623)", detail: "Commit in buildathon-mech-royale (Builders Buildathon 2026, Mech Royale track).", url: "https://github.com/satyam-kumar-singh-sys/buildathon-mech-royale" },
+    { date: "2026-11-22", type: "bot", title: "Mech Royale — Add Mech Royale survival bot baseline", detail: "Commit in buildathon-mech-royale (Builders Buildathon 2026, Mech Royale track).", url: "https://github.com/satyam-kumar-singh-sys/buildathon-mech-royale" },
+    { date: "2026-11-22", type: "bot", title: "Mech Royale — Adding mechfight.tar.gz", detail: "Commit in buildathon-mech-royale (Builders Buildathon 2026, Mech Royale track).", url: "https://github.com/satyam-kumar-singh-sys/buildathon-mech-royale" },
+    { date: "2026-11-22", type: "bot", title: "Mech Royale — Improve zone recovery, evasion, and early looting", detail: "Commit in buildathon-mech-royale (Builders Buildathon 2026, Mech Royale track).", url: "https://github.com/satyam-kumar-singh-sys/buildathon-mech-royale" },
+    { date: "2026-11-22", type: "bot", title: "Mech Royale — Merge pull request #2 (arena/7daa0731)", detail: "Commit in buildathon-mech-royale (Builders Buildathon 2026, Mech Royale track).", url: "https://github.com/satyam-kumar-singh-sys/buildathon-mech-royale" },
+    { date: "2026-11-23", type: "bot", title: "Mech Royale — Document Mech Royale result and bot strategy", detail: "Commit in buildathon-mech-royale (Builders Buildathon 2026, Mech Royale track).", url: "https://github.com/satyam-kumar-singh-sys/buildathon-mech-royale" },
+    { date: "2026-11-23", type: "bot", title: "Mech Royale — Merge pull request #3 (arena/977adf81)", detail: "Commit in buildathon-mech-royale (Builders Buildathon 2026, Mech Royale track).", url: "https://github.com/satyam-kumar-singh-sys/buildathon-mech-royale" },
+    { date: "2026-11-23", type: "bot", title: "Mech Royale — Update competition writeup and untrack kit archive", detail: "Commit in buildathon-mech-royale (Builders Buildathon 2026, Mech Royale track).", url: "https://github.com/satyam-kumar-singh-sys/buildathon-mech-royale" },
+    { date: "2026-11-23", type: "bot", title: "Mech Royale — Merge pull request #4 (arena/82241b74)", detail: "Commit in buildathon-mech-royale (Builders Buildathon 2026, Mech Royale track).", url: "https://github.com/satyam-kumar-singh-sys/buildathon-mech-royale" },
+    { date: "2026-11-22", type: "competition", title: "Mech Royale — Builders Buildathon 2026", detail: "Builders Buildathon 2026, Mech Royale track: bot for a 16-mech battle royale; placement counts, not kills. Registered 21 Nov 2026; submitted before the 9:30 PM IST cutoff on 22 Nov. Solo, AI allowed.", result: "Awaiting final standings", url: "https://www.joinbuilders.org/buildathon" },
+    { date: "2026-12-13", type: "competition", title: "Gradium — Voice Challenge (TensorTonic)", detail: "Registered and building: a voice app on Gradium's text-to-speech API. Entry deadline 13 Dec 2026; submissions due 20 Dec; winners by 5 Jan 2027.", result: "Awaiting result", url: "https://www.tensortonic.com/contests/gradium-voice-challenge" },
+    { date: "2026-12-01", type: "competition", title: "Trade Rush — Techfest × Delta Exchange", detail: "Entered. Virtual crypto futures and options trading. Round 1 runs 1–10 Dec 2026 (top 100 advance); online final on 16 Dec with fresh capital.", result: "Awaiting result", url: "https://techfest.org/competitions/Trade-rush" },
+    // ---- AI4Finance FinRL journey, 18 dated records (source: HEATMAP_ENTRY (1).md; dates inferred) ----
+    { date: "2026-11-13", type: "bot", title: "AI4Finance — Initial bot build and competition requirements", detail: "Strategy, backtests, broker runner, CI, reporting and documentation.", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-13", type: "bot", title: "AI4Finance — Strategy research and diversification review", detail: "Universe/hold-out research; keep shipped universe; avoid discretionary live tuning.", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-13", type: "bot", title: "AI4Finance — Pause-switch and Pages failure investigation", detail: "Verified deployment; repaired pause handling; documented latching behavior.", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-13", type: "bot", title: "AI4Finance — First workflow and trading-readiness review", detail: "Inspected API/logs; no automatic run yet visible. Suggested first dispatch and retry package; overclaimed permanent dropping, later corrected.", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-13", type: "bot", title: "AI4Finance — Automation redesign: retries and external heartbeat", detail: "Discovered retry edits not yet pushed; proposed independent heartbeat and positions logging.", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-13", type: "bot", title: "AI4Finance — Heartbeat 403 troubleshooting and deployment check", detail: "Checked permissions/header checklist; verified retry deployment; shipped only remaining-file ZIP plus CSV. Exact cause of 403 not established.", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-13", type: "bot", title: "AI4Finance — Heartbeat success and positions-audit deployment", detail: "Drafted commit summary; distinguished external cron configuration from repository content.", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-13", type: "bot", title: "AI4Finance — Authorization configuration clarification", detail: "Clarified Authorization Bearer GitHub-token header, not Alpaca keys; no present change necessary.", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-13", type: "bot", title: "AI4Finance — Operator handoff and reminder-policy correction", detail: "Acknowledged user preference; stop repetitive credential reminders.", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-13", type: "bot", title: "AI4Finance — Trade evidence and missing-snapshot investigation", detail: "Automatic schedule runs appeared; holdings/equity not yet present at that inspection; identified missing snapshot evidence.", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-14", type: "bot", title: "AI4Finance — Enable heartbeat jobs and review timezones", detail: "Confirmed UTC/IST mapping and differing weekday selection across midnight.", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-14", type: "bot", title: "AI4Finance — Investigate provenance alerts and confirm first holdings", detail: "Diagnosed all-history monitor conflating setup code changes with frozen-window provenance; confirmed holdings and first equity snapshot.", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-14", type: "bot", title: "AI4Finance — Build freeze-window monitoring correction", detail: "Packaged monitor-only baseline declaration, tests, JSON and documentation; 73 tests pass.", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-14", type: "bot", title: "AI4Finance — Verify provenance deployment and market calendar", detail: "Verified deployed patch and green CI; clarified Saturday has no regular US equity session.", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-17", type: "bot", title: "AI4Finance — Review account P/L and identify scheduling gaps", detail: "Reported $99,420.31, holdings and HOLD decisions; identified weekend heartbeat rows and delayed GitHub triggers.", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-18", type: "bot", title: "AI4Finance — Repair date-sensitive pre-flight test failures", detail: "Inspected both failed pre-flight runs, reproduced expired-date fixture, fixed test clock; 79 pass; packaged ZIP and CSV.", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-18", type: "bot", title: "AI4Finance — Verify pre-flight repair deployment and CI", detail: "Verified test patch deployed, CI/Pages green and trading fingerprint unchanged; no new live run at that inspection.", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    { date: "2026-11-19", type: "bot", title: "AI4Finance — Build journey archive and review defensive rotation", detail: "Verified recovered automatic operation and defensive rotation; created journey, prompt ledger, evidence archive and heatmap-compatible summary.", url: "https://github.com/satyam-kumar-singh-sys/finrl-gfc-sxtym" },
+    // ---- SIG Predictions Cup 2026: clever-harbor bot tasks (source: clever_harbor_contributions.csv) ----
+    { date: "2026-10-02", type: "bot", title: "SIG bot — API client", detail: "Built a standard-library SIG API client with authenticated requests, retries, idempotency, orderbook parsing and rate-limit controls." },
+    { date: "2026-10-02", type: "bot", title: "SIG bot — Configuration template", detail: "Created example configuration for tournament access, dry-run mode, risk limits and strategy settings; kept live credentials in a separate private file." },
+    { date: "2026-10-02", type: "bot", title: "SIG bot — CLI and self-test", detail: "Built a command-line interface for status, market export, scans, arbitrage, manual views and basic offline validation." },
+    { date: "2026-10-02", type: "bot", title: "SIG bot — Market inventory", detail: "Exported exchange IDs, titles and prices to a market catalog and race/view templates for research and execution." },
+    { date: "2026-10-02", type: "bot", title: "SIG bot — Arbitrage scanner", detail: "Implemented race pairing and NO-basket spread detection using order books and ladder-aware pricing." },
+    { date: "2026-10-02", type: "bot", title: "SIG bot — Arbitrage execution", detail: "Added multi-leg order submission and error handling for detected NO-basket opportunities." },
+    { date: "2026-10-02", type: "bot", title: "SIG bot — Market-making prototype", detail: "Created a separate inventory-aware quoting component; it was optional rather than a proven contributor to results." },
+    { date: "2026-10-02", type: "bot", title: "SIG bot — Manual-view sizing", detail: "Implemented an optional probability-view workflow with fractional Kelly position sizing." },
+    { date: "2026-10-02", type: "bot", title: "SIG bot — Probability table", detail: "Created the manually researched model_probs.json table keyed by exchange ID for directional screening." },
+    { date: "2026-10-02", type: "bot", title: "SIG bot — Directional rebalancer", detail: "Implemented executable-price entry/exit comparisons against model probabilities with edge buffers and position limits." },
+    { date: "2026-10-02", type: "bot", title: "SIG bot — Combined runner", detail: "Built a runner to coordinate directional scanning, rotating arbitrage checks and news-shock alerts." },
+    { date: "2026-10-02", type: "bot", title: "SIG bot — Arbitrage worker", detail: "Built a standalone periodic NO-basket scanning worker with budget tracking and state checkpoints." },
+    { date: "2026-10-02", type: "bot", title: "SIG bot — News signal workflow", detail: "Added price-shock detection plus a researched probability-override file with time decay; alerts did not autonomously verify news." },
+    { date: "2026-10-02", type: "bot", title: "SIG bot — Dashboard prototype", detail: "Created a local portfolio and opportunity dashboard with optional bot controls." },
+    { date: "2026-10-02", type: "bot", title: "SIG bot — Senate scenario model", detail: "Built an exploratory Senate-control simulation and consistency check; it was distinct from the live directional probability table." },
+    { date: "2026-10-02", type: "bot", title: "SIG bot — Portfolio simulator", detail: "Added scenario and rank-modelling utilities to evaluate directional exposure against saved leaderboard snapshots." },
+    { date: "2026-10-02", type: "bot", title: "SIG bot — House-district research", detail: "Extended research to House district ratings and mapped district opportunities against competition markets." },
+    { date: "2026-10-02", type: "bot", title: "SIG bot — House benchmark check", detail: "Compared the House-control estimate against polls, forecasts and external prediction-market prices and noted executable spread effects." },
+    { date: "2026-10-02", type: "bot", title: "SIG bot — Michigan governor revision", detail: "Reduced the Michigan governor Democratic probability estimate from 0.94 to 0.90 after reviewing polling." },
+    { date: "2026-10-02", type: "bot", title: "SIG bot — Rotating pair scan", detail: "Replaced full arb sweeps with rotating subsets to reduce API throttling; recorded progress between scans." },
+    { date: "2026-10-02", type: "bot", title: "SIG bot — Process heartbeat", detail: "Added short-slice sleep and logging to improve loop survivability while noting the sandbox could not run continuously between sessions." },
+    { date: "2026-10-03", type: "bot", title: "SIG bot — Michigan Senate correction", detail: "Revised Democratic Michigan Senate probability from 0.76 to 0.66 using a broader then-available poll average." },
+    { date: "2026-10-03", type: "bot", title: "SIG bot — Texas governor correction", detail: "Raised Democratic Texas governor probability from 0.28 to 0.36 after polling review." },
+    { date: "2026-10-03", type: "bot", title: "SIG bot — Georgia governor correction", detail: "Lowered Democratic Georgia governor probability from 0.55 to 0.52 after polling review." },
+    { date: "2026-10-03", type: "bot", title: "SIG bot — Nevada governor correction", detail: "Lowered Democratic Nevada governor probability from 0.55 to 0.53 after reviewing tied polling." },
+    { date: "2026-10-04", type: "bot", title: "SIG bot — Michigan Senate re-correction", detail: "Corrected the Michigan Senate average for fresher polling and revised the Democratic probability from 0.66 to 0.71." },
+    { date: "2026-10-04", type: "bot", title: "SIG bot — Oregon model revision", detail: "Reduced Republican Oregon governor probability from 0.40 to 0.38; this estimate was later found unsupported and disabled." },
+    { date: "2026-10-04", type: "bot", title: "SIG bot — Opportunity check", detail: "Reviewed scanner output and actionable depth and documented that quoted edges were not automatically tradable at size." },
+    { date: "2026-10-05", type: "bot", title: "SIG bot — Rank-scenario reassessment", detail: "Rechecked portfolio scenario projections against the moving leaderboard rather than a fixed rank threshold." },
+    { date: "2026-10-05", type: "bot", title: "SIG bot — Model-market divergence diagnosis", detail: "Compared Oregon estimate with two market venues and identified the model as the outlier; the runtime probability was not fixed that day." },
+    { date: "2026-10-07", type: "bot", title: "SIG bot — Arbitrage scan diagnosis", detail: "Identified a vacuous race-grouping scan and remeasured opportunities in the review instead of reporting no arbitrage." },
+    { date: "2026-10-07", type: "bot", title: "SIG bot — Depth and exit audit", detail: "Switched opportunity discussion from whole-book depth to executable top levels and re-priced large-position exits." },
+    { date: "2026-10-09", type: "bot", title: "SIG bot — Account identity check", detail: "Verified which trading account the available API key authenticated as before issuing further account-specific instructions." },
+    { date: "2026-10-09", type: "bot", title: "SIG bot — NO price convention check", detail: "Verified live NO purchase and sale price semantics against the YES-denominated book with small test orders." },
+    { date: "2026-10-09", type: "bot", title: "SIG bot — Basket accounting correction", detail: "Recomputed complete-basket payoff from entry costs and separated locked basket payoff from whole-account downside." },
+    { date: "2026-10-09", type: "bot", title: "SIG bot — Cash requirement correction", detail: "Corrected the misconception that completing a NO basket releases cash; buying the missing NO leg spends cash." },
+    { date: "2026-10-09", type: "bot", title: "SIG bot — Arbitrage ROC ranking", detail: "Changed opportunity comparison to return on invested capital rather than nominal gain per set." },
+    { date: "2026-10-09", type: "bot", title: "SIG bot — Unpaired exposure review", detail: "Audited incomplete NO positions and their capital use; the resulting trades are excluded from this contribution list." },
+    { date: "2026-10-09", type: "bot", title: "SIG bot — Leverage mechanism test", detail: "Tested whether balanced baskets supplied collateral advances and ruled out a usable leverage mechanism." },
+    { date: "2026-10-09", type: "bot", title: "SIG bot — Performance postmortem", detail: "Attributed interim model and execution weaknesses, including Oregon concentration, stale inputs and inactive monitoring." },
+    { date: "2026-10-10", type: "bot", title: "SIG bot — Forecast confidence correction", detail: "Withdrew an unsupported success probability for a proposed safe-seat NO strategy and distinguished conditional payoff from expected profit." },
+    { date: "2026-10-10", type: "bot", title: "SIG bot — PnL accounting audit", detail: "Reconciled official PnL, unrealised PnL and realised losses to avoid presenting an isolated winning closure as account profit." },
+    { date: "2026-10-11", type: "bot", title: "SIG bot — Oregon input disabled", detail: "Replaced the unsupported Oregon 0.38 with an explicitly non-tradable market-reference placeholder and disabled the entry." },
+    { date: "2026-10-11", type: "bot", title: "SIG bot — Disabled-market enforcement", detail: "Updated rebalancer and dashboard scanners to omit disabled model entries and reject one-click orders for them." },
+    { date: "2026-10-11", type: "bot", title: "SIG bot — Directional opt-in gate", detail: "Made automated directional execution opt-in in the rebalancer and dashboard while leaving scans available." },
+    { date: "2026-10-11", type: "bot", title: "SIG bot — Nebraska exclusion", detail: "Hard-blocked Nebraska Senate in the legacy two-party arbitrage scanner due to the independent-candidate complication and user instruction." },
+    { date: "2026-10-11", type: "bot", title: "SIG bot — Safety regression checks", detail: "Compiled modified modules and checked that Oregon was omitted and Nebraska excluded while a valid control race remained." },
+    { date: "2026-10-31", type: "competition", title: "National Probability Challenge — IIT Bombay", detail: "Online prelims, conducted by IIT Bombay. Qualifiers go to the final round at IIT Bombay during Techfest, 16–18 Dec 2026.", url: "https://techfest.org/competitions/npc" },
+    // ---- Portfolio repo commits (GitHub, 29–30 Nov 2026; repo is private, so no link) ----
+    { date: "2026-11-29", type: "github", title: "Merge branch 'main' of https://github.com/satyam-kumar-singh-sys/portfolio", detail: "Commit in portfolio (private repo)." },
+    { date: "2026-11-29", type: "github", title: "Improve search visibility, add crawler-readable content, restore LinkedIn link and tone down cabinet glow", detail: "Commit in portfolio (private repo)." },
+    { date: "2026-11-29", type: "github", title: "Update Competition entry \"tata-crucible-r1\"", detail: "Commit in portfolio (private repo)." },
+    { date: "2026-11-29", type: "github", title: "Update Competition entry \"tata-crucible-r1\"", detail: "Commit in portfolio (private repo)." },
+    { date: "2026-11-29", type: "github", title: "Show competition notes and results on heatmap; fix admin config", detail: "Commit in portfolio (private repo)." },
+    { date: "2026-11-29", type: "github", title: "Move portfolio content to editable files and add JSON import to admin", detail: "Commit in portfolio (private repo)." },
+    { date: "2026-11-29", type: "github", title: "Update Netlify base URL in config.yml", detail: "Commit in portfolio (private repo)." },
+    { date: "2026-11-29", type: "github", title: "Merge branch 'main' of https://github.com/satyam-kumar-singh-sys/portfolio", detail: "Commit in portfolio (private repo)." },
+    { date: "2026-11-29", type: "github", title: "Add GitHub login helper for Decap admin", detail: "Commit in portfolio (private repo)." },
+    { date: "2026-11-29", type: "github", title: "Update GitHub repository name in config.yml", detail: "Commit in portfolio (private repo)." },
+    { date: "2026-11-29", type: "github", title: "Update GitHub repo and Netlify base URL in config", detail: "Commit in portfolio (private repo)." },
+    { date: "2026-11-29", type: "github", title: "Initial commit: portfolio site, competition heatmap, Decap CMS setup", detail: "Commit in portfolio (private repo)." },
+    { date: "2026-11-30", type: "github", title: "Improve search visibility, crawler-readable content, and interaction polish; restore LinkedIn; update README and screenshots", detail: "Commit in portfolio (private repo)." },
+// ---- Competitions from the comp heatmap, added to match it (ISTC sim #2, ERoH R2, Kaggle S6E11 30 Nov) ----
+    { date: "2026-11-22", type: "competition", title: "Engineers' Ring of Honor — Round 2 (case study)", detail: "Round 2 of 2: the case study, submitted 22 Nov 2026. The final result is declared on 7 Dec 2026.", result: "Awaiting final result", url: "https://www.naukri.com/campus/contests/scholarship-for-engineering-students" },
+    { date: "2026-11-28", type: "competition", title: "ISTC Online Trading Simulation #2", detail: "Three live market-making games back to back (sum of draws, dice walk, battleship), PnL aggregated across all three, about 450 participants. Ran 28 Nov 2026.", result: "Rank 356 / 456 · PnL −296.00", url: "https://istc.co/signin" },
+    { date: "2026-11-30", type: "competition", title: "Kaggle Playground Series S6E11 — Predicting Credit Card Fraud", detail: "Ran 1–30 Nov 2026. Solo, scored on ROC AUC for synthetic credit-card fraud data. Final submission v4_c25: final-board AUC 0.94809, rank 1,105 of 3,769, up 425 from 1,530 on the public board.", result: "Rank 1,105 / 3,769 · AUC 0.94809", url: "https://www.kaggle.com/competitions/playground-series-s6e11" },
+  ];
+
+  /* ===================================================================== */
+
+  // ---------- date helpers ----------
+  const DAY = 86400000;
+  const pad = n => String(n).padStart(2, "0");
+  const key = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+  const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const diffDays = (a, b) => Math.round((startOf(b) - startOf(a)) / DAY);
+  const startOf = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const weekday = d => WEEK_STARTS_MONDAY ? (d.getDay() + 6) % 7 : d.getDay();
+  const weekStart = d => addDays(d, -weekday(d));
+  const WD = WEEK_STARTS_MONDAY ? ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const fmtLong = d => d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const fmtShort = d => `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+  const fmtTip = d => d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+
+  const today = startOf(new Date());
+  const range = (() => {
+    if (RANGE_MODE === "calendar") {
+      return { start: new Date(today.getFullYear(), 0, 1), end: new Date(today.getFullYear(), 11, 31) };
+    }
+    return { start: addDays(today, -364), end: today };
+  })();
+
+  const allItems = activities.slice();
+
+  // ---------- state ----------
+  const state = {
+    scope: "year",
+    layers: { study: true, competition: true, bot: true, github: true },
+    month: new Date((today < range.end ? today : range.end).getFullYear(), (today < range.end ? today : range.end).getMonth(), 1),
+    selected: null,
+    width: 0,
+  };
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const DUR = reduceMotion ? 1 : 420;
+
+  // ---------- aggregation ----------
+  let byDate = new Map();
+  function aggregate() {
+    byDate = new Map();
+    for (const it of allItems) {
+      if (!state.layers[it.type]) continue;
+      const d = parse(it.date);
+      if (d < range.start || d > range.end) continue;
+      let rec = byDate.get(it.date);
+      if (!rec) byDate.set(it.date, rec = { total: 0, study: 0, competition: 0, bot: 0, github: 0, items: [] });
+      rec.total++; rec[it.type]++; rec.items.push(it);
+    }
+  }
+  const level = n => n <= 0 ? 0 : n <= 3 ? 1 : n <= 6 ? 2 : n <= 10 ? 3 : 4;
+
+  // ---------- layout ----------
+  function layoutYear(W) {
+    const g = 4, labelW = 34, topH = 22;
+    const gridStart = weekStart(range.start);
+    const totalDays = diffDays(gridStart, range.end) + 1;
+    const cols = Math.ceil(totalDays / 7);
+    const cs = Math.max(10, Math.min(18, Math.floor((W - labelW - (cols - 1) * g) / cols)));
+    const gridW = labelW + cols * cs + (cols - 1) * g;
+    const ox = Math.max(0, Math.floor((W - gridW) / 2));
+    const cells = [], labels = [];
+    let lastMonth = -1, lastLabelCol = -10;
+    for (let i = 0; i < totalDays; i++) {
+      const d = addDays(gridStart, i);
+      const col = Math.floor(i / 7), row = i % 7;
+      if (row === 0 || i === 0) {
+        const probe = d < range.start ? range.start : d;
+        const m = probe.getMonth();
+        if (m !== lastMonth && col - lastLabelCol >= 3) {
+          labels.push({ id: `m-${probe.getFullYear()}-${m}`, cls: "month-btn", text: MONTHS[m], x: ox + labelW + col * (cs + g), y: 0, month: new Date(probe.getFullYear(), m, 1) });
+          lastMonth = m; lastLabelCol = col;
+        }
+      }
+      if (d < range.start || d > range.end) continue;
+      cells.push({ key: key(d), date: d, x: ox + labelW + col * (cs + g), y: topH + row * (cs + g), s: cs, col, future: d > today });
+    }
+    for (const r of [0, 2, 4]) labels.push({ id: `wd-${r}`, cls: "wd", text: WD[r], x: ox, y: topH + r * (cs + g) + cs / 2 });
+    return { cells, labels, stageW: Math.max(W, gridW), stageH: topH + 7 * cs + 6 * g, mk: 5 };
+  }
+
+  function layoutMonth(W, first) {
+    const g = 6, topH = 26;
+    const y = first.getFullYear(), m = first.getMonth();
+    const daysIn = new Date(y, m + 1, 0).getDate();
+    const startCol = weekday(first);
+    const rows = Math.ceil((startCol + daysIn) / 7);
+    const cs = Math.max(28, Math.min(76, Math.floor((W - 6 * g) / 7)));
+    const gridW = 7 * cs + 6 * g;
+    const ox = Math.max(0, Math.floor((W - gridW) / 2));
+    const cells = [], labels = [];
+    for (let day = 1; day <= daysIn; day++) {
+      const d = new Date(y, m, day);
+      const idx = startCol + day - 1, col = idx % 7, row = Math.floor(idx / 7);
+      cells.push({ key: key(d), date: d, x: ox + col * (cs + g), y: topH + row * (cs + g), s: cs, col, off: d < range.start || d > range.end, future: d > today });
+    }
+    for (let c = 0; c < 7; c++) labels.push({ id: `wh-${c}`, cls: "wh", text: WD[c], x: ox + c * (cs + g) + cs / 2, y: 4 });
+    return { cells, labels, stageW: Math.max(W, gridW), stageH: topH + rows * cs + (rows - 1) * g, mk: Math.max(6, Math.round(cs * .16)) };
+  }
+
+  // ---------- DOM ----------
+  const $ = id => document.getElementById(id);
+  const stage = $("stage"), scroller = $("scroller"), tip = $("tip");
+  const cellEls = new Map();
+  let labelLayer = null;
+
+  function makeCell(k) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "cell pre";
+    b.dataset.date = k;
+    b.setAttribute("role", "gridcell");
+    const d = document.createElement("span");
+    d.className = "d";
+    d.textContent = String(parse(k).getDate());
+    b.appendChild(d);
+    return b;
+  }
+
+  function place(el, c, scale) {
+    el._x = c.x; el._y = c.y; el._s = c.s;
+    el.style.transform = `translate(${c.x}px, ${c.y}px)` + (scale ? ` scale(${scale})` : "");
+    el.style.width = el.style.height = c.s + "px";
+  }
+
+  function paint(el, c) {
+    const rec = byDate.get(c.key);
+    const n = rec ? rec.total : 0;
+    const off = !!c.off;
+    el.className = "cell" + (off ? " off" : " l" + level(n)) + (c.future ? " future" : "") +
+      (rec && rec.competition && !off ? " comp" : "") + (rec && rec.bot && !off ? " bot" : "") + (rec && rec.github && !off ? " gh" : "") + (c.key === key(today) ? " today" : "") +
+      (state.selected === c.key ? " selected" : "");
+    el.disabled = off;
+    el.tabIndex = off ? -1 : 0;
+    el.setAttribute("aria-label", off ? `${fmtTip(c.date)}, outside window` : `${fmtTip(c.date)}: ${n} contribution${n === 1 ? "" : "s"}`);
+  }
+
+  function renderLabels(labels, animate) {
+    const layer = document.createElement("div");
+    layer.className = "lbl-layer in";
+    for (const l of labels) {
+      const el = document.createElement(l.cls === "month-btn" ? "button" : "span");
+      if (l.cls === "month-btn") { el.type = "button"; el.addEventListener("click", () => jumpToMonth(l.month)); el.title = `Open ${MONTHS_LONG[l.month.getMonth()]} ${l.month.getFullYear()}`; }
+      el.className = "lbl " + l.cls;
+      el.textContent = l.text;
+      el.style.left = l.x + "px"; el.style.top = l.y + "px";
+      layer.appendChild(el);
+    }
+    const old = labelLayer;
+    labelLayer = layer;
+    stage.appendChild(layer);
+    if (old) { old.classList.add("out"); setTimeout(() => old.remove(), animate ? 320 : 0); }
+    requestAnimationFrame(() => requestAnimationFrame(() => layer.classList.remove("in")));
+  }
+
+  function render(animate = true) {
+    const W = state.width || scroller.clientWidth - 36;
+    const L = state.scope === "year" ? layoutYear(W) : layoutMonth(W, state.month);
+    stage.dataset.scope = state.scope;
+    stage.style.setProperty("--mk", L.mk + "px");
+    stage.style.width = L.stageW + "px";
+    stage.style.height = L.stageH + "px";
+
+    const seen = new Set();
+    const entering = [];
+    // pass 1: create entering cells at their target spot, invisible
+    for (const c of L.cells) {
+      seen.add(c.key);
+      let el = cellEls.get(c.key);
+      if (!el) {
+        el = makeCell(c.key);
+        cellEls.set(c.key, el);
+        place(el, c, 0.55);
+        stage.appendChild(el);
+        entering.push([el, c]);
+      } else if (el._rm) { clearTimeout(el._rm); el._rm = null; }
+    }
+    if (entering.length) void stage.offsetWidth;   // one reflow for all entering cells
+
+    // pass 2: move/paint everything
+    for (const c of L.cells) {
+      const el = cellEls.get(c.key);
+      const isNew = el.classList.contains("pre");
+      el.classList.remove("pre");
+      paint(el, c);
+      el.style.transitionDelay = (isNew && animate) ? Math.min(220, c.col * 4) + "ms" : "0ms";
+      place(el, c);
+      el.style.opacity = "1";
+    }
+    // leaving cells
+    for (const [k, el] of cellEls) {
+      if (seen.has(k) || el._rm) continue;
+      el.style.transitionDelay = "0ms";
+      el.style.opacity = "0";
+      el.style.transform = `translate(${el._x}px, ${el._y}px) scale(.55)`;
+      el.disabled = true; el.tabIndex = -1;
+      el._rm = setTimeout(() => { el.remove(); cellEls.delete(k); }, animate ? DUR + 60 : 0);
+    }
+    renderLabels(L.labels, animate);
+    hideTip();
+  }
+
+  // ---------- stats ----------
+  function renderStats() {
+    const until = today < range.end ? today : range.end;
+    const windowDays = diffDays(range.start, until) + 1;
+    let total = 0, days = 0, comp = 0, study = 0, bot = 0, gh = 0;
+    for (const rec of byDate.values()) { total += rec.total; days++; comp += rec.competition; study += rec.study; bot += rec.bot; gh += rec.github; }
+    let cur = 0, longest = 0, run = 0;
+    for (let d = new Date(range.start); d <= until; d = addDays(d, 1)) {
+      if (byDate.has(key(d))) { run++; longest = Math.max(longest, run); } else run = 0;
+    }
+    cur = run;
+    if (cur === 0 && byDate.has(key(addDays(today, -1)))) { // nothing yet today — count the streak ending yesterday
+      let r = 0; for (let d = addDays(today, -1); d >= range.start && byDate.has(key(d)); d = addDays(d, -1)) r++;
+      cur = r;
+    }
+    $("sTotal").textContent = total;
+    $("sTotalSub").textContent = `${study} study · ${comp} competition · ${bot} Comp work · ${gh} GitHub`;
+    $("sDays").textContent = days;
+    $("sDaysSub").textContent = `of ${windowDays} · ${Math.round(days / windowDays * 100)}%`;
+    $("sStreak").textContent = cur;
+    $("sLongest").textContent = longest;
+    $("sComp").textContent = comp;
+
+    const counts = { study: 0, competition: 0, bot: 0, github: 0 };
+    for (const it of allItems) { const d = parse(it.date); if (d >= range.start && d <= range.end) counts[it.type]++; }
+    document.querySelectorAll("[data-count]").forEach(el => el.textContent = counts[el.dataset.count]);
+  }
+
+  // ---------- tooltip ----------
+  function showTip(el) {
+    const k = el.dataset.date, rec = byDate.get(k), d = parse(k);
+    if (el.classList.contains("off")) return hideTip();
+    const n = rec ? rec.total : 0;
+    let sub = "";
+    if (rec) {
+      const parts = [];
+      if (rec.study) parts.push(`${rec.study} study`);
+      if (rec.competition) parts.push(`<i>${rec.competition} competition</i>`);
+      if (rec.bot) parts.push(`${rec.bot} Comp work`);
+      if (rec.github) parts.push(`${rec.github} GitHub`);
+      sub = `<span class="sub">${parts.join(" · ")}</span>`;
+    }
+    tip.innerHTML = `<b>${n === 0 ? "No" : n} contribution${n === 1 ? "" : "s"}</b> on ${fmtTip(d)}${sub}`;
+    const half = tip.offsetWidth / 2 || 80;
+    const stageW = stage.offsetWidth;
+    const cx = Math.max(half + 2, Math.min(stageW - half - 2, el._x + el._s / 2));
+    const below = el._y < 48;
+    tip.classList.toggle("below", below);
+    tip.style.left = cx + "px";
+    tip.style.top = (below ? el._y + el._s : el._y) + "px";
+    tip.classList.add("show");
+  }
+  function hideTip() { tip.classList.remove("show"); }
+
+  // ---------- day panel ----------
+  function renderDay() {
+    const panel = $("dayPanel"), list = $("dayList");
+    list.innerHTML = "";
+    $("compNote").hidden = true;
+    if (!state.selected) {
+      panel.dataset.state = "empty";
+      $("dayTitle").hidden = true; $("dayEmpty").hidden = false; $("daySide").hidden = true;
+      $("dayEyebrow").textContent = "Selected day";
+      return;
+    }
+    const d = parse(state.selected), rec = byDate.get(state.selected);
+    const n = rec ? rec.total : 0;
+    panel.dataset.state = "filled";
+    $("dayEyebrow").textContent = diffDays(d, today) === 0 ? "Today" : diffDays(d, today) === 1 ? "Yesterday" : `${diffDays(d, today)} days ago`;
+    $("dayTitle").hidden = false; $("dayTitle").textContent = fmtLong(d);
+    $("dayEmpty").hidden = true; $("daySide").hidden = false;
+    $("compNote").hidden = !(rec && rec.items.some(it => (it.type === "bot" && /^SIG bot/.test(it.title)) || (it.type === "competition" && /SIG Predictions Cup/.test(it.title))));
+    $("dayCount").textContent = n;
+    $("dayCountLabel").textContent = n === 1 ? "contribution" : "contributions";
+    $("dayChips").innerHTML = rec
+      ? (rec.study ? `<span class="chip study">${rec.study} study</span>` : "") + (rec.competition ? `<span class="chip competition">${rec.competition} competition</span>` : "") + (rec.bot ? `<span class="chip bot">${rec.bot} Comp work</span>` : "") + (rec.github ? `<span class="chip github">${rec.github} GitHub</span>` : "")
+      : "";
+    if (!rec) {
+      const li = document.createElement("li");
+      li.className = "none"; li.style.setProperty("--i", 0);
+      li.textContent = "No contributions recorded on this date.";
+      list.appendChild(li);
+      return;
+    }
+    const items = rec.items.slice().sort((a, b) => (a.type === b.type ? 0 : a.type === "competition" ? -1 : 1));
+    items.forEach((it, i) => {
+      const li = document.createElement("li");
+      li.style.setProperty("--i", i);
+      li.innerHTML = `<span class="tag ${it.type}">${it.type === "bot" ? "Comp work" : it.type === "github" ? "GitHub" : it.type}</span>
+        <div><strong></strong><small></small>${it.url ? `<a class="resource" target="_blank" rel="noopener noreferrer"></a>` : ""}</div>
+        ${it.result ? `<span class="result"></span>` : "<span></span>"}`;
+      li.querySelector("strong").textContent = it.title;
+      li.querySelector("small").textContent = (it.detail || "") + (it.inferred ? (it.detail ? " · " : "") + "date inferred" : "");
+      if (it.url) { const a = li.querySelector(".resource"); a.href = it.url; a.textContent = "Open resource ↗"; }
+      if (it.result) li.querySelector(".result").textContent = it.result;
+      list.appendChild(li);
+    });
+  }
+
+  function select(k, { scroll = false } = {}) {
+    const prev = state.selected;
+    state.selected = k;
+    if (prev && cellEls.has(prev)) cellEls.get(prev).classList.remove("selected");
+    if (k && cellEls.has(k)) cellEls.get(k).classList.add("selected");
+    renderDay();
+    if (scroll) {
+      const el = cellEls.get(k);
+      if (el) el.scrollIntoView({ block: "nearest", inline: "center", behavior: reduceMotion ? "auto" : "smooth" });
+    }
+  }
+
+  // ---------- competitions log ----------
+  function renderComps() {
+    const box = $("compTable");
+    const comps = allItems.filter(it => it.type === "competition").map(it => ({ ...it, d: parse(it.date) }))
+      .filter(it => it.d >= range.start && it.d <= range.end).sort((a, b) => b.d - a.d);
+    box.innerHTML = "";
+    if (!comps.length) { box.innerHTML = `<div class="comp-empty">No competitions in this window yet.</div>`; return; }
+    for (const c of comps) {
+      const row = document.createElement("button");
+      row.type = "button"; row.className = "comp-row";
+      row.innerHTML = `<span class="date">${fmtShort(c.d)}</span><div><strong></strong><small></small></div><span class="result"></span><span class="go">View day →</span>`;
+      row.querySelector("strong").textContent = c.title;
+      row.querySelector("small").textContent = c.detail || "";
+      const r = row.querySelector(".result");
+      if (c.result) r.textContent = c.result; else r.remove();
+      row.addEventListener("click", () => {
+        if (!state.layers.competition) setLayer("competition", true);
+        if (state.scope === "month") { state.month = new Date(c.d.getFullYear(), c.d.getMonth(), 1); syncMonthNav(); render(); }
+        select(c.date, { scroll: true });
+        $("dayPanel").scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
+        const el = cellEls.get(c.date); if (el) el.focus({ preventScroll: true });
+      });
+      box.appendChild(row);
+    }
+  }
+
+  // ---------- controls ----------
+  const monthMin = new Date(range.start.getFullYear(), range.start.getMonth(), 1);
+  const monthMax = new Date(range.end.getFullYear(), range.end.getMonth(), 1);
+
+  function syncMonthNav() {
+    $("monthLabel").textContent = `${MONTHS_LONG[state.month.getMonth()]} ${state.month.getFullYear()}`;
+    $("prevMonth").disabled = state.month <= monthMin;
+    $("nextMonth").disabled = state.month >= monthMax;
+    $("monthNav").classList.toggle("ghost", state.scope !== "month");
+  }
+
+  function setScope(scope) {
+    if (scope === state.scope) return;
+    state.scope = scope;
+    $("seg").dataset.scope = scope;
+    $("seg").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.scope === scope)));
+    if (scope === "month" && state.selected) {
+      const d = parse(state.selected);
+      state.month = new Date(d.getFullYear(), d.getMonth(), 1);
+    }
+    syncMonthNav();
+    render(true);
+    if (scope === "year") requestAnimationFrame(() => { scroller.scrollLeft = scroller.scrollWidth; });
+  }
+
+  function jumpToMonth(first) {
+    state.month = first < monthMin ? monthMin : first > monthMax ? monthMax : first;
+    if (state.scope !== "month") setScope("month"); else { syncMonthNav(); render(true); }
+  }
+
+  function shiftMonth(n) {
+    const next = new Date(state.month.getFullYear(), state.month.getMonth() + n, 1);
+    if (next < monthMin || next > monthMax) return;
+    state.month = next;
+    syncMonthNav();
+    render(true);
+  }
+
+  function setLayer(layer, on) {
+    if (!on && Object.values({ ...state.layers, [layer]: false }).every(v => !v)) return; // keep one layer on
+    state.layers[layer] = on;
+    document.querySelector(`.layer-btn[data-layer="${layer}"]`).setAttribute("aria-pressed", String(on));
+    aggregate(); renderStats(); render(false); renderDay();
+  }
+
+  $("seg").addEventListener("click", e => { const b = e.target.closest("button[data-scope]"); if (b) setScope(b.dataset.scope); });
+  $("prevMonth").addEventListener("click", () => shiftMonth(-1));
+  $("nextMonth").addEventListener("click", () => shiftMonth(1));
+  document.querySelectorAll(".layer-btn").forEach(b => b.addEventListener("click", () => setLayer(b.dataset.layer, b.getAttribute("aria-pressed") !== "true")));
+  $("dayClose").addEventListener("click", () => select(null));
+
+  // cells: hover, focus, click, keys (delegated)
+  stage.addEventListener("mouseover", e => { const c = e.target.closest(".cell"); if (c && !c._rm) showTip(c); });
+  stage.addEventListener("mouseleave", hideTip);
+  stage.addEventListener("focusin", e => { const c = e.target.closest(".cell"); if (c) showTip(c); });
+  stage.addEventListener("focusout", e => { if (!stage.contains(e.relatedTarget)) hideTip(); });
+  stage.addEventListener("click", e => {
+    const c = e.target.closest(".cell");
+    if (!c || c.disabled) return;
+    select(c.dataset.date);
+  });
+  stage.addEventListener("keydown", e => {
+    const c = e.target.closest(".cell"); if (!c) return;
+    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+    if (e.key === "Escape") { select(null); return; }
+    if (step === undefined) return;
+    e.preventDefault();
+    // year grid: columns are weeks, so left/right = ±7 days, up/down = ±1 day
+    const delta = state.scope === "year" ? (Math.abs(step) === 7 ? Math.sign(step) : step * 7) : step;
+    const next = cellEls.get(key(addDays(parse(c.dataset.date), delta)));
+    if (next && !next.disabled) { next.focus(); }
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && state.selected && !e.target.closest(".cell")) select(null); });
+
+  // resize: re-layout without animating
+  let resizeTimer = null;
+  const ro = new ResizeObserver(() => {
+    const w = scroller.clientWidth - 36;
+    if (Math.abs(w - state.width) < 2) return;
+    state.width = w;
+    stage.classList.add("resizing");
+    render(false);
+    if (state.scope === "year") scroller.scrollLeft = scroller.scrollWidth;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => stage.classList.remove("resizing"), 80);
+  });
+
+  // ---------- boot ----------
+  function boot() {
+    $("rangeText").textContent = `${fmtShort(range.start)} → ${fmtShort(range.end)}`;
+    $("rangeMode").textContent = RANGE_MODE === "calendar" ? `calendar year ${today.getFullYear()}` : "rolling 12 months";
+    aggregate();
+    renderStats();
+    renderComps();
+    syncMonthNav();
+    state.width = scroller.clientWidth - 36;
+    stage.classList.add("resizing");
+    render(false);
+    requestAnimationFrame(() => { stage.classList.remove("resizing"); ro.observe(scroller); });
+    renderDay();
+    // start scrolled to the latest weeks on narrow screens
+    scroller.scrollLeft = scroller.scrollWidth;
+  }
+  boot();
+  </script>
+</html>

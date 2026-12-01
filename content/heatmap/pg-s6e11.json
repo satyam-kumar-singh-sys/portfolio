@@ -4,13 +4,21 @@
   "org": "Kaggle",
   "cat": "ml",
   "date": "2026-11-30",
-  "kind": "Entry & final submission",
-  "status": "pending",
+  "kind": "Played",
+  "status": "out",
   "solo": "Solo",
   "ai": "AI allowed · offline inference",
   "prizes": "Kaggle swag, top 3",
   "rounds": "Single leaderboard · ROC AUC",
   "url": "https://www.kaggle.com/competitions/playground-series-s6e11",
   "urlLabel": "Competition page ↗",
-  "note": "Credit-card fraud classification on 1,000,000 synthetic rows. Two submissions locked, best nested CV 0.9508, sitting around 670th of ~1,700 — awaiting the final board. Entry and final submission share the same deadline: 30 Nov 2026."
+  "note": "Ran 1–30 Nov 2026. Credit-card fraud classification on 1,000,000 synthetic rows, scored on ROC AUC. The final submission, v4_c25, scored 0.94809 on the final board and placed 1,105th of 3,769, up 425 from 1,530th on the public board.",
+  "played": true,
+  "result": "Rank 1,105 / 3,769 · AUC 0.94809 · final board (up 425 from 1,530 public)",
+  "events": [
+    {
+      "date": "2026-11-30",
+      "label": "Entry and final submission deadline — v4_c25 selected"
+    }
+  ]
 }
