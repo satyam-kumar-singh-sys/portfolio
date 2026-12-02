@@ -426,6 +426,7 @@ collections:
     - out
     - pending
     - registered
+    - not-qualified
   - label: Result
     name: result
     widget: string

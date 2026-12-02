@@ -1,0 +1,22 @@
+{
+  "id": "inquizzitive-r1-due",
+  "name": "InQuizzitive 2027 — Round 1 closes",
+  "kind": "Registered",
+  "status": "registered",
+  "rounds": "Round 1 deadline",
+  "submits": [
+    {
+      "date": "2026-12-13",
+      "label": "Round 1 quiz closes 11:59 PM IST"
+    }
+  ],
+  "group": "rolling",
+  "note": "The Round 1 close: the online quiz window ends 11:59 PM IST on 13 Dec 2026.",
+  "org": "IIM Kozhikode · Backwaters 2027",
+  "cat": "aptitude",
+  "solo": "Solo",
+  "ai": "Not stated on Unstop",
+  "prizes": "₹40,000 cash · ₹20K winner, ₹12K and ₹8K runners-up + certificates",
+  "url": "https://unstop.com/quiz/inquizzitive-indian-institute-of-management-iim-kozhikode-1797017",
+  "urlLabel": "Unstop page ↗"
+}

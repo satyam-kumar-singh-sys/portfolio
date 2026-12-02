@@ -135,7 +135,7 @@ Each competition is one file in `content/heatmap/`, named after its `id` (for ex
 | `name`, `org` | Competition name and organiser. |
 | `cat` | Category: aptitude, bots, coding, manual, ml, probability or quant. |
 | `date` | Registration or entry date, `YYYY-MM-DD`. |
-| `status` | `registered`, `open`, `pending` (awaiting result) or `out` (result out). |
+| `status` | `registered`, `open`, `pending` (awaiting result), `out` (result out) or `not-qualified` (did not qualify; the entry is removed from the page). |
 | `played` | `true` if you took part. |
 | `events`, `results`, `waiting`, `submits` | Lists of `{ "date": "YYYY-MM-DD", "label": "..." }`. |
 | `url`, `urlLabel` | Link shown in the day box. Write the label without the arrow. |

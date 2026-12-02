@@ -30,7 +30,8 @@ DATA = load_entries(ROOT / "content" / "heatmap")
 KEEP = ["id","name","org","cat","date","kind","status","played","hidden","url","urlLabel",
         "events","eventLabels","regs","regLabels","submits","submitLabels","waiting","waitingLabels","results","resultLabels","note","result"]
 # Hidden entries never reach the page: their names, notes and links would otherwise sit in the page source.
-DATA = [c for c in DATA if not c.get("hidden")]
+# Entries marked "not-qualified" (did not qualify for the next round) are dropped too, so they vanish from the page.
+DATA = [c for c in DATA if not c.get("hidden") and c.get("status") != "not-qualified"]
 DATA = [{k: c[k] for k in KEEP if k in c} for c in DATA]
 data_js = json.dumps(DATA, ensure_ascii=False).replace("</", "<\\/")
 

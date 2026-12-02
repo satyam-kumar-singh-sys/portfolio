@@ -70,6 +70,7 @@ Then open <http://localhost:8000/> in your browser.
 - **Heatmap entries:** edit the files in `content/heatmap/`, or use `/admin`. Then rebuild.
 - **Bulk import:** in `/admin`, click **Import JSON**, pick a collection, paste a JSON array, click **Check**, then **Commit to GitHub**. All entries go in one commit.
 - **Hidden entries** are left out of the heatmap page and its source, so their names and notes are never published.
+- **Did not qualify:** set an entry's `status` to `not-qualified`. The build drops it from the heatmap page, so it disappears entirely.
 - **Publishing:** Netlify rebuilds the site on each push to GitHub. The "Last updated" date on the page is the date of the last build.
 
 Local rebuilds write `site/index.html`, `site/llms.txt` and `site/heatmap.html`. Do not edit those files by hand; edit the sources above instead.
