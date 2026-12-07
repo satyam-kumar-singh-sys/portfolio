@@ -69,7 +69,8 @@ Then open <http://localhost:8000/> in your browser.
 - **Portfolio text** (about, skills, projects, competitions, result sets): edit the files in `content/site/`, or use the editor at `/admin` once it is set up. Then rebuild.
 - **Heatmap entries:** edit the files in `content/heatmap/`, or use `/admin`. Then rebuild.
 - **Bulk import:** in `/admin`, click **Import JSON**, pick a collection, paste a JSON array, click **Check**, then **Commit to GitHub**. All entries go in one commit.
-- **Hidden entries** are left out of the heatmap page and its source, so their names and notes are never published.
+- **Hidden entries** are left out of the heatmap page and its source, so their names and notes are never published. Each hidden entry carries a private `redReason`; review them in `/admin` with the **Hidden only** filter button.
+- **Search:** the magnifying glass at the top of `/admin` searches every collection — type a competition name instead of scrolling. Use the **Hidden only** filter to browse hidden entries alone.
 - **Did not qualify:** set an entry's `status` to `not-qualified`. The build drops it from the heatmap page, so it disappears entirely.
 - **Publishing:** Netlify rebuilds the site on each push to GitHub. The "Last updated" date on the page is the date of the last build.
 

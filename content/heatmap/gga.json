@@ -1,0 +1,17 @@
+{
+  "id": "gga",
+  "name": "Generalist Gaming Agent — 32 browser games",
+  "org": "Princeton University / GARC · Kaggle",
+  "cat": "bots",
+  "date": "2027-02-22",
+  "kind": "Kaggle competition",
+  "urlLabel": "Kaggle competition page",
+  "status": "open",
+  "played": false,
+  "solo": "Solo — teams up to 5 optional",
+  "ai": "AI allowed — agents are the task",
+  "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/overview",
+  "hidden": true,
+  "redReason": "Hidden on workload, not on hardware: 32 games × 10 minutes of game time, five submissions a day, and a ~6-hour leaderboard lag per submission. Free, solo-eligible and 18+ worldwide, but it is a three-month agent-engineering project and it competes directly with Angry Birds for the same bot rails.",
+  "estimated": false
+}

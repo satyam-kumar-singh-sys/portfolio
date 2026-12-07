@@ -1,0 +1,17 @@
+{
+  "id": "catalyst",
+  "name": "Catalyst 2027 — Algo Trading Challenge, IIT Madras",
+  "org": "IIT Madras",
+  "cat": "manual",
+  "date": "2026-12-07",
+  "kind": "Unstop competition",
+  "urlLabel": "Unstop page",
+  "status": "open",
+  "played": false,
+  "solo": "Team of 2–3 — no solo entry",
+  "ai": "Not allowed — proctored, tab-switch monitored",
+  "url": "https://unstop.com/competitions/catalyst-2027-the-algo-trading-challenge-iit-madras-1806009",
+  "hidden": true,
+  "redReason": "Teams of 2–3 are mandatory — only the team leader sits Round 1 — and the 75-question quiz is proctored with tab-switch monitoring and AI explicitly banned. Fails the team rule and the AI rule at once. Free on Unstop.",
+  "estimated": false
+}

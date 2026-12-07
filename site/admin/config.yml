@@ -10,6 +10,9 @@ backend:
 media_folder: content/site
 public_folder: ''
 publish_mode: simple
+# JSON entries have no preview template, so the preview pane renders nothing useful and costs render work.
+editor:
+  preview: false
 collections:
 - name: about
   label: About (profile)
@@ -379,6 +382,13 @@ collections:
   sortable_fields:
   - date
   - name
+  view_filters:
+  - label: Hidden only
+    field: hidden
+    pattern: true
+  - label: Visible only
+    field: hidden
+    pattern: false
   fields:
   - label: ID (lowercase, dashes, unique)
     name: id

@@ -1,0 +1,27 @@
+{
+  "id": "predictions-cup",
+  "name": "The Predictions Cup — prediction-market trading",
+  "org": "Predictions Terminal",
+  "cat": "manual",
+  "kind": "Trading window",
+  "status": "open",
+  "played": false,
+  "solo": "Solo — one account per person",
+  "ai": "AI-assisted — bots are the point",
+  "prizes": "US$21,000 USDC · $6,000 of it in the paper division",
+  "rounds": "Six weeks · % return, Sharpe and dollar PnL scored separately",
+  "url": "https://predictionsterminal.net/",
+  "urlLabel": "Details",
+  "events": [
+    {
+      "date": "2026-12-14",
+      "label": "Trading opens in both divisions"
+    },
+    {
+      "date": "2027-01-31",
+      "label": "Trading closes — mode is locked when you sign up"
+    }
+  ],
+  "note": "The closest thing to the Cornell live prediction-market round that is open to you: six weeks of prediction-market trading across Kalshi, Polymarket, Limitless, Predict.fun, Sx Bet and Hyperliquid, scored three ways — highest % return, best Sharpe, highest dollar PnL. Paper mode is free and starts at $5,000 simulated USDC with its own $6,000 pool; real mode trades your own venue account for $15,000. Pick the mode at signup and it cannot be changed. Needs at least five in-window trades and a connected venue account whose oldest trade is over a week old.",
+  "estimated": false
+}

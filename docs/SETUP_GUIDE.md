@@ -139,8 +139,10 @@ Each competition is one file in `content/heatmap/`, named after its `id` (for ex
 | `played` | `true` if you took part. |
 | `events`, `results`, `waiting`, `submits` | Lists of `{ "date": "YYYY-MM-DD", "label": "..." }`. |
 | `url`, `urlLabel` | Link shown in the day box. Write the label without the arrow. |
-| `hidden` | `true` hides the entry from the heatmap. |
+| `hidden` | `true` hides the entry from the heatmap. Hidden entries must have a `redReason` (why they are hidden). |
 | `redReason` | Why it is hidden. Not published. |
+
+**Reviewing hidden entries in the editor:** in `/admin`, open **Competition heatmap** and use the **Hidden only** / **Visible only** buttons above the entry list to filter. The magnifying-glass search at the top of the admin searches every collection, so you can type a name (e.g. `codevita`) instead of scrolling. If scrolling still feels sluggish, use those two controls rather than scrolling the full list — the full list renders every entry, which is the slow part.
 
 **Privacy:** the heatmap page embeds the entries it shows. Hidden entries are filtered out of the page, but their names and links are still in the repository files. Keep the repository private unless you are happy for those to be public.
 
@@ -168,7 +170,7 @@ Keep the commas and quotation marks as they are. A missing comma stops the whole
 **What is done:**
 
 - The editor page: `site/admin/index.html`, which loads Decap from a public CDN.
-- The editor settings: `site/admin/config.yml`, with one collection (**Competition heatmap**), one form field per entry field, and dropdowns for category and status.
+- The editor settings: `site/admin/config.yml`, with one collection (**Competition heatmap**), one form field per entry field, dropdowns for category and status, **Hidden only** / **Visible only** filter buttons for the heatmap list, and the preview pane disabled (JSON entries have no preview template, so it only costs render work).
 - Heatmap entries stored as one file each in `content/heatmap/`.
 - The GitHub login helper, in `netlify/functions/`:
   - `auth.js` sends the editor to GitHub to log in.

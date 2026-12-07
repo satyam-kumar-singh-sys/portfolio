@@ -1,0 +1,16 @@
+{
+  "id": "qcc",
+  "name": "Quantitative Code Conflux — IIT Bombay × Jane Street",
+  "org": "Techfest, IIT Bombay · Jane Street",
+  "cat": "coding",
+  "kind": "IIT Bombay Techfest",
+  "urlLabel": "Techfest page",
+  "status": "out",
+  "played": false,
+  "solo": "Solo or teams of 1–3, same institution",
+  "ai": "Not allowed — individual contest submissions",
+  "url": "https://techfest.org/competitions/qcc",
+  "hidden": true,
+  "redReason": "Round 1 is a HackerEarth contest with no partial scoring, so AI use is out — the same blocker as QuantFest, its sibling competition. Free, solo-eligible (teams of 1–3), and the second edition would be eligible if the AI rule changed. The 2026 edition closed 10 Oct 2026.",
+  "estimated": false
+}
