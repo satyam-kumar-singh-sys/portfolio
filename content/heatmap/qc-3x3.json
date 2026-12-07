@@ -12,5 +12,7 @@
   "rounds": "Upload by Sat 23:59 Amsterdam → Sunday run, every bot plays every other · Season 1 12 Nov – 6 Dec",
   "url": "https://portal.quantcompetitions.com/#/c/smoke-chess",
   "urlLabel": "Open the game ↗",
-  "note": "A free beta you can join mid-season, since each week is its own run and the only deadline is the Saturday upload. Your Python bot plays chess with partial information — it senses only a 3x3 window, so it never sees the opponent's pieces. Small field: run 1 drew 20 players."
+  "note": "A free beta you can join mid-season, since each week is its own run and the only deadline is the Saturday upload. Your Python bot plays chess with partial information — it senses only a 3x3 window, so it never sees the opponent's pieces. Small field: run 1 drew 20 players.",
+  "hidden": true,
+  "redReason": "Competition in its early stages, not yet a big one, and the reward is platform-exclusive currency."
 }
