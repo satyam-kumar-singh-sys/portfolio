@@ -33,10 +33,10 @@ window.PF = {
               "Round 2: offline trading and market-simulation final at IIT Bombay, 26 Sep 2026, with 40 participants."],
       caveat: "" },
     { id: "sig", tag: "SIG26", title: "SIG Predictions Cup 2026", status: "",
-      headline: "SIG PREDICTIONS CUP · RANK 138/1,969 · +41.2% VIRTUAL P&L",
+      headline: "SIG PREDICTIONS CUP · RANK 146/1,969 · +41.1% VIRTUAL P&L",
       kpis: [
-        { big: "138th", of: "of 1,969", label: "Displayed rank" },
-        { big: "+41.2%", of: "", label: "P&L · virtual" }
+        { big: "146th", of: "of 1,969", label: "Final rank" },
+        { big: "+41.1%", of: "", label: "P&L · virtual" }
       ],
       lines: ["Virtual election prediction-market tournament, 1 Oct to 4 Nov 2026. I directed an AI-assisted Python trading system.",
               "P&L is marked profit on the 100,000 virtual starting balance."],
@@ -147,10 +147,10 @@ window.PF = {
       title: "SIG Predictions Cup 2026",
       short: "SIG Predictions Cup",
       kind: "Competition · prediction market",
-      rank: "RANK 138 OF 1,969 (DISPLAYED)",
+      rank: "RANK 146 OF 1,969 (FINAL)",
       summary: "A simulated U.S. midterm election prediction market. I directed an AI-assisted Python trading system that combined researched probability estimates with order-book analysis and cross-market arbitrage screening.",
       points: [
-        "Displayed rank: 138th of 1,969 entrants, with +41.23% P&L on the 100,000 virtual SUSQies starting balance (+41,228.53 SUSQies, as checked 17 November 2026).",
+        "Final displayed rank: 146th of 1,969 entrants, with +41.1k SUSQies P&L on the 100,000 virtual SUSQies starting balance (143 trades; SIG-confirmed final standings).",
         "Compared election-outcome probability estimates with executable prices to identify and size directional opportunities.",
         "Built a separate scanner for arbitrage across related election markets, using complete outcome positions rather than assuming an unmatched trade was risk-free.",
         "The biggest lesson was execution and model risk: an apparent pricing edge is only useful when the order can fill at a viable price and the underlying probability estimate is sound."
@@ -158,7 +158,7 @@ window.PF = {
       stack: ["Python", "Prediction markets", "Probability estimation", "Order-book analysis", "API integration"],
       live: "",
       code: "",
-      caveat: "Simulated competition; SUSQies are virtual and cannot be withdrawn as cash. The displayed rank and P&L are provisional, not SIG-confirmed final standings: three positions were still unsettled at the last check."
+      caveat: "Simulated competition; SUSQies are virtual and cannot be withdrawn as cash. Rank and P&L are the SIG-confirmed displayed final standings."
     },
     {
       id: "eroh", tag: "EROH26", year: "2026", start: "2026-10", date: "Round 1: 25 Oct 2026 · Round 2: 22 Nov 2026",

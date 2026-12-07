@@ -21,7 +21,7 @@ This guide covers:
 | `site/heatmap.html` | The competition heatmap. |
 | `site/admin/` | The editor page for Decap CMS (`/admin`). |
 | `content/heatmap/` | One JSON file per competition entry (79 files). |
-| `src/content.js` | Portfolio text and facts. |
+| `content/site/` | Portfolio text and facts, one JSON file per section. (`src/content.js` is an old copy; the build does not read it.) |
 | `src/portfolio-template.html` | Layout and styling of the portfolio page. |
 | `src/build.py` | Builds `site/index.html`. |
 | `src/build_heatmap.py` | Builds `site/heatmap.html` from `content/heatmap/`. |
@@ -148,7 +148,7 @@ Each competition is one file in `content/heatmap/`, named after its `id` (for ex
 
 ## 7. Edit portfolio text
 
-Portfolio text is in `src/content.js`. Open it in a plain-text editor such as VS Code, Notepad or TextEdit (plain-text mode).
+Portfolio text is in `content/site/`, one JSON file per section (e.g. `competitions/sig.json`, `achievement-sets/sig.json`, `profile.json`). Edit with the editor at `/admin`, or open the files directly.
 
 | Field | What it controls |
 | --- | --- |
@@ -196,7 +196,7 @@ Keep the commas and quotation marks as they are. A missing comma stops the whole
 
 If login fails, check the Netlify function log (**Logs → Functions**) and the callback URL on GitHub. The log shows which step failed, never the token.
 
-**Not yet in the editor:** portfolio text in `src/content.js`. Moving that into one file per entry (projects, competitions, achievements, skills) is the next step, once the heatmap editor works.
+**Portfolio text now round-trips:** the projects, competitions, achievements, skills and other sections live in `content/site/` and can be edited in `/admin`.
 
 ## 9. Known issues
 
