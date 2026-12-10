@@ -12,6 +12,7 @@ Site: https://portfolio-sxtym.netlify.app/
 
 ## Competitions
 
+- Trade Rush — IITB TechFest 2026 × Delta Exchange (Round 1: 1–10 Dec 2026 · Round 2: 16 Dec 2026) — R1 22ND OF 148
 - Kaggle Playground Series S6E11 — Predicting Credit Card Fraud (1–30 Nov 2026) — RANK 1,105 OF 3,769 · AUC 0.94809
 - ISTC Trading Simulation 02 (28 Nov 2026) — RANK 356 OF 456
 - SIG Predictions Cup 2026 (Oct–Nov 2026) — RANK 146 OF 1,969 (FINAL)

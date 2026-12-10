@@ -1,0 +1,29 @@
+{
+  "order": 6,
+  "id": "trade-rush",
+  "tag": "TR26",
+  "year": "2026",
+  "start": "2026-12",
+  "date": "Round 1: 1–10 Dec 2026 · Round 2: 16 Dec 2026",
+  "title": "Trade Rush — IITB TechFest 2026 × Delta Exchange",
+  "short": "Trade Rush",
+  "kind": "National online trading competition",
+  "rank": "R1 22ND OF 148",
+  "summary": "Techfest, IIT Bombay's national online paper-trading competition in partnership with Delta Exchange. College students aged 18+ with a valid college ID trade crypto futures and options with equal virtual capital; individual entries only. A minimum total volume of ₹10 lakh per round is needed to be ranked, and among ranked traders the highest P&L wins. In Round 1 I traded crypto futures only: ₹19.06 lakh total traded volume, +13.37% P&L, finishing 22nd of 148 participants and qualifying for Round 2.",
+  "points": [
+    "Round 1 — 1 to 10 December 2026 (till 11:59 PM): paper-traded crypto futures on Delta Exchange's demo platform; options volume ₹0. ₹19.06 lakh total volume, +13.37% P&L; leaderboard rank 22 of 148 participants.",
+    "Round 2 — 16 December 2026 (online): the top 100 Round 1 traders restart with fresh virtual capital, so everyone has an equal chance. The same ₹10 lakh minimum volume applies; the highest P&L among qualified traders decides. Round 2 scores decide the top 5 winners.",
+    "Round 1 qualification minimum: ₹10 lakh ($10k) total volume; among qualified traders the highest P&L wins. Results are based on Delta Exchange's leaderboard.",
+    "Format and key dates: registration closed 29 Nov 2026; Round 1 ran 1–10 Dec 2026; Round 1 results announced 12 Dec 2026; the online final is on 16 Dec 2026; winners announced 18 Dec 2026. One account per person, no teaming, no wash trades. No real money at risk in the trading itself — virtual capital throughout; the prize money is real cash (see below).",
+    "Prize pool: ₹50,000 of real cash across the top 5 winners, disbursed via NEFT (prize-money form on the Techfest site by 31 Dec 2026). All Round 2 qualifiers receive an e-certificate."
+  ],
+  "stack": [
+    "Crypto futures (perpetuals)",
+    "Delta Exchange paper trading",
+    "Position sizing and risk management",
+    "Live market reading"
+  ],
+  "live": "",
+  "code": "",
+  "caveat": "The ₹50,000 prize is actual cash paid via NEFT, unlike SIG’s virtual SUSQies. Round 2 is yet to be played as of this entry — rank, P&L and volume above are Round 1 figures from the Delta Exchange leaderboard (user account); Round 2 standing will be added once the finale (16 Dec 2026) is out."
+}

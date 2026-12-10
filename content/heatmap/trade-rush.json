@@ -1,26 +1,26 @@
 {
   "id": "trade-rush",
-  "name": "Trade Rush — Techfest × Delta Exchange",
-  "org": "Techfest, IIT Bombay · Delta Exchange",
-  "cat": "manual",
-  "date": null,
-  "kind": "Registration deadline not shown",
+  "name": "Trade Rush — IITB TechFest 2026 × Delta Exchange — Round 2",
+  "org": "Techfest, IIT Bombay × Delta Exchange",
+  "cat": "quant",
+  "kind": "Trading window",
   "status": "pending",
-  "solo": "Solo — individual only",
-  "ai": "Presumably allowed — it is your own trading, verify",
-  "prizes": "₹50,000 pool",
-  "rounds": "Round 1 online (1–10 Dec) → finals online (16 Dec, fresh capital)",
-  "url": "https://techfest.org/competitions/Trade-rush",
-  "urlLabel": "Competition page ↗",
+  "played": true,
+  "solo": "Solo",
+  "ai": "Not stated in the rules — discretionary paper trading",
+  "prizes": "₹50,000 real cash (top 5) · NEFT payout · e-certificate for all Round 2 qualifiers",
+  "rounds": "Round 2 of 2 — 16 Dec 2026 (online)",
+  "url": "https://demo.delta.exchange/app/trade-rush",
+  "urlLabel": "Leaderboard ↗",
   "events": [
     {
-      "date": "2026-12-01",
-      "label": "Round 1 opens — virtual crypto futures and options"
+      "date": "2026-12-16",
+      "label": "Trade Rush Round 2 — Final, online (fresh virtual capital)"
     },
     {
-      "date": "2026-12-10",
-      "label": "Round 1 closes — top 100 traders advance"
+      "date": "2026-12-18",
+      "label": "Trade Rush winners announced"
     }
   ],
-  "note": "Trade crypto futures and options with virtual money — qualify by trading ₹10 lakh of volume, then the highest P&L wins. Top 100 reach an online final on 16 Dec with fresh capital. Students 18+ with a college ID, individual only."
+  "note": "Round 2 of 2: 16 Dec 2026, online — all 100 qualifiers restart with fresh virtual capital; ₹10L minimum volume; highest P&L wins; top 5 split ₹50,000 real cash (NEFT). Round 1 (1–10 Dec 2026): 22nd of 148 — qualified. Winners announced 18 Dec 2026."
 }

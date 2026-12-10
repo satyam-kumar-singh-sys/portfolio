@@ -1,0 +1,31 @@
+{
+  "order": 6,
+  "id": "trade-rush",
+  "tag": "TR26",
+  "title": "Trade Rush — IITB TechFest × Delta Exchange",
+  "status": "",
+  "headline": "TRADE RUSH · R1 22ND OF 148 · +13.37% P&L",
+  "kpis": [
+    {
+      "big": "22nd",
+      "of": "of 148",
+      "label": "Round 1 rank"
+    },
+    {
+      "big": "₹19.06L",
+      "of": "crypto futures",
+      "label": "Total volume"
+    },
+    {
+      "big": "+13.37%",
+      "of": "",
+      "label": "P&L"
+    }
+  ],
+  "lines": [
+    "Round 1 — 1 to 10 Dec 2026: paper-traded crypto futures on Delta Exchange; options volume ₹0. ₹19.06L total traded, +13.37% P&L.",
+    "22nd of 148 — inside the top 100, so I advance to Round 2.",
+    "Round 2 — 16 Dec 2026 (online): fresh virtual capital, ₹10L minimum volume, highest P&L wins; top 5 split ₹50,000 of real cash (NEFT). Winners announced 18 Dec 2026."
+  ],
+  "caveat": "Round 2 pending — the Round 2 standing will be added after the finale. Ranks and volumes are from the Delta Exchange leaderboard as provided."
+}

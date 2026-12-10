@@ -151,6 +151,7 @@ function deadlineSt(c){
   if (s==='out') return ['out','Participated · result out'];
   if (s==='pending') return ['pending','Participated · awaiting result'];
   if (s==='registered') return ['registered','Registered'];
+  if (s==='missed') return ['missed','Backed out'];
   if (hasLife(c) || !c.date) return ['upcoming','Not registered'];
   const d = parse(c.date);
   if (d < TODAY) return ['missed','Missed · not registered'];
@@ -159,6 +160,7 @@ function deadlineSt(c){
 }
 function itemSt(it){
   const c = it.c, s = c.status, lab = it.label;
+  if (s === 'missed') return ['missed', lab || 'Backed out'];
   switch (it.kind){
     case 'deadline': return deadlineSt(c);
     case 'event':
