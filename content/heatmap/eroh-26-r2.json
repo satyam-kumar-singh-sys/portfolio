@@ -6,12 +6,13 @@
   "date": "2026-11-22",
   "kind": "Played",
   "played": true,
-  "status": "pending",
+  "status": "out",
   "solo": "Solo",
   "ai": "Not allowed",
   "prizes": "Semester-fee-equivalent awards",
   "rounds": "Round 2 of 2 — case study",
   "url": "https://www.naukri.com/campus/contests/scholarship-for-engineering-students",
   "urlLabel": "Competition page ↗",
-  "note": "Round 2 of 2: the case study, submitted on 22 Nov 2026. The final result is declared on 7 Dec 2026 — told at the end, so no result square."
+  "note": "Round 2 of 2: the case study, submitted on 22 Nov 2026. Final leaderboard (Naukri Campus): 1,369th nationally. Round 1 was 769th nationally and 17th on the college leaderboard.",
+  "result": "Rank 1,369 nationally (final)"
 }

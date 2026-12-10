@@ -1,0 +1,18 @@
+{
+  "id": "brain-spc",
+  "name": "WorldQuant BRAIN — Systematic Predictions Challenge",
+  "org": "WorldQuant BRAIN",
+  "cat": "quant",
+  "kind": "Trading window",
+  "status": "open",
+  "played": false,
+  "solo": "Solo",
+  "ai": "AI required — predicts live US market returns using LLMs and multi-factor strategies",
+  "prizes": "Stipend for a Global Top 50 finish (amount not published)",
+  "rounds": "Live-market prediction window (2026 edition: Nov 2026, 2,500+ entrants)",
+  "url": "https://platform.worldquantbrain.com/",
+  "urlLabel": "BRAIN platform",
+  "group": "tba",
+  "note": "2026 edition ran November 2026 (SPC2026). Distinct from IQC: predicts live US market returns directly with LLMs and multi-factor strategies, not BRAIN Fast Expression alphas. Qualifies the criteria (online, solo, AI-driven, no travel, India-eligible). Next edition date is NOT officially announced — treat 2026 November timing as last edition only, and add dates when WorldQuant publishes them.",
+  "estimated": false
+}

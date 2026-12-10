@@ -1,0 +1,30 @@
+{
+  "order": 5,
+  "id": "eroh",
+  "tag": "EROH26",
+  "title": "Engineers’ Ring of Honour — Naukri Campus × GfG",
+  "status": "",
+  "headline": "EROH 2026 · 17TH AT COLLEGE · 769TH NATIONAL · 1,369TH R2",
+  "kpis": [
+    {
+      "big": "17th",
+      "of": "at college",
+      "label": "Round 1"
+    },
+    {
+      "big": "769th",
+      "of": "nationwide",
+      "label": "Round 1"
+    },
+    {
+      "big": "1,369th",
+      "of": "nationwide",
+      "label": "Round 2 final"
+    }
+  ],
+  "lines": [
+    "Round 1 — 25 Oct 2026: 60 MCQs in 60 minutes (+3/−1/0). 17th on the college leaderboard, 769th nationally.",
+    "Round 2 — 22 Nov 2026: case study on problem solving and creative thinking. 1,369th nationally."
+  ],
+  "caveat": "Leaderboard ranks as published by Naukri Campus; the total field size is not shown."
+}

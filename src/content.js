@@ -50,6 +50,16 @@ window.PF = {
       lines: ["Synthetic credit-card fraud detection, scored on ROC-AUC. CPU-only pipeline built from scratch.",
               "Final submission chosen by nested cross-validation, not the public leaderboard."],
       caveat: "No prize money." },
+    { id: "eroh", tag: "EROH26", title: "Engineers’ Ring of Honour — Naukri Campus × GfG", status: "",
+      headline: "EROH 2026 · 17TH AT COLLEGE · 769TH NATIONAL · 1,369TH R2",
+      kpis: [
+        { big: "17th", of: "at college", label: "Round 1" },
+        { big: "769th", of: "nationwide", label: "Round 1" },
+        { big: "1,369th", of: "nationwide", label: "Round 2 final" }
+      ],
+      lines: ["Round 1 — 25 Oct 2026: 60 MCQs in 60 minutes (+3/−1/0). 17th on the college leaderboard, 769th nationally.",
+              "Round 2 — 22 Nov 2026: case study on problem solving and creative thinking. 1,369th nationally."],
+      caveat: "Leaderboard ranks as published by Naukri Campus; the total field size is not shown." },
     { id: "istc", tag: "ISTC26", title: "ISTC Trading Sim 02", status: "",
       headline: "ISTC TRADING SIM 02 · RANK 356/456 · GAME 1 +63 · GAME 3 +59 · MOCK",
       kpis: [
@@ -165,18 +175,18 @@ window.PF = {
       title: "Engineers’ Ring of Honour (EROH) 2026",
       short: "EROH 2026",
       kind: "National scholarship competition",
-      rank: "RANK PENDING · ROUND 2 QUALIFIED",
-      summary: "Naukri Campus’ Engineers’ Ring of Honour is a national scholarship competition for engineering students from eligible IITs, NITs, IIITs and BITS. I cleared Round 1 on 25 October 2026 and will compete in Round 2 on 22 November 2026.",
+      rank: "R2 NATIONAL 1,369TH · R1 769TH · 17TH AT COLLEGE",
+      summary: "Naukri Campus’ Engineers’ Ring of Honour is a national scholarship competition for engineering students from eligible IITs, NITs, IIITs and BITS. I took part in both rounds; the final leaderboard has me at 769th nationally (17th on the college leaderboard) in Round 1 and 1,369th nationally in Round 2.",
       points: [
-        "Round 1 — 25 October 2026: cleared the analytical assessment and progressed to Round 2. The round consisted of 60 MCQs in 60 minutes across Verbal Ability, Reading Comprehension, Quantitative Aptitude, Data Interpretation and Logical Reasoning.",
+        "Round 1 — 25 October 2026: 60 MCQs in 60 minutes across Verbal Ability, Reading Comprehension, Quantitative Aptitude, Data Interpretation and Logical Reasoning. Final leaderboard: 769th nationally, 17th on the college leaderboard.",
         "Round 1 scoring: +3 for a correct response, −1 for an incorrect response and 0 for an unanswered question.",
-        "Round 2 — 22 November 2026: a subjective case-study round, evaluated on problem solving and creative thinking.",
-        "Current status: qualified for Round 2 and preparing for the case study. The final result is pending."
+        "Round 2 — 22 November 2026: a subjective case-study round, evaluated on problem solving and creative thinking. Final leaderboard: 1,369th nationally.",
+        "Overall: the competition closes here for me — Round 2 was the final round and the leaderboard is out."
       ],
       stack: ["Quantitative aptitude", "Data interpretation", "Logical reasoning", "Structured problem solving", "Case analysis"],
       live: "",
       code: "",
-      caveat: "Round 2 has not yet taken place; this entry records progression through Round 1, not a final competition result."
+      caveat: "Leaderboard ranks as published on the Naukri Campus competition page; the total field size is not shown."
     },
     {
       id: "kgl",
@@ -245,8 +255,6 @@ window.PF = {
 
   // Confirmed by the owner but details not yet supplied. NOT rendered until added to `competitions`.
   pendingCompetitions: [
-    "National Probability Challenge (IIT Bombay)",
-    "Naukri Campus EROH"
   ],
 
   skills: ["Python", "Streamlit", "JavaScript", "HTML / CSS", "yfinance · pandas · NumPy", "Market-making", "Probability & valuation", "Netlify · GitHub", "Git"]
