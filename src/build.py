@@ -144,9 +144,13 @@ def about_html(pf):
 def achievements_html(pf):
     parts = ['<section id="achievements"><h2>Achievements</h2>']
     for s in pf["achievementSets"]:
-        kpis = "".join(
-            f'<div class="box"><div class="big{" long" if len(k["big"]) >= 6 else ""}">{e(k["big"])} <span style="font-size:18px">{e(k.get("of", ""))}</span></div>'
-            f'<div class="hi">{e(k.get("label", ""))}</div></div>' for k in s["kpis"])
+        kpi_boxes = []
+        for k in s["kpis"]:
+            of = f' <span style="font-size:18px">{e(k["of"])}</span>' if k.get("of") else ""
+            cls = "big long" if len(k["big"]) >= 6 else "big"
+            kpi_boxes.append(f'<div class="box"><div class="{cls}">{e(k["big"])}{of}</div>'
+                             f'<div class="hi">{e(k.get("label", ""))}</div></div>')
+        kpis = "".join(kpi_boxes)
         lines = "".join(f"<li>{e(x)}</li>" for x in s["lines"])
         caveat = f'<p class="caveat">{e(s["caveat"])}</p>' if s.get("caveat") else ""
         parts.append(
