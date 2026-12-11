@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
+  <!-- Decap: load config.yml from an absolute path so /admin (no trailing slash) works too -->
+  <link rel="cms-config-url" type="text/yaml" href="/admin/config.yml">
   <title>Content admin</title>
   <style>
     #json-import-open{position:fixed;right:12px;bottom:12px;z-index:9999;padding:8px 12px;background:#1f2a44;color:#fff;border:0;border-radius:6px;font:14px system-ui,sans-serif;cursor:pointer}

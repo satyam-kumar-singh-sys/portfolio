@@ -68,7 +68,8 @@ ul.pts li{margin:.35em 0}
 .btn.sm{padding:10px 14px;background:var(--cy)}
 .pos{color:var(--mute);font-size:13px}
 #stage{touch-action:pan-y}
-.big{font:700 clamp(40px,7vw,64px) var(--px);color:var(--cy);margin:0}
+.big{font:700 clamp(40px,7vw,64px) var(--px);color:var(--cy);margin:0;white-space:nowrap}
+.big.long{font-size:clamp(15px,2.4vw,26px)}
 .ach{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .ach .box{margin:0}
 .ach small{color:var(--mute);display:block;margin-top:8px;line-height:1.45}
@@ -217,6 +218,18 @@ nav.menu button:active{transform:translateX(3px)}
     if (b) { b.disabled = on; b.textContent = on ? 'SPINNING…' : 'SPIN THE REELS'; }
   }
 
+  // Shrink the big card numbers only as much as needed to fit their box.
+  function fitBig() {
+    var scope = $('achbody'); if (!scope) return;
+    scope.querySelectorAll('.big').forEach(function (el) {
+      el.style.fontSize = '';
+      var size = parseFloat(getComputedStyle(el).fontSize) || 64;
+      while (size > 10 && el.scrollWidth > el.clientWidth) {
+        size -= 2; el.style.fontSize = size + 'px';
+      }
+    });
+  }
+
   function goTo(i, anim) {
     if (busy) return;
     aIdx = (i + AS.length) % AS.length;
@@ -224,9 +237,10 @@ nav.menu button:active{transform:translateX(3px)}
     $('cart').innerHTML = '<span class="tag">' + esc(s.tag) + '</span><span class="hi">' + esc(s.title) + '</span><span class="st">' + esc(s.status) + '</span>';
     $('pos').textContent = (aIdx + 1) + ' / ' + AS.length + ' · ' + s.title;
     $('achbody').innerHTML = '<div class="ach">' + s.kpis.map(function (k) {
-      return '<div class="box"><div class="big">' + esc(k.big) + ' <span style="font-size:18px">' + esc(k.of) + '</span></div><div class="hi">' + esc(k.label) + '</div></div>';
+      return '<div class="box"><div class="big' + (k.big.length >= 6 ? ' long' : '') + '">' + esc(k.big) + ' <span style="font-size:18px">' + esc(k.of) + '</span></div><div class="hi">' + esc(k.label) + '</div></div>';
     }).join('') + '</div><div class="box"><ul class="pts">' + s.lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul></div>' +
       (s.caveat ? '<p class="caveat">' + esc(s.caveat) + '</p>' : '');
+    fitBig();
     var R = $('reels'); R.style.gridTemplateColumns = 'repeat(' + s.kpis.length + ',1fr)';
     R.innerHTML = s.kpis.map(function (k, j) { return '<div class="reel' + (k.big.length > 5 ? ' long' : '') + '" id="r' + j + '">' + esc(k.big) + '</div>'; }).join('');
     if (!anim || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -243,6 +257,7 @@ nav.menu button:active{transform:translateX(3px)}
 
   function initAch() {
     goTo(aIdx, false);
+    window.addEventListener('resize', fitBig);
     $('spin').addEventListener('click', function () { goTo(aIdx, true); });
     $('next').addEventListener('click', function () { goTo(aIdx + 1, true); });
     $('prev').addEventListener('click', function () { goTo(aIdx - 1, true); });
