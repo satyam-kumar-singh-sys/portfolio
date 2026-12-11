@@ -329,7 +329,7 @@ window.PF = {
       "title": "SIG Predictions Cup 2026",
       "short": "SIG Predictions Cup",
       "kind": "Competition · prediction market",
-      "rank": "RANK 146 OF 1,969 (FINAL)",
+      "rank": "RANK 146 OF 1,969 ",
       "summary": "A simulated U.S. midterm election prediction market. I directed an AI-assisted Python trading system that combined researched probability estimates with order-book analysis and cross-market arbitrage screening.",
       "points": [
         "Final displayed rank: 146th of 1,969 entrants, with +41.1k SUSQies P&L on the 100,000 virtual SUSQies starting balance (143 trades; SIG-confirmed final standings, as shown on the SIG leaderboard).",
@@ -634,7 +634,7 @@ window.PF = {
       "title": "SIG Predictions Cup 2026",
       "short": "SIG Predictions Cup",
       "kind": "Competition · prediction market",
-      "rank": "RANK 146 OF 1,969 (FINAL)",
+      "rank": "RANK 146 OF 1,969 ",
       "summary": "A simulated U.S. midterm election prediction market. I directed an AI-assisted Python trading system that combined researched probability estimates with order-book analysis and cross-market arbitrage screening.",
       "points": [
         "Final displayed rank: 146th of 1,969 entrants, with +41.1k SUSQies P&L on the 100,000 virtual SUSQies starting balance (143 trades; SIG-confirmed final standings, as shown on the SIG leaderboard).",

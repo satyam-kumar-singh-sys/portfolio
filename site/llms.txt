@@ -15,7 +15,7 @@ Site: https://portfolio-sxtym.vercel.app/
 - Trade Rush — IITB TechFest 2026 × Delta Exchange (Round 1: 1–10 Dec 2026 · Round 2: 16 Dec 2026) — R1 22ND OF 148
 - Kaggle Playground Series S6E11 — Predicting Credit Card Fraud (1–30 Nov 2026) — RANK 1,105 OF 3,769 · AUC 0.94809
 - ISTC Trading Simulation 02 (28 Nov 2026) — RANK 356 OF 456
-- SIG Predictions Cup 2026 (Oct–Nov 2026) — RANK 146 OF 1,969 (FINAL)
+- SIG Predictions Cup 2026 (Oct–Nov 2026) — RANK 146 OF 1,969 
 - Engineers’ Ring of Honour (EROH) 2026 (Round 1: 25 Oct 2026 · Round 2: 22 Nov 2026) — R2 NATIONAL 1,369TH · R1 769TH · 17TH AT COLLEGE
 - QuantStorm 2026 (Round 1: Aug 2026 · Round 2: Sep 2026) — RANK 44 OF 2,118 · ROUND 2: 3RD OF 40
 
