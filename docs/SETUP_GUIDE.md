@@ -5,7 +5,7 @@ This guide covers:
 1. What is in the package, and what you need installed
 2. Previewing and rebuilding on your computer
 3. Putting the project on GitHub
-4. Publishing on Netlify
+4. Publishing on Vercel
 5. Editing heatmap entries
 6. Editing portfolio text
 7. The Decap CMS editor (`/admin`): what is done and what you need to finish
@@ -20,12 +20,12 @@ This guide covers:
 | `site/index.html` | The portfolio website. |
 | `site/heatmap.html` | The competition heatmap. |
 | `site/admin/` | The editor page for Decap CMS (`/admin`). |
-| `content/heatmap/` | One JSON file per competition entry (79 files). |
+| `content/heatmap/` | One JSON file per competition entry. |
 | `content/site/` | Portfolio text and facts, one JSON file per section. (`src/content.js` is an old copy; the build does not read it.) |
 | `src/portfolio-template.html` | Layout and styling of the portfolio page. |
 | `src/build.py` | Builds `site/index.html`. |
 | `src/build_heatmap.py` | Builds `site/heatmap.html` from `content/heatmap/`. |
-| `netlify.toml` | Netlify build settings. |
+| `vercel.json` | Vercel build settings. |
 | `qa/check.py` | Optional browser check. |
 | `LICENSE` | MIT licence. |
 
@@ -38,7 +38,7 @@ This guide covers:
 | Python 3.10+ | Builds the pages | `python3 --version` |
 | Git | Sends the project to GitHub | `git --version` |
 | GitHub account | Hosts the code and the editor login | github.com |
-| Netlify account (free) | Publishes the site | netlify.com |
+| Vercel account (free) | Publishes the site | vercel.com |
 
 **Windows:** install Python from python.org and tick "Add Python to PATH". Use `python` instead of `python3`.
 **macOS:** `python3` is usually installed already.
@@ -100,22 +100,22 @@ git push -u origin main
 
 Replace `YOUR-USERNAME` with your GitHub username. Git will ask you to sign in.
 
-**4.3.** Refresh the repository page. You should see `site/`, `src/`, `content/`, `docs/`, `netlify.toml`, `README.md` and `LICENSE`.
+**4.3.** Refresh the repository page. You should see `site/`, `src/`, `content/`, `docs/`, `vercel.json`, `README.md` and `LICENSE`.
 
-## 5. Publish on Netlify
+## 5. Publish on Vercel
 
-Netlify's screens change from time to time, so match the labels on your screen to these steps.
+Vercel's screens change from time to time, so match the labels on your screen to these steps.
 
-1. Log in to Netlify and choose **Add new site → Import an existing project**.
-2. Connect GitHub and pick the `portfolio-site` repository.
-3. Leave the build settings as they are. Netlify reads them from `netlify.toml`: the build command runs both build scripts, and the publish folder is `site`.
+1. Log in to Vercel and choose **Add New… → Project**.
+2. Connect GitHub and import the `portfolio` repository.
+3. Vercel reads the build settings from `vercel.json` in the repo: the build command runs both build scripts, and the output folder is `site`. No framework preset is needed.
 4. Click **Deploy**.
 
-Netlify gives you an address, such as `https://something.netlify.app`. The portfolio is at `/`, and the heatmap is at `/heatmap.html`.
+Vercel gives you an address such as `https://portfolio-sxtym.vercel.app`. The portfolio is at `/`, and the heatmap is at `/heatmap.html`.
 
 **Every push to GitHub redeploys the site.**
 
-**Check that the build works:** open the deploy log. You should see `built site/index.html` and `wrote site/heatmap.html`. If the log says `python3: command not found`, tell me and I will change the build.
+**Check that the build works:** open the deployment log. You should see `built site/index.html` and `wrote site/heatmap.html`. Vercel's build image ships `python3`; if it is missing, tell me and I will change the build.
 
 ## 6. Edit heatmap entries
 
@@ -165,43 +165,43 @@ Keep the commas and quotation marks as they are. A missing comma stops the whole
 
 ## 8. The Decap CMS editor (`/admin`)
 
-**What it is:** Decap CMS is a free editor for websites stored in Git. You open `/admin`, log in with GitHub, fill in a form, and press **Publish**. Decap saves the change as a commit, and Netlify rebuilds the site.
+**What it is:** Decap CMS is a free editor for websites stored in Git. You open `/admin`, log in with GitHub, fill in a form, and press **Publish**. Decap saves the change as a commit, and Vercel rebuilds the site.
 
 **What is done:**
 
 - The editor page: `site/admin/index.html`, which loads Decap from a public CDN.
 - The editor settings: `site/admin/config.yml`, with one collection (**Competition heatmap**), one form field per entry field, dropdowns for category and status, **Hidden only** / **Visible only** filter buttons for the heatmap list, and the preview pane disabled (JSON entries have no preview template, so it only costs render work).
 - Heatmap entries stored as one file each in `content/heatmap/`.
-- The GitHub login helper, in `netlify/functions/`:
+- The GitHub login helper, in `api/` (Vercel functions):
   - `auth.js` sends the editor to GitHub to log in.
   - `callback.js` receives GitHub's reply, exchanges the code for a token, and hands the token to the editor window.
   - `_shared.js` holds the shared code, with no secrets.
-  - `netlify.toml` routes `/auth` and `/callback` to these functions.
+  - `vercel.json` rewrites `/auth` and `/callback` to these functions.
 - Tests for the helper: `qa/test_login_helper.js` (run with `node qa/test_login_helper.js`).
 
 **What you need to do:**
 
 1. **Set the GitHub OAuth App's callback.** On GitHub, go to **Settings → Developer settings → OAuth Apps → Portfolio CMS → Redirect URI** and set it to:
    ```
-   https://portfolio-sxtym.netlify.app/callback
+   https://portfolio-sxtym.vercel.app/callback
    ```
    Click **Update application**.
-2. **Set the two Netlify environment variables** (Site configuration → Environment variables):
+2. **Set the two Vercel environment variables** (Project → Settings → Environment Variables):
    - `GITHUB_CLIENT_ID`: the Client ID of the OAuth App.
    - `GITHUB_CLIENT_SECRET`: the client secret you generated. Do not paste it anywhere else.
 3. **Check the repository name** in `site/admin/config.yml`. It must be `satyam-kumar-singh-sys/portfolio`.
-4. **Add the new files to the repository.** The repo needs `netlify/functions/`, `netlify.toml`, `qa/test_login_helper.js` and `site/admin/config.yml`. Commit them and push. Netlify redeploys automatically.
-5. **Test the login:** open `https://portfolio-sxtym.netlify.app/admin/`, click **Login with GitHub**, approve the app, then open **Competition heatmap**.
+4. **Add the new files to the repository.** The repo needs `api/`, `vercel.json`, `qa/test_login_helper.js` and `site/admin/config.yml`. Commit them and push. Vercel redeploys automatically.
+5. **Test the login:** open `https://portfolio-sxtym.vercel.app/admin/`, click **Login with GitHub**, approve the app, then open **Competition heatmap**.
 6. **Test a save:** change one small field, press **Publish**, then check that the deploy finishes and `/heatmap.html` shows the change.
 
-If login fails, check the Netlify function log (**Logs → Functions**) and the callback URL on GitHub. The log shows which step failed, never the token.
+If login fails, check the Vercel function log (**Logs → Functions**) and the callback URL on GitHub. The log shows which step failed, never the token.
 
 **Portfolio text now round-trips:** the projects, competitions, achievements, skills and other sections live in `content/site/` and can be edited in `/admin`.
 
 ## 9. Known issues
 
 - The portfolio page is `index.html`, so its address is `/`. The heatmap is `/heatmap.html`.
-- The build scripts run on Netlify only if Netlify's image has `python3`. Check the first deploy log (section 5).
+- The build scripts run on Vercel only if its image has `python3` (it does). Check the first deploy log (section 5).
 - The browser check (`qa/check.py`) needs Playwright and Chromium. The site does not.
 - `.gitignore` covers caches and generated QA screenshots only. Keep private notes out of the repository.
 

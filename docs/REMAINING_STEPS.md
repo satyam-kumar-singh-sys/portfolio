@@ -1,3 +1,5 @@
+> **Historical note (Dec 2026):** this guide describes the original Netlify setup, which the project no longer uses. Publishing now runs on Vercel — see `docs/VERCEL_MIGRATION.md` and `docs/SETUP_GUIDE.md` section 5. Kept for reference.
+
 # What's Left, and Where to Do Each Step
 
 This page covers only what is still to do. The full reference is in [SETUP_GUIDE.md](SETUP_GUIDE.md).

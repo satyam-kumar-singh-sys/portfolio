@@ -1,7 +1,7 @@
 // Shared helpers for the GitHub login helper used by Decap CMS.
-// No secrets live in this file. The client ID and secret come from Netlify environment variables.
+// No secrets live in this file. The client ID and secret come from environment variables.
 
-function parseCookies(header) {
+export function parseCookies(header) {
   const out = {};
   (header || "").split(";").forEach((part) => {
     const i = part.indexOf("=");
@@ -10,15 +10,22 @@ function parseCookies(header) {
   return out;
 }
 
+// Header values on serverless runtimes can be string or string[]; take the first string.
+export function headerValue(headers, name) {
+  const v = headers ? headers[name] : undefined;
+  if (Array.isArray(v)) return v[0] || "";
+  return v ? String(v) : "";
+}
+
 // Address of the site, taken from the request. Used to build the callback and to
 // check that the login result is only sent back to this same site.
-function siteOrigin(headers) {
-  const host = headers["x-forwarded-host"] || headers.host;
+export function siteOrigin(headers) {
+  const host = headerValue(headers, "x-forwarded-host") || headerValue(headers, "host");
   return "https://" + host;
 }
 
 // Decap expects the popup to send this exact message format to the opener window.
-function loginPage(origin, ok, token, errorText) {
+export function loginPage(origin, ok, token, errorText) {
   const message = ok
     ? "authorization:github:success:" + JSON.stringify({ token: token, provider: "github" })
     : "authorization:github:error:" + JSON.stringify({ message: errorText || "Login failed" });
@@ -48,5 +55,3 @@ function loginPage(origin, ok, token, errorText) {
 })();
 </script></body></html>`;
 }
-
-module.exports = { parseCookies, siteOrigin, loginPage };

@@ -1,11 +1,11 @@
 # Decap CMS configuration. Controls the /admin editor.
 # Sections: About, Achievements, Categories, Pending, Result sets, Projects, Competitions, Heatmap.
-# Login helper: netlify/functions/auth.js (see docs/SETUP_GUIDE.md, section 8).
+# Login helper: api/auth.js (Vercel function; see docs/VERCEL_MIGRATION.md and docs/SETUP_GUIDE.md, section 8).
 backend:
   name: github
   repo: satyam-kumar-singh-sys/portfolio
   branch: main
-  base_url: https://portfolio-sxtym.netlify.app
+  base_url: https://portfolio-sxtym.vercel.app
   auth_endpoint: auth
 media_folder: content/site
 public_folder: ''

@@ -39,7 +39,7 @@ Then open <http://localhost:8000/> in your browser.
 
 | Path | Purpose |
 | --- | --- |
-| `site/` | The published website (generated). Netlify publishes this folder. |
+| `site/` | The published website (generated). Vercel publishes this folder. |
 | `site/admin/` | The Decap CMS editor (`/admin`): `config.yml`, and `import.js` for the JSON import. |
 | `content/site/` | Portfolio content: `profile.json` (name, bio, skills, GitHub, LinkedIn, email), `achievements.json`, `categories.json`, `pending.json`, `photo.png`, and one JSON file per project, competition and result set. |
 | `content/heatmap/` | One JSON file per heatmap entry. This is what the heatmap reads. |
@@ -47,8 +47,8 @@ Then open <http://localhost:8000/> in your browser.
 | `src/build_heatmap.py` | Builds the heatmap page from `content/heatmap/`. |
 | `src/portfolio-template.html` | Layout, styling and the screen logic of the portfolio page. |
 | `src/content.js` | An older copy of the portfolio text. The build no longer reads it. Kept for reference. |
-| `netlify/functions/` | The GitHub login helper for `/admin`. |
-| `netlify.toml` | Build and publish settings for Netlify. Runs both builders on each push. |
+| `api/` | The GitHub login helper for `/admin` (Vercel functions). |
+| `vercel.json` | Build and publish settings for Vercel. Runs both builders on each push. |
 | `qa/check.py` | Optional browser check for errors and layout overflow. |
 | `docs/SETUP_GUIDE.md` | Full setup, editing and publishing guide. |
 | `docs/REMAINING_STEPS.md` | What is left to do, with diagrams of where to work. |
@@ -72,7 +72,7 @@ Then open <http://localhost:8000/> in your browser.
 - **Hidden entries** are left out of the heatmap page and its source, so their names and notes are never published. Each hidden entry carries a private `redReason`; review them in `/admin` with the **Hidden only** filter button.
 - **Search:** the magnifying glass at the top of `/admin` searches every collection — type a competition name instead of scrolling. Use the **Hidden only** filter to browse hidden entries alone.
 - **Did not qualify:** set an entry's `status` to `not-qualified`. The build drops it from the heatmap page, so it disappears entirely.
-- **Publishing:** Netlify rebuilds the site on each push to GitHub. The "Last updated" date on the page is the date of the last build.
+- **Publishing:** Vercel rebuilds the site on each push to GitHub. The "Last updated" date on the page is the date of the last build.
 
 Local rebuilds write `site/index.html`, `site/llms.txt` and `site/heatmap.html`. Do not edit those files by hand; edit the sources above instead.
 

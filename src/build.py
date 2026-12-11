@@ -18,12 +18,12 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE_DIR = ROOT / "content" / "site"
 
 # Public address of the site (from site/admin/config.yml, backend.base_url).
-SITE_URL = "https://portfolio-sxtym.netlify.app/"
+SITE_URL = "https://portfolio-sxtym.vercel.app/"
 
 # Copy of the three "About" bullets written in the page script (src/portfolio-template.html).
 ABOUT_POINTS = [
     "Builds in Python: Streamlit analytics, terminal apps, command-line tooling.",
-    "Builds in the browser: vanilla HTML/CSS/JS, no frameworks, deployed on Netlify.",
+    "Builds in the browser: vanilla HTML/CSS/JS, no frameworks, deployed on Vercel.",
     "Competes in quant-finance challenges and practices market-making in the open.",
 ]
 

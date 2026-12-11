@@ -506,7 +506,7 @@ window.PF = {
     "yfinance · pandas · NumPy",
     "Market-making",
     "Probability & valuation",
-    "Netlify · GitHub",
+    "Vercel · GitHub",
     "Git"
   ],
   "allEntries": [

@@ -3,7 +3,7 @@
  *
  * Paste a JSON array (or a single object), pick the collection, check it, then commit.
  * Each entry becomes one file in the collection's folder, exactly as the Decap editor
- * would write it, so the builders pick it up on the next Netlify deploy.
+ * would write it, so the builders pick it up on the next Vercel deploy.
  *
  * Only the pure functions below are used by the test script; the browser part runs
  * when this file is loaded in the admin page.

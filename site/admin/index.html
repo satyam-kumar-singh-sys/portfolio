@@ -153,7 +153,7 @@
                 lines.push("", "Not imported:");
                 r.problems.forEach(function (x) { lines.push("  ! " + x); });
               }
-              lines.push("", "Netlify will rebuild the site in a minute or two.");
+              lines.push("", "Vercel will rebuild the site in a minute or two.");
               show(lines.join("\n"), "good");
               $("json-import-text").value = "";
             });
@@ -162,7 +162,7 @@
           .then(function () { btn.disabled = false; });
       };
 
-      // One commit for all files, using the Git data API. Netlify deploys once for the whole batch.
+      // One commit for all files, using the Git data API. Vercel deploys once for the whole batch.
       function commitFiles(collection, p) {
         var base;
         return gh("/git/ref/heads/" + J.BRANCH).then(function (ref) {

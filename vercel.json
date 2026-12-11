@@ -1,0 +1,9 @@
+{
+  "framework": null,
+  "buildCommand": "python3 src/build.py && python3 src/build_heatmap.py",
+  "outputDirectory": "site",
+  "rewrites": [
+    { "source": "/auth", "destination": "/api/auth" },
+    { "source": "/callback", "destination": "/api/callback" }
+  ]
+}
