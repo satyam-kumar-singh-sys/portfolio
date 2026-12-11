@@ -185,7 +185,7 @@ window.PF = {
         },
         {
           "big": "₹19.06L",
-          "of": "crypto futures",
+          "of": "",
           "label": "Total volume"
         },
         {
