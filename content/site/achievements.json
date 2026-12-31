@@ -23,6 +23,24 @@
       "of": "/ 456",
       "label": "ISTC Sim 02 rank",
       "note": "ISTC Trading Simulation 02, online mock trading event, 28 Nov 2026. Final rank 356 of 456."
+    },
+    {
+      "big": "247",
+      "of": "/ 397",
+      "label": "ISTC Pokerbots rank",
+      "note": "Final rank on the ISTC Pokerbots Mock: All-Nighter Edition leaderboard (29–30 Dec 2026)."
+    },
+    {
+      "big": "1,340",
+      "of": "pts",
+      "label": "Event points",
+      "note": "Event points scored across the ladder."
+    },
+    {
+      "big": "255",
+      "of": "matches",
+      "label": "Matches played",
+      "note": "Ladder matches played during the event."
     }
   ]
 }

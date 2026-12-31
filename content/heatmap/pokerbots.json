@@ -1,0 +1,19 @@
+{
+  "id": "pokerbots",
+  "name": "ISTC Pokerbots Mock: All-Nighter Edition",
+  "org": "ISTC",
+  "cat": "bots",
+  "date": "2026-12-30",
+  "estimated": false,
+  "kind": "Played",
+  "played": true,
+  "status": "out",
+  "result": "Rank 247 / 397 · 1,340.15 pts",
+  "solo": "Solo",
+  "ai": "Partial · AI-assisted",
+  "prizes": "₹10,000 prize pool · top 10 paid",
+  "rounds": "All-nighter ladder format",
+  "url": "https://pokerbots.istc.co/leaderboard",
+  "urlLabel": "Leaderboard ↗",
+  "note": "Final rank 247 of 397 with 1,340.15 points over 255 matches — an all-nighter algorithmic pokerbot competition in the Guillotine Hold'em variant."
+}

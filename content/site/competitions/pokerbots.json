@@ -1,0 +1,31 @@
+{
+  "order": 7,
+  "id": "pokerbots",
+  "tag": "PB26",
+  "year": "2026",
+  "start": "2026-12",
+  "date": "29–30 Dec 2026",
+  "title": "ISTC Pokerbots Mock: All-Nighter Edition",
+  "short": "ISTC Pokerbots",
+  "kind": "Algorithmic pokerbot competition · online",
+  "rank": "RANK 247 OF 397",
+  "summary": "An all-nighter algorithmic pokerbot competition run by ISTC in the custom Guillotine Hold'em variant — a two-player poker game with a preflop–flop–turn–river sequence, a guillotine phase where a hole card is sacrificed to save the board's top card, and a final betting round. I built and iterated a multi-version Python bot suite on the official engine-guillotine kit, validated it with the local dealer CLI, and tested it in local round-robins and hand-level log analysis. I finished 247th of 397 participants with 1,340.15 event points over 255 matches.",
+  "points": [
+    "Format and scale: solo entry, 5,000-chip stacks, 1,000 hands per match, 2 s per action and a 30 s time bank per match; bots uploaded through the event website and ranked on a live ladder.",
+    "The bot: a Monte Carlo equity engine with opponent range modelling and a regret-matching Keep/Sacrifice solver for the guillotine phase, hardened with opponent-adaptive all-in discipline after early versions lost big pots to aggressive opponents.",
+    "Testing: local round-robins between bot versions plus hand-level log analysis (correcting for the seat-perspective sign in the match logs), ranking versions by head-to-head results rather than house-bot totals.",
+    "Result: final rank 247 of 397 with 1,340.15 event points across 255 ladder matches; the strongest bot version held a 61.7% all-in win rate on the full ladder.",
+    "Lessons: house-bot standings are a mirage — bots that dominate the house bots lose to strong opponents; rank by head-to-head; opponent-adaptive discipline beats blanket tightening; build the measurement rig before the strategy."
+  ],
+  "stack": [
+    "Python",
+    "Game theory",
+    "Monte Carlo simulation",
+    "Probability & EV estimation",
+    "Opponent modelling",
+    "Tournament strategy"
+  ],
+  "live": "",
+  "code": "",
+  "caveat": "Rank, points and matches are as shown on the event's final leaderboard. The bots were developed with AI assistance across multiple bot-creating models, with me steering the strategy, testing and version selection."
+}

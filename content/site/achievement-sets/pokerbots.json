@@ -1,0 +1,31 @@
+{
+  "order": 7,
+  "id": "pokerbots",
+  "tag": "PB26",
+  "title": "ISTC Pokerbots Mock",
+  "status": "",
+  "headline": "ISTC POKERBOTS MOCK · RANK 247/397 · 1,340 PTS · 255 MATCHES",
+  "kpis": [
+    {
+      "big": "247",
+      "of": "/ 397",
+      "label": "ISTC Pokerbots rank"
+    },
+    {
+      "big": "1,340",
+      "of": "pts",
+      "label": "Event points"
+    },
+    {
+      "big": "255",
+      "of": "matches",
+      "label": "Matches played"
+    }
+  ],
+  "lines": [
+    "All-nighter algorithmic pokerbot competition in the Guillotine Hold'em variant, run by ISTC on 29–30 Dec 2026.",
+    "Final rank 247 of 397 with 1,340.15 event points across 255 ladder matches.",
+    "The bot suite was built and iterated in Python with AI assistance — tested in local round-robins and per-version hand-level log analysis."
+  ],
+  "caveat": ""
+}
