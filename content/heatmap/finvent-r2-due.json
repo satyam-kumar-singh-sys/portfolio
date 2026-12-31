@@ -1,22 +1,22 @@
 {
   "id": "finvent-r2-due",
-  "name": "Finvent 2027 — Round 2 closes",
+  "name": "Finvent 2027 — Round 2 ",
   "org": "IIT Madras · Shaastra",
   "cat": "quant",
   "date": null,
-  "group": "rolling",
-  "status": "registered",
+  "status": "pending",
   "solo": "Solo — teams of 1 to 3",
   "ai": "Not stated — check the rules",
   "prizes": "₹40,000 cash",
   "rounds": "Round 2 deadline",
   "url": "https://unstop.com/competitions/finvent-shaastra-2027-iit-madras-1816498",
   "urlLabel": "Competition page ↗",
+  "note": "The Round 2 close: PPT valuation thesis live from 04 Dec 11:00 PM IST — due 11:59 PM IST on 14 Dec 2026 (per Unstop). Top 10 teams qualify for the Grand Finale at IIT Madras.",
+  "group": "rolling",
   "submits": [
     {
       "date": "2026-12-14",
       "label": "PPT valuation thesis due 11:59 PM IST"
     }
-  ],
-  "note": "The Round 2 close: PPT valuation thesis live from 04 Dec 11:00 PM IST — due 11:59 PM IST on 14 Dec 2026 (per Unstop). Top 10 teams qualify for the Grand Finale at IIT Madras."
+  ]
 }
